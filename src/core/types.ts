@@ -105,6 +105,8 @@ export const GlossaryEntrySchema = z.object({
   doNotTranslate: z.boolean().default(false),
   caseSensitive: z.boolean().default(false),
   translations: z.record(z.string(), z.string()).default({}),
+  /** Prohibited / deprecated target alternatives per locale (REL-016) */
+  prohibited: z.record(z.string(), z.array(z.string())).optional(),
   /** Approved short abbreviations per locale (full text kept in title or aria-label) */
   abbreviations: z.record(z.string(), z.string()).optional(),
   notes: z.string().optional(),

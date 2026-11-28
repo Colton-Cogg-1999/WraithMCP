@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { detectProjectAdapter, LoadedLocaleCatalog, loadLocaleCatalog, loadSourceCatalog } from "../adapters/registry.js";
 import { PlaceholderSyntax } from "../formats/types.js";
 import { findFuzzyMatches, FuzzyMatch } from "./fuzzy.js";
@@ -181,6 +182,8 @@ export interface UpsertGlossaryResult {
   changed: boolean;
   affectedKeys: AffectedKeyInfo[];
   flaggedRecords: number;
+  /** Human-approved / human-verified keys preserved from automatic overwrite flagging (REL-015). */
+  skippedHumanVerified: Array<{ key: string; locale: string }>;
 }
 
 /**
@@ -194,6 +197,7 @@ export function recordGlossaryTerm(
     doNotTranslate?: boolean;
     caseSensitive?: boolean;
     translations?: Record<string, string>;
+    prohibited?: Record<string, string[]>;
     abbreviations?: Record<string, string>;
     notes?: string;
     origin?: GlossaryOrigin;
@@ -209,6 +213,7 @@ function recordGlossaryTermUnlocked(
     doNotTranslate?: boolean;
     caseSensitive?: boolean;
     translations?: Record<string, string>;
+    prohibited?: Record<string, string[]>;
     abbreviations?: Record<string, string>;
     notes?: string;
     origin?: GlossaryOrigin;
@@ -222,6 +227,7 @@ function recordGlossaryTermUnlocked(
     doNotTranslate: input.doNotTranslate,
     caseSensitive: input.caseSensitive,
     translations: input.translations,
+    prohibited: input.prohibited,
     abbreviations: input.abbreviations,
     notes: input.notes,
     origin: input.origin,
@@ -233,6 +239,7 @@ function recordGlossaryTermUnlocked(
 
   let affectedKeys: AffectedKeyInfo[] = [];
   let flaggedRecords = 0;
+  const skippedHumanVerified: Array<{ key: string; locale: string }> = [];
 
   if (changed) {
     const { adapter, detection } = detectProjectAdapter(
@@ -254,7 +261,24 @@ function recordGlossaryTermUnlocked(
           targetLocales
         );
 
-        // Flag BOTH existing records AND keys translated manually outside apply() (O2)!
+        // Load human-verified QE verdicts so mid-project glossary updates never auto-flag signed-off human translations (REL-015)
+        const humanVerifiedIds = new Set<string>();
+        try {
+          const qePath = store.filePath("qe-verdicts.json");
+          if (fs.existsSync(qePath)) {
+            const qeParsed = JSON.parse(fs.readFileSync(qePath, "utf8")) as {
+              records?: Array<{ locale: string; key: string; verdict: string }>;
+            };
+            for (const r of qeParsed.records ?? []) {
+              if (r.verdict === "human-verified") humanVerifiedIds.add(`${r.locale}\0${r.key}`);
+            }
+          }
+        } catch {
+          // Non-fatal: continue with records.json human approval check
+        }
+
+        // Flag BOTH existing records AND keys translated manually outside apply() (O2),
+        // while preserving explicitly human-approved / human-verified entries (REL-015).
         const records = store.readRecords();
         const now = new Date().toISOString();
         let mutated = false;
@@ -267,6 +291,13 @@ function recordGlossaryTermUnlocked(
         for (const item of affectedKeys) {
           for (const loc of item.locales) {
             const rec = records.records[item.key]?.[loc];
+            const isHumanLocked =
+              humanVerifiedIds.has(`${loc}\0${item.key}`) ||
+              (rec?.origin === "human" && rec.reviewStatus === "approved");
+            if (isHumanLocked) {
+              skippedHumanVerified.push({ key: item.key, locale: loc });
+              continue;
+            }
             if (rec) {
               if (rec.reviewStatus !== "flagged") {
                 rec.reviewStatus = "flagged";
@@ -303,6 +334,7 @@ function recordGlossaryTermUnlocked(
     changed,
     affectedKeys,
     flaggedRecords,
+    skippedHumanVerified,
   };
 }
 

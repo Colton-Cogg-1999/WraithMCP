@@ -133,9 +133,15 @@ export function importGlossaryCsv(rootDir: string, filePath: string): ImportResu
   const resolvedTermIdx = termIdx >= 0 ? termIdx : 0;
   const metaIndices = new Set([resolvedTermIdx, notesIdx, dntIdx]);
   const localeColumns: Array<{ idx: number; locale: string }> = [];
+  const prohibitedColumns: Array<{ idx: number; locale: string }> = [];
   for (let i = 0; i < headers.length; i++) {
     if (metaIndices.has(i) || !headers[i]) continue;
-    localeColumns.push({ idx: i, locale: headers[i] });
+    const prohibMatch = /^(?:prohibited|forbidden|deprecated)[:_-](.+)$/i.exec(headers[i]);
+    if (prohibMatch) {
+      prohibitedColumns.push({ idx: i, locale: prohibMatch[1].trim() });
+    } else {
+      localeColumns.push({ idx: i, locale: headers[i] });
+    }
   }
 
   let count = 0;
@@ -158,11 +164,21 @@ export function importGlossaryCsv(rootDir: string, filePath: string): ImportResu
       }
     }
 
+    const prohibited: Record<string, string[]> = {};
+    for (const col of prohibitedColumns) {
+      const val = (row[col.idx] ?? "").trim();
+      if (val) {
+        const list = val.split(/[;|]/).map((s) => s.trim()).filter(Boolean);
+        if (list.length > 0) prohibited[col.locale] = list;
+      }
+    }
+
     store.upsertGlossaryEntry({
       term,
       doNotTranslate,
       caseSensitive: doNotTranslate,
       translations,
+      ...(Object.keys(prohibited).length > 0 ? { prohibited } : {}),
       notes,
       origin: "imported",
     });
@@ -200,16 +216,40 @@ export function importGlossaryTbx(rootDir: string, filePath: string): ImportResu
   for (const entryMatch of xml.matchAll(entryRe)) {
     const body = entryMatch[1];
     const termsByLang = new Map<string, string>();
+    const prohibitedByLang = new Map<string, string[]>();
     const entryNoteMatch = noteRe.exec(body);
     const note = entryNoteMatch ? stripXmlTags(entryNoteMatch[1]) : undefined;
+    const tigRe = /<(?:tig|ntig|termSec)\b[^>]*>([\s\S]*?)<\/(?:tig|ntig|termSec)>/gi;
 
     for (const langMatch of body.matchAll(langSetRe)) {
       const lang = langMatch[1].trim();
       const langBody = langMatch[2];
-      const tMatch = termRe.exec(langBody);
-      if (tMatch) {
-        const term = stripXmlTags(tMatch[1]);
-        if (term) termsByLang.set(lang, term);
+      const tigs = [...langBody.matchAll(tigRe)];
+      if (tigs.length > 0) {
+        for (const tigMatch of tigs) {
+          const tigBody = tigMatch[1];
+          const tMatch = termRe.exec(tigBody);
+          if (!tMatch) continue;
+          const term = stripXmlTags(tMatch[1]);
+          if (!term) continue;
+          const isDeprecated =
+            /<termNote\b[^>]*type=["']administrativeStatus["'][^>]*>[^<]*(?:deprecated|notRecommended|prohibited|superseded|obsolete)/i.test(
+              tigBody
+            );
+          if (isDeprecated) {
+            const arr = prohibitedByLang.get(lang) ?? [];
+            arr.push(term);
+            prohibitedByLang.set(lang, arr);
+          } else if (!termsByLang.has(lang)) {
+            termsByLang.set(lang, term);
+          }
+        }
+      } else {
+        const tMatch = termRe.exec(langBody);
+        if (tMatch) {
+          const term = stripXmlTags(tMatch[1]);
+          if (term) termsByLang.set(lang, term);
+        }
       }
     }
 
@@ -232,11 +272,18 @@ export function importGlossaryTbx(rootDir: string, filePath: string): ImportResu
       locales.add(lang);
     }
 
+    const prohibited: Record<string, string[]> = {};
+    for (const [lang, list] of prohibitedByLang) {
+      if (lang === config.sourceLocale || lang.split("-")[0].toLowerCase() === srcBase) continue;
+      if (list.length > 0) prohibited[lang] = list;
+    }
+
     store.upsertGlossaryEntry({
       term: sourceTerm,
       doNotTranslate: Object.keys(translations).length === 0,
       caseSensitive: false,
       translations,
+      ...(Object.keys(prohibited).length > 0 ? { prohibited } : {}),
       notes: note,
       origin: "imported",
     });

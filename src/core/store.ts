@@ -176,6 +176,14 @@ export class WraithStore {
         ...(previous?.translations ?? {}),
         ...(entry.translations ?? {}),
       }),
+      ...(previous?.prohibited || entry.prohibited
+        ? {
+            prohibited: sortRecordKeys({
+              ...(previous?.prohibited ?? {}),
+              ...(entry.prohibited ?? {}),
+            }),
+          }
+        : {}),
       ...(previous?.abbreviations || entry.abbreviations
         ? {
             abbreviations: sortRecordKeys({
@@ -193,7 +201,9 @@ export class WraithStore {
       !previous ||
       previous.doNotTranslate !== next.doNotTranslate ||
       JSON.stringify(sortRecordKeys(previous.translations)) !==
-        JSON.stringify(next.translations);
+        JSON.stringify(next.translations) ||
+      JSON.stringify(sortRecordKeys(previous.prohibited ?? {})) !==
+        JSON.stringify(sortRecordKeys(next.prohibited ?? {}));
 
     if (idx >= 0) {
       glossary.entries[idx] = next;

@@ -8,6 +8,7 @@ import { latestAnswerAt, listQuestions, projectDecisions, CharLimit } from "./co
 import { getLocaleConventions, LocaleConventions } from "./locales.js";
 import { appendRunEvents } from "./run-log.js";
 import { composeQeGuidance, ResolvedStyleGuide, resolveStyleGuide } from "./style-guide.js";
+import { findTmMatches } from "./tm.js";
 
 /* ------------------------------------------------------------------------------------------------
  * Diagnostic Quality Review (QE)
@@ -126,7 +127,9 @@ export interface QeReviewString {
   answers?: Array<{ id: string; question: string; answer: string }>;
   /** Strings with open questions are reviewed against the best guess; flag only clear errors. */
   openQuestions?: Array<{ id: string; question: string }>;
-  termBase?: Array<{ term: string; approved: string | null; doNotTranslate: boolean }>;
+  termBase?: Array<{ term: string; approved: string | null; doNotTranslate: boolean; prohibited?: string[] }>;
+  /** Relevant human-reviewed or imported TM matches for diagnostic parity (REL-017). */
+  tmEvidence?: Array<{ source: string; target: string; similarity: number; provenance: string }>;
   /** How the same source text is translated elsewhere in the project (other keys, same locale). */
   sameSourceElsewhere?: Array<{ key: string; target: string; file?: string }>;
   /** Visual/layout defects measured for this key+locale from visual-qa artifacts, if any. */
@@ -382,6 +385,21 @@ export function prepareQeReview(
           term: g.term,
           approved: g.doNotTranslate ? g.term : g.preferredTranslation ?? null,
           doNotTranslate: g.doNotTranslate,
+          ...(g.prohibitedTerms && g.prohibitedTerms.length > 0 ? { prohibited: g.prohibitedTerms } : {}),
+        }));
+      }
+      const tmHits = findTmMatches(options.rootDir, item.source, locale, {
+        minSimilarity: 0.75,
+        limit: 2,
+        excludeKey: item.key,
+        excludeSelf: { source: item.source, target: item.currentTarget! },
+      }).filter((m) => m.provenance === "human-reviewed" || m.provenance === "imported");
+      if (tmHits.length > 0) {
+        str.tmEvidence = tmHits.map((m) => ({
+          source: m.source,
+          target: m.target,
+          similarity: Math.round(m.similarity * 100) / 100,
+          provenance: m.provenance,
         }));
       }
       if (elsewhere.length > 0) str.sameSourceElsewhere = elsewhere;

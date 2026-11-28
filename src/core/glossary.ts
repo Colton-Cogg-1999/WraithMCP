@@ -23,10 +23,27 @@ export function textContainsTerm(
   return re.test(text);
 }
 
+/**
+ * Strip interpolation placeholder tokens and XML/HTML tags before matching glossary terms
+ * against prose (REL-014). Prevents variable names like `{{workspace}}`, `{account}`,
+ * `%{user}`, or `%(workspace)s` from falsely triggering glossary matches or change propagation,
+ * while preserving natural prose inside ICU plural/select branches.
+ */
+export function stripPlaceholdersForGlossary(text: string): string {
+  return text
+    .replace(/\{\{[^}]+\}\}/g, " ")
+    .replace(/%\{[^}]+\}/g, " ")
+    .replace(/%\([^)]+\)[#0\- +]*\d*(?:\.\d+)?[hlL]?[diouxXeEfFgGcrs%]/g, " ")
+    .replace(/\$\{[^}]+\}/g, " ")
+    .replace(/\{([a-zA-Z_][a-zA-Z0-9_.-]*)\}/g, " ")
+    .replace(/<\/?[a-zA-Z][^>]*>/g, " ");
+}
+
 export interface GlossaryHit {
   term: string;
   doNotTranslate: boolean;
   preferredTranslation?: string;
+  prohibitedTerms?: string[];
   notes?: string;
   origin: GlossaryEntry["origin"];
 }
@@ -36,13 +53,17 @@ export function matchGlossaryTerms(
   entries: readonly GlossaryEntry[],
   targetLocale?: string
 ): GlossaryHit[] {
+  const cleanedSource = stripPlaceholdersForGlossary(sourceText);
   const hits: GlossaryHit[] = [];
   for (const entry of entries) {
-    if (textContainsTerm(sourceText, entry.term, entry.caseSensitive)) {
+    const haystack = entry.doNotTranslate ? sourceText : cleanedSource;
+    if (textContainsTerm(haystack, entry.term, entry.caseSensitive)) {
+      const prohibited = targetLocale ? entry.prohibited?.[targetLocale] : undefined;
       hits.push({
         term: entry.term,
         doNotTranslate: entry.doNotTranslate,
         preferredTranslation: targetLocale ? entry.translations[targetLocale] : undefined,
+        ...(prohibited && prohibited.length > 0 ? { prohibitedTerms: prohibited } : {}),
         notes: entry.notes,
         origin: entry.origin,
       });
@@ -93,11 +114,13 @@ export function checkGlossaryCompliance(
   targetLocale: string,
   entries: readonly GlossaryEntry[]
 ): GlossaryViolation[] {
+  const cleanedSource = stripPlaceholdersForGlossary(sourceText);
+  const cleanedTarget = stripPlaceholdersForGlossary(targetText);
   const violations: GlossaryViolation[] = [];
   for (const entry of entries) {
     const matchesSource = entry.doNotTranslate
       ? textContainsTerm(sourceText, entry.term, entry.caseSensitive)
-      : textContainsTermInflected(sourceText, entry.term, entry.caseSensitive);
+      : textContainsTermInflected(cleanedSource, entry.term, entry.caseSensitive);
     if (!matchesSource) continue;
 
     if (entry.doNotTranslate) {
@@ -113,8 +136,23 @@ export function checkGlossaryCompliance(
       continue;
     }
 
+    const prohibitedList = entry.prohibited?.[targetLocale] ?? [];
+    for (const forbidden of prohibitedList) {
+      if (forbidden && textContainsTermInflected(cleanedTarget, forbidden, false)) {
+        violations.push({
+          code: "glossary_inconsistency",
+          term: entry.term,
+          expected: entry.translations[targetLocale] ?? entry.term,
+          origin: entry.origin,
+          message: `Prohibited term "${forbidden}" used for "${entry.term}" in ${targetLocale}${
+            entry.translations[targetLocale] ? ` (use "${entry.translations[targetLocale]}")` : ""
+          }.`,
+        });
+      }
+    }
+
     const preferred = entry.translations[targetLocale];
-    if (preferred && !textContainsTermInflected(targetText, preferred, false)) {
+    if (preferred && !textContainsTermInflected(cleanedTarget, preferred, false)) {
       violations.push({
         code: "glossary_inconsistency",
         term: entry.term,
@@ -135,7 +173,8 @@ export interface AffectedKeyInfo {
 
 /**
  * Glossary change propagation: given a glossary term that changed, find every
- * source key containing that term so the agent can re-translate them.
+ * source key containing that term in natural prose (ignoring placeholder names, REL-014)
+ * so the agent can re-translate them.
  */
 export function findAffectedKeysForTerm(
   term: string,
@@ -145,7 +184,8 @@ export function findAffectedKeysForTerm(
 ): AffectedKeyInfo[] {
   const affected: AffectedKeyInfo[] = [];
   for (const [key, entry] of sourceEntries) {
-    if (textContainsTerm(entry.value, term, caseSensitive)) {
+    const cleaned = stripPlaceholdersForGlossary(entry.value);
+    if (textContainsTerm(cleaned, term, caseSensitive)) {
       affected.push({
         key,
         source: entry.value,

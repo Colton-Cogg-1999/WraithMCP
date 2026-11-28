@@ -222,7 +222,9 @@ export class SvelteKitAdapter implements ScannerAdapter {
     const candidates = [
       ...(localesPathOverride ? [localesPathOverride] : []),
       "messages",
+      "src/lib/i18n/locales",
       "src/lib/i18n",
+      "src/i18n/locales",
       "src/locales",
       "locales",
     ];
