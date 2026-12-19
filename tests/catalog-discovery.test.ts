@@ -118,3 +118,23 @@ it("uses an available regional source for react-i18next",()=>{
  expect(runCheck({rootDir,scope:"translations"}).sourceLocale).toBe("en-US");
  expect(initProject({rootDir,writeAgentRule:false}).config.sourceLocale).toBe("en-US");
 });
+it("selects the sole catalog-bearing app without guessing between two apps",()=>{
+ const rootDir=project({"apps/docs/package.json":{dependencies:{react:"19"}},"apps/web/package.json":{dependencies:{next:"14"}},"apps/web/public/locales/en/common.json":{a:"A"}});
+ expect(detectProjectAdapter(rootDir).detection.localesDir).toBe("apps/web/public/locales");
+ fs.mkdirSync(path.join(rootDir,"apps/docs/locales"));
+ fs.writeFileSync(path.join(rootDir,"apps/docs/locales/en.json"),'{"a":"A"}');
+ expect(detectProjectAdapter(rootDir).detection.systems).toHaveLength(2);
+});
+it("includes the legacy zhtw folder without discarding language variants",()=>{
+ const rootDir=project({"package.json":{dependencies:{next:"14"}},"locales/en/page.json":{a:"A"},"locales/zhtw/page.json":{a:"甲"}});
+ expect(detectProjectAdapter(rootDir).detection.localeFiles["zh-TW"]).toHaveLength(1);
+});
+it("lists backend domain roots and a nested Vue client together",()=>{
+ const rootDir=project({"manage.py":"","cookbook/locale/de/LC_MESSAGES/django.po":"","recipes/locale/de/LC_MESSAGES/django.po":"","vue3/package.json":{dependencies:{vue:"3"}},"vue3/src/locales/en.json":{x:"X"}});
+ const d=detectProjectAdapter(rootDir).detection;
+ expect(d.systems?.map(x=>x.path).sort()).toEqual(["cookbook/locale","recipes/locale","vue3/src/locales"]);
+});
+it("reports all Angular feature catalog roots",()=>{
+ const rootDir=project({"package.json":{dependencies:{"@angular/core":"20"}},"packages/ui/assets/i18n/en.json":{a:"A"},"packages/core/src/lib/i18n/en/info.json":{a:"A"}});
+ expect(detectProjectAdapter(rootDir).detection.systems).toHaveLength(2);
+});
