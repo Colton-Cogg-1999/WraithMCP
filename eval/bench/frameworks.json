@@ -1,0 +1,453 @@
+[
+  {
+    "repo": "tastejs/todomvc",
+    "commit": "ff43b02e59dfa604386bb382034b2cd07c2bcd8a",
+    "app": "examples/react",
+    "framework": "react",
+    "probes": [
+      [
+        "text",
+        "public/index.html",
+        "Double-click to edit a todo"
+      ],
+      [
+        "concat",
+        "src/todo/components/footer.jsx"
+      ],
+      [
+        "noConcat",
+        "src/todo/reducer.js"
+      ]
+    ]
+  },
+  {
+    "repo": "gothinkster/react-redux-realworld-example-app",
+    "commit": "ee72eba4056392c95a27bc48d385d3f54ba38a18",
+    "app": ".",
+    "framework": "react",
+    "probes": [
+      [
+        "text",
+        "src/components/Login.js",
+        "Email"
+      ],
+      [
+        "noConcat",
+        "src/agent.js"
+      ]
+    ]
+  },
+  {
+    "repo": "reduxjs/redux-templates",
+    "commit": "37f05cfd6e9ec235c202e816e083aeee578135bb",
+    "app": "packages/vite-template-redux",
+    "framework": "react",
+    "probes": [
+      [
+        "text",
+        "src/features/counter/Counter.tsx",
+        "Add Amount"
+      ],
+      [
+        "text",
+        "src/features/quotes/Quotes.tsx",
+        "Loading..."
+      ]
+    ]
+  },
+  {
+    "repo": "ahfarmer/calculator",
+    "commit": "37b56077e78b82bf2088ec993d55becb47538de9",
+    "app": ".",
+    "framework": "react",
+    "probes": [
+      [
+        "text",
+        "src/logic/operate.js",
+        "Divide by 0 error"
+      ],
+      [
+        "noConcat",
+        "src/logic/operate.js"
+      ]
+    ]
+  },
+  {
+    "repo": "vercel/nextjs-postgres-auth-starter",
+    "commit": "fde8ecf1da9337223081f70cf88b420060039d6e",
+    "app": ".",
+    "framework": "nextjs",
+    "probes": [
+      [
+        "text",
+        "app/form.tsx",
+        "Email Address"
+      ],
+      [
+        "text",
+        "app/protected/page.tsx",
+        "Sign out"
+      ]
+    ]
+  },
+  {
+    "repo": "vercel/commerce",
+    "commit": "f7521d57d29f0eb3d23c1399cf9bb299d61fcd21",
+    "app": ".",
+    "framework": "nextjs",
+    "probes": [
+      [
+        "text",
+        "app/error.tsx",
+        "Try Again"
+      ],
+      [
+        "concat",
+        "app/search/page.tsx"
+      ],
+      [
+        "noConcat",
+        "lib/shopify/"
+      ]
+    ]
+  },
+  {
+    "repo": "tastejs/todomvc",
+    "commit": "ff43b02e59dfa604386bb382034b2cd07c2bcd8a",
+    "app": "examples/vue",
+    "framework": "vue",
+    "probes": [
+      [
+        "text",
+        "index.html",
+        "Double-click to edit a todo"
+      ],
+      [
+        "text",
+        "src/components/TodoFooter.vue",
+        "items"
+      ]
+    ]
+  },
+  {
+    "repo": "gothinkster/vue-realworld-example-app",
+    "commit": "d461064469586211b0d9c87457e47093e8e6116e",
+    "app": ".",
+    "framework": "vue",
+    "probes": [
+      [
+        "text",
+        "src/views/Login.vue",
+        "Sign in"
+      ],
+      [
+        "noConcat",
+        "src/common/api.service.js"
+      ]
+    ]
+  },
+  {
+    "repo": "nuxt-ui-templates/landing",
+    "commit": "f47332b338526c19f4587e847e4eddf6f33ea612",
+    "app": ".",
+    "framework": "nuxt",
+    "probes": [
+      [
+        "text",
+        "app/components/AppHeader.vue",
+        "Features"
+      ]
+    ]
+  },
+  {
+    "repo": "nuxt-ui-templates/dashboard",
+    "commit": "97a4426ccdf0c61c3574871103e4c0dd37953da3",
+    "app": ".",
+    "framework": "nuxt",
+    "probes": [
+      [
+        "text",
+        "app/layouts/default.vue",
+        "Opt out"
+      ],
+      [
+        "text",
+        "app/composables/useDashboard.ts",
+        "Inbox"
+      ]
+    ]
+  },
+  {
+    "repo": "sveltejs/realworld",
+    "commit": "df796708040f5200ec572b28ab7f88ecee5794dd",
+    "app": ".",
+    "framework": "sveltekit",
+    "probes": [
+      [
+        "text",
+        "src/routes/profile/@[user]/+layout.svelte",
+        "Follow"
+      ]
+    ]
+  },
+  {
+    "repo": "themesberg/flowbite-svelte-admin-dashboard",
+    "commit": "171b17eb7e4744d042abd3710047cb9acef27b5d",
+    "app": ".",
+    "framework": "sveltekit",
+    "probes": [
+      [
+        "text",
+        "src/lib/ActivityList.svelte",
+        "Latest Activity"
+      ],
+      [
+        "noText",
+        "src/lib/Change.svelte",
+        "text-xs"
+      ],
+      [
+        "noConcat",
+        "src/lib/ProductDrawer.svelte"
+      ]
+    ]
+  },
+  {
+    "repo": "satnaing/astro-paper",
+    "commit": "217c4e3362aa481951a6e1cc8ebde4a468f1074c",
+    "app": ".",
+    "framework": "astro",
+    "probes": [
+      [
+        "text",
+        "src/pages/index.astro",
+        "for more info."
+      ],
+      [
+        "text",
+        "src/pages/posts/[...slug]/index.astro",
+        "Copied"
+      ],
+      [
+        "noText",
+        "src/layouts/PostLayout.astro",
+        "{ pubDatetime && ("
+      ],
+      [
+        "noText",
+        "src/components/Breadcrumb.astro",
+        "&raquo;"
+      ]
+    ]
+  },
+  {
+    "repo": "Charca/astro-blog-template",
+    "commit": "478c018deff7b8adbe4416a30b8d284305dfa5f9",
+    "app": ".",
+    "framework": "astro",
+    "probes": [
+      [
+        "text",
+        "src/pages/index.astro",
+        "to get started."
+      ]
+    ]
+  },
+  {
+    "repo": "gothinkster/angular-realworld-example-app",
+    "commit": "a7a19c511b0b25aab1d929a4c0fe6ba55aaeff5c",
+    "app": ".",
+    "framework": "angular",
+    "probes": [
+      [
+        "text",
+        "src/app/features/profile/components/follow-button.component.ts",
+        "Unfollow"
+      ]
+    ]
+  },
+  {
+    "repo": "tastejs/todomvc",
+    "commit": "ff43b02e59dfa604386bb382034b2cd07c2bcd8a",
+    "app": "examples/angular",
+    "framework": "angular",
+    "probes": [
+      [
+        "text",
+        "src/app/footer/footer.component.html",
+        "items"
+      ]
+    ]
+  },
+  {
+    "repo": "electron/electron-quick-start",
+    "commit": "0ad340c06a39e75ea804c7cdeb3e0c3d17f47ebd",
+    "app": ".",
+    "framework": "electron",
+    "probes": [
+      [
+        "text",
+        "index.html",
+        "We are using Node.js"
+      ]
+    ]
+  },
+  {
+    "repo": "electron/electron-quick-start-typescript",
+    "commit": "eb58abdbd1dd8cb0d2df9608fccf12ad989a189b",
+    "app": ".",
+    "framework": "electron",
+    "probes": [
+      [
+        "text",
+        "index.html",
+        "We are using Node.js"
+      ]
+    ]
+  },
+  {
+    "repo": "felangel/bloc",
+    "commit": "57a02264a155b6146deffbce7c0f19a4d8b2bbb5",
+    "app": "examples/flutter_shopping_cart",
+    "framework": "flutter",
+    "probes": [
+      [
+        "text",
+        "lib/cart/view/cart_page.dart",
+        "Cart"
+      ]
+    ]
+  },
+  {
+    "repo": "AppFlowy-IO/AppFlowy-Editor",
+    "commit": "81427fbf5bb9a744bf59d5559a1dd57c8902ecc6",
+    "app": "example",
+    "framework": "flutter",
+    "probes": [
+      [
+        "text",
+        "lib/pages/markdown_editor.dart",
+        "Type markdown here ..."
+      ]
+    ]
+  },
+  {
+    "repo": "android/architecture-samples",
+    "commit": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "app": ".",
+    "framework": "android",
+    "probes": [
+      [
+        "key",
+        "app/src/main/java/com/example/android/architecture/blueprints/todoapp/TodoNavGraph.kt",
+        "add_task"
+      ]
+    ]
+  },
+  {
+    "repo": "android/sunflower",
+    "commit": "2a357a31551bb53f3fe80382a9ce6d30bcc8b960",
+    "app": ".",
+    "framework": "android",
+    "probes": [
+      [
+        "text",
+        "app/src/main/java/com/google/samples/apps/sunflower/compose/plantdetail/PlantDetailView.kt",
+        "Gallery Icon"
+      ]
+    ]
+  },
+  {
+    "repo": "nalexn/clean-architecture-swiftui",
+    "commit": "9eca97b8cfff96a14084b564b1fefd949c93d232",
+    "app": ".",
+    "framework": "ios",
+    "probes": [
+      [
+        "key",
+        "CountriesSwiftUI/UI/CountryDetails/ModalFlagView.swift",
+        "Close"
+      ]
+    ]
+  },
+  {
+    "repo": "twostraws/Unwrap",
+    "commit": "45db5188b02edf13cb8f4195551b8ddf18f3ca68",
+    "app": ".",
+    "framework": "ios",
+    "probes": [
+      [
+        "key",
+        "Unwrap/Activities/Home/Help/HelpView.swift",
+        "Credits"
+      ]
+    ]
+  },
+  {
+    "repo": "basecamp/fizzy",
+    "commit": "e1768522fab84f73d1c5877b3a0ad9667f9f7175",
+    "app": ".",
+    "framework": "rails",
+    "probes": [
+      [
+        "text",
+        "app/views/users/joins/new.html.erb",
+        "Full name"
+      ]
+    ]
+  },
+  {
+    "repo": "rails/rails-contributors",
+    "commit": "8a935966f7e7de4c06919619cfd32fd4a1c3a259",
+    "app": ".",
+    "framework": "rails",
+    "probes": [
+      [
+        "text",
+        "app/views/layouts/application.html.erb",
+        "Secondary"
+      ],
+      [
+        "noText",
+        "app/views/faqs/show.html.erb",
+        "&amp;"
+      ]
+    ]
+  },
+  {
+    "repo": "django/djangoproject.com",
+    "commit": "b91ffed249451436fc291a2fc7f22e00ea2bebc1",
+    "app": ".",
+    "framework": "django",
+    "probes": [
+      [
+        "text",
+        "djangoproject/templates/includes/footer.html",
+        "Follow Us"
+      ],
+      [
+        "noText",
+        "dashboard/templates/dashboard/index.html",
+        "&nbsp;"
+      ]
+    ]
+  },
+  {
+    "repo": "django-oscar/django-oscar",
+    "commit": "4890ee2a01465c6a4cf0b69302081606b1ee9eac",
+    "app": ".",
+    "framework": "django",
+    "probes": [
+      [
+        "key",
+        "src/oscar/apps/address/abstract_models.py",
+        "Mr"
+      ],
+      [
+        "noText",
+        "src/oscar/templates/oscar/basket/partials/basket_content.html",
+        "&mdash;"
+      ]
+    ]
+  }
+]

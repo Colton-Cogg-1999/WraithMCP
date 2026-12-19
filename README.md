@@ -142,6 +142,8 @@ Wraith did **not** improve translation quality in this evaluation. Judges prefer
 
 Run `wraith <command> --help` for options.
 
+See the [framework regression audit](eval/FRAMEWORK_AUDIT.md) for pinned public projects, browser checks and known limits of the development build.
+
 ## Build from source
 
 ```sh
