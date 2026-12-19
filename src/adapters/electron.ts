@@ -43,7 +43,7 @@ export class ElectronAdapter implements ScannerAdapter {
 
     const discovered = discoverJsonLocaleFiles(
       rootDir,
-      localesPathOverride ? [localesPathOverride] : ["locales", "src/locales", "messages", "resources/locales"]
+      localesPathOverride ? [localesPathOverride] : ["locales", "src/locales", "messages", "resources/locales", "public/locales"]
     );
 
     return {
