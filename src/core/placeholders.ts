@@ -448,8 +448,8 @@ export function validateTranslationString(
     !syntaxes.includes("icu") &&
     !syntaxes.some(s => s.endsWith("-printf"));
   const expanded = options?.pluralModel === "vue" && src.vuePipeBranches === 1 &&
-    /^ar(?:[-_]|$)/i.test(targetLocale) && tgt.vuePipeBranches === 6 &&
-    src.names.some(n => ["n","count"].includes(n));
+    (tgt.vuePipeBranches === 3 || (tgt.vuePipeBranches === 6 && /^ar(?:[-_]|$)/i.test(targetLocale))) &&
+    src.names.some(n => ["n","count","0"].includes(n));
   const isVuePipePlural = isVueSingleBrace && (src.vuePipeBranches >= 2 || expanded);
 
   for (const name of src.names) {
@@ -631,11 +631,11 @@ export function validateTranslationString(
             if ((tb.counts[name] ?? 0) === 0) missingInBranch.add(name);
           }
         }
-        if (expanded && i < 3) {
-          for (const name of ["n", "count"]) {
+        if (expanded && i < (tgt.vuePipeBranches === 6 ? 3 : 2)) {
+          for (const name of ["n", "count", "0"]) {
             if (missingInBranch.delete(name)) problems.push({
               code: "implicit_plural_count",
-              message: `Arabic branch #${i + 1} omits ${name}. Confirm the fixed quantity.`,
+              message: `Vue branch #${i + 1} omits ${name}. Confirm the fixed quantity.`,
               details: { branch: i, missing: [name] },
             });
           }

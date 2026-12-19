@@ -37,3 +37,10 @@ it("recognizes unchanged non-ICU event fields with spaces under i18next",()=>{
 it("handles literal multiword fields when a monorepo reports mixed React syntaxes",()=>{
  expect(validate("{Event title} by {Host}","{Event title} von {Host}","de",["icu","double-mustache"],{pluralModel:"icu"})).toEqual([]);
 });
+it("compares Vue count placeholders per complete target branch for positional and named expansions",()=>{
+ const check=(src:string,tgt:string,locale:string)=>validate(src,tgt,locale,["single-brace"],{pluralModel:"vue"}).filter(p=>p.code!=="implicit_plural_count");
+ expect(check("{n}y","0 anys|1 any|{n} anys","ca")).toEqual([]);
+ expect(check("{0} followers","لا أحد|{0}|{0}|{0}|{0}|{0}","ar")).toEqual([]);
+ expect(check("{n}y","0 anys|1 any|anys","ca")).not.toEqual([]);
+ expect(check("{n}y","0 anys|1 any|{n} {n} anys","ca")).not.toEqual([]);
+});
