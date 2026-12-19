@@ -840,14 +840,19 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
         const srcPluralBases = new Set<string>();
         for (const k of srcCatalog.entries.keys()) {
           const m = suffixRe.exec(k);
-          if (m && srcCatalog.entries.has(`${m[1]}_other`)) {
+          if (m && srcCatalog.entries.has(`${m[1]}_other`) &&
+              (m[2] !== "other" || /\{\{\s*count\s*\}\}/.test(srcCatalog.entries.get(k)!.value))) {
             srcPluralBases.add(m[1]);
           }
         }
         const requiredCats = getPluralCategories(locale, "cardinal");
         for (const base of srcPluralBases) {
+          // Absent families already contribute missing_key warnings. Once a
+          // family is translated, every required target category must exist.
+          const hasText = (cat: string) => Boolean(tgtCatalog.entries.get(`${base}_${cat}`)?.value.trim());
+          if (!["zero","one","two","few","many","other"].some(hasText)) continue;
           const missingSuffixes = requiredCats.filter(
-            (cat) => !tgtCatalog.entries.has(`${base}_${cat}`)
+            (cat) => !hasText(cat)
           );
           if (missingSuffixes.length > 0) {
             issues.push({

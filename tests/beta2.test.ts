@@ -56,3 +56,12 @@ it("prints runnable selections for uncovered JSON and nested gettext trees",()=>
  expect(r.inconclusiveReasons.join("\n")).toContain("wraith init --framework react --locales-dir Server/I18N");
  expect(r.inconclusiveReasons.join("\n")).toContain("wraith init --framework django --locales-dir cookbook/locale/tr");
 });
+it("distinguishes unfinished plural families and unrelated _other keys from partial plurals",()=>{
+ const {rootDir,write}=app();
+ write("package.json",{dependencies:{react:"18","react-i18next":"15"}});
+ write("messages/en.json",{reason_other:"Other reason",files_one:"One file",files_other:"{{count}} files"});
+ write("messages/de.json",{reason_other:"Sonstiger Grund"});
+ expect(runCheck({rootDir,gate:"broken"})).toMatchObject({outcome:"PASS",unfinishedCount:2});
+ write("messages/de.json",{reason_other:"Sonstiger Grund",files_other:"{{count}} Dateien"});
+ expect(runCheck({rootDir,gate:"broken"})).toMatchObject({outcome:"FAIL",countsByCode:{missing_plural_category:1}});
+});
