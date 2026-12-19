@@ -28,3 +28,9 @@ it("checks a complete Arabic pipe expansion while distinguishing a stray pipe",(
  expect(check("الآن|دقيقة|دقيقتان|{v} دقائق|{v} دقيقة|{v} دقيقة")).toContainEqual(expect.objectContaining({code:"placeholder_mismatch"}));
  expect(check("{n} min | oops")).not.toEqual([]);
 });
+it("recognizes unchanged non-ICU event fields with spaces under i18next",()=>{
+ const check=(target:string)=>validate("{Event name} by {Host}",target,"de",["double-mustache","icu"],{pluralModel:"i18next"});
+ expect(check("{Event name} von {Host}")).toEqual([]);
+ expect(check("{Event name} von {Person}")).not.toEqual([]);
+ expect(check("{Event name} von {Host")).not.toEqual([]);
+});
