@@ -138,3 +138,14 @@ it("reports all Angular feature catalog roots",()=>{
  const rootDir=project({"package.json":{dependencies:{"@angular/core":"20"}},"packages/ui/assets/i18n/en.json":{a:"A"},"packages/core/src/lib/i18n/en/info.json":{a:"A"}});
  expect(detectProjectAdapter(rootDir).detection.systems).toHaveLength(2);
 });
+it("retains known errors but reports incomplete coverage with their paths",()=>{
+ const rootDir=project({"package.json":{dependencies:{react:"19"}},"locales/en.json":{a:"A"},"locales/de.json":{},"translations/fr.json":{a:"A"}});
+ const result=runCheck({rootDir,scope:"translations"});
+ expect(result.outcome).toBe("INCONCLUSIVE");
+ expect(result.countsByCode.missing_key).toBe(1);
+ expect(result.coverage.skippedFiles.map(f=>f.file)).toContain("translations/fr.json");
+});
+it("discovers Compose resources separately from Android XML",()=>{
+ const rootDir=project({"app/src/main/res/values/strings.xml":"<resources/>","shared/src/commonMain/composeResources/values/strings.xml":"<resources/>"});
+ expect(detectProjectAdapter(rootDir).detection.systems).toHaveLength(2);
+});
