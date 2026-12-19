@@ -1,3 +1,5 @@
+import { renderedLiterals } from "./template-literals.js";
+import { scanHtml } from "./html.js";
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseSfc } from "@vue/compiler-sfc";
@@ -25,7 +27,7 @@ import {
   walkFiles,
 } from "./utils.js";
 
-const VUE_EXTS = new Set([".vue", ".ts", ".js"]);
+const VUE_EXTS = new Set([".html", ".vue", ".ts", ".js"]);
 
 interface VueAstNode {
   type: number;
@@ -86,14 +88,12 @@ function walkVueTemplate(
         surrounding: [],
       });
     }
-    // Direct string literal inside mustache interpolation: {{ 'Recent activity' }}
-    const literalMatch = /^\s*(['"])([^'"]+)\1\s*$/.exec(expr);
-    if (literalMatch && isLikelyUserFacingText(literalMatch[2])) {
+    for (const text of renderedLiterals(expr)) {
       out.hardcoded.push({
         file: relFile,
         line,
         column: col,
-        text: normalizeWhitespace(literalMatch[2]),
+        text,
         kind: "template-text",
         component: componentName,
         snippet,
@@ -274,6 +274,7 @@ export class VueNuxtAdapter implements ScannerAdapter {
       }
     );
 
+    const parseFailures: NonNullable<ScanSourceResult["parseFailures"]> = [];
     const hardcodedStrings: HardcodedStringFinding[] = [];
     const concatenations: ConcatenationFinding[] = [];
     const usageByKey: Record<string, UsageSite[]> = {};
@@ -283,11 +284,16 @@ export class VueNuxtAdapter implements ScannerAdapter {
     for (const absFile of files) {
       const relFile = path.relative(rootDir, absFile).replace(/\\/g, "/");
       const source = fs.readFileSync(absFile, "utf8");
+      if (relFile.endsWith(".html")) {
+        scanHtml(source, relFile, hardcodedStrings);
+        continue;
+      }
 
       if (absFile.endsWith(".vue")) {
         const componentName = path.basename(absFile, ".vue");
         const lines = source.split(/\r?\n/);
-        const { descriptor } = parseSfc(source, { filename: relFile });
+        const { descriptor, errors } = parseSfc(source, { filename: relFile });
+        for (const error of errors) parseFailures.push({ file: relFile, error: String(error) });
 
         if (descriptor.template?.ast) {
           walkVueTemplate(descriptor.template.ast as unknown as VueAstNode, relFile, componentName, lines, {
@@ -298,10 +304,11 @@ export class VueNuxtAdapter implements ScannerAdapter {
           });
         }
 
-        const scriptBlock = descriptor.scriptSetup ?? descriptor.script;
-        if (scriptBlock?.content) {
+        for (const scriptBlock of [descriptor.scriptSetup, descriptor.script]) {
+          if (!scriptBlock?.content) continue;
           const lineOffset = (scriptBlock.loc.start.line ?? 1) - 1;
           const res = scanJsTsFile(absFile, relFile, scriptBlock.content, { lineOffset });
+          parseFailures.push(...res.parseFailures);
           hardcodedStrings.push(...res.hardcodedStrings);
           concatenations.push(...res.concatenations);
           layoutRisks.push(...res.layoutRisks);
@@ -312,6 +319,7 @@ export class VueNuxtAdapter implements ScannerAdapter {
         }
       } else {
         const res = scanJsTsFile(absFile, relFile, source);
+        parseFailures.push(...res.parseFailures);
         hardcodedStrings.push(...res.hardcodedStrings);
         concatenations.push(...res.concatenations);
         layoutRisks.push(...res.layoutRisks);
@@ -329,6 +337,7 @@ export class VueNuxtAdapter implements ScannerAdapter {
       usageByKey,
       layoutRisks,
       hardcodedFormatting,
+      parseFailures,
     };
   }
 

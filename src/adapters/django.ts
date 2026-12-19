@@ -1,3 +1,4 @@
+import { decodeHTML } from "entities";
 import fs from "node:fs";
 import path from "node:path";
 import { resolveConfinedPath, validateLocaleTag } from "../core/security.js";
@@ -122,8 +123,8 @@ function scanDjangoTemplate(
   }
 
   // HTML text nodes & mixed {{ var }} fragments
-  for (const txtMatch of stripped.matchAll(/>([^<>]+)</g)) {
-    const raw = txtMatch[1];
+  for (const txtMatch of stripped.matchAll(/>([^<>]+)(?=<)/g)) {
+    const raw = decodeHTML(txtMatch[1]);
     const line = offsetToLine(source, (txtMatch.index ?? 0) + 1);
     const snippet = (lines[line - 1] ?? "").trim().slice(0, 120);
 

@@ -111,9 +111,10 @@ export class FlutterAdapter implements ScannerAdapter {
           });
         }
 
+        if (/^\s*\/\//.test(lineText)) continue;
         // Detect hardcoded UI strings inside Text('...'), Tooltip(message: '...'), labelText: '...'
         for (const m of lineText.matchAll(
-          /\b(?:Text|Tooltip)\s*\(\s*(?:message\s*:\s*)?(['"])([^'"$]+)\1/g
+          /\b(?:(?:Text|Tooltip)\s*\(\s*(?:message\s*:\s*)?|(?:labelText|hintText|helperText|errorText|tooltip|semanticLabel)\s*:\s*)(['"])((?:(?!\1)[^$\\])+)\1/g
         )) {
           const text = normalizeWhitespace(m[2]);
           if (isLikelyUserFacingText(text)) {

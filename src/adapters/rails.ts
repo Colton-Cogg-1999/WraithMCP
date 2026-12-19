@@ -1,3 +1,4 @@
+import { decodeHTML } from "entities";
 import fs from "node:fs";
 import path from "node:path";
 import { resolveConfinedPath, validateLocaleTag } from "../core/security.js";
@@ -75,6 +76,13 @@ function scanErbTemplate(
     }
 
     // Rails view helpers with hardcoded UI strings: link_to, button_to, f.submit, f.label, submit_tag, label_tag
+    for (const option of code.matchAll(/\b(placeholder|title|alt|aria_label):\s*(?:"([^"\\#]+)"|'([^'\\]+)')/g)) {
+      const text = normalizeWhitespace(option[2] ?? option[3]);
+      if (!isLikelyUserFacingText(text)) continue;
+      const at = line + code.slice(0, option.index).split("\n").length - 1;
+      out.hardcoded.push({ file: relFile, line: at, column: 0, text, kind: "attribute",
+        attribute: option[1], component: comp, snippet: lines[at - 1]?.trim().slice(0, 120) ?? "" });
+    }
     const helperRe =
       /\b(?:link_to|button_to|submit_tag|button_tag|[a-zA-Z_]\w*\.(?:submit|button))\s*(?:\(\s*|\s+)(['"])([^'"]+)\1/g;
     for (const hm of code.matchAll(helperRe)) {
@@ -156,8 +164,8 @@ function scanErbTemplate(
   }
 
   // Scan HTML text nodes between > ... <
-  for (const txtMatch of htmlOnly.matchAll(/>([^<>]+)</g)) {
-    const raw = txtMatch[1];
+  for (const txtMatch of htmlOnly.matchAll(/>([^<>]+)(?=<)/g)) {
+    const raw = decodeHTML(txtMatch[1]);
     const text = normalizeWhitespace(raw);
     if (!isLikelyUserFacingText(text)) continue;
     const line = offsetToLine(source, (txtMatch.index ?? 0) + 1);

@@ -1,3 +1,4 @@
+import { scanHtml } from "./html.js";
 import fs from "node:fs";
 import path from "node:path";
 import { HardcodedFormattingFinding } from "../core/formatting-scanner.js";
@@ -17,10 +18,7 @@ import {
   discoverJsonLocaleFiles,
   getAllDependencies,
   inspectLayoutClasses,
-  isLikelyUserFacingText,
-  normalizeWhitespace,
   readPackageJson,
-  USER_FACING_ATTRIBUTES,
   walkFiles,
 } from "./utils.js";
 
@@ -63,23 +61,7 @@ function scanAstroTemplate(
     }
   }
 
-  // 2. Scan user-facing static attributes (placeholder, title, aria-label, alt, label)
-  for (const m of stripped.matchAll(/\b([a-zA-Z0-9_-]+)\s*=\s*["']([^"'{}]+)["']/g)) {
-    const attr = m[1].toLowerCase();
-    const val = normalizeWhitespace(m[2]);
-    if (USER_FACING_ATTRIBUTES.has(attr) && isLikelyUserFacingText(val)) {
-      const line = baseLineOffset + offsetToLine(stripped, m.index ?? 0);
-      out.hardcoded.push({
-        file: relFile,
-        line,
-        column: 0,
-        text: val,
-        kind: "attribute",
-        component: componentName,
-        snippet: (lines[line - baseLineOffset - 1] ?? "").trim().slice(0, 120),
-      });
-    }
-  }
+  scanHtml(stripped, relFile, out.hardcoded, { offset: baseLineOffset, component: componentName, astro: true });
 
   // 3. Scan template expressions `{ ... }` for t('key'), m.key(), and string concatenations
   for (const m of stripped.matchAll(/\{([^{}]+)\}/g)) {
@@ -103,26 +85,6 @@ function scanAstroTemplate(
         expression: expr.trim().slice(0, 120),
         reason: "String concatenation inside Astro template expression breaks word order.",
         component: componentName,
-      });
-    }
-  }
-
-  // 4. Scan visible text between tags `>text<`
-  for (const m of stripped.matchAll(/<([a-zA-Z][a-zA-Z0-9:-]*)(?:\s[^>]*)?>([^<>]+)</g)) {
-    const tag = m[1].toLowerCase();
-    if (["script", "style", "code", "pre"].includes(tag)) continue;
-    const rawText = m[2].replace(/\{[^{}]*\}/g, " ");
-    const text = normalizeWhitespace(rawText);
-    if (isLikelyUserFacingText(text)) {
-      const line = baseLineOffset + offsetToLine(stripped, (m.index ?? 0) + m[0].indexOf(">") + 1);
-      out.hardcoded.push({
-        file: relFile,
-        line,
-        column: 0,
-        text,
-        kind: "template-text",
-        component: componentName,
-        snippet: (lines[line - baseLineOffset - 1] ?? "").trim().slice(0, 120),
       });
     }
   }
@@ -167,6 +129,7 @@ export class AstroAdapter implements ScannerAdapter {
     options: { sourcePaths: string[]; ignore: string[]; i18nLibrary?: string | null }
   ): ScanSourceResult {
     const files = walkFiles(rootDir, options.sourcePaths, options.ignore, ASTRO_EXTS);
+    const parseFailures: NonNullable<ScanSourceResult["parseFailures"]> = [];
     const hardcodedStrings: HardcodedStringFinding[] = [];
     const concatenations: ConcatenationFinding[] = [];
     const hardcodedFormatting: HardcodedFormattingFinding[] = [];
@@ -178,6 +141,18 @@ export class AstroAdapter implements ScannerAdapter {
       const ext = path.extname(filePath);
       const source = fs.readFileSync(filePath, "utf8");
 
+      const scanScript = (code: string, lineOffset: number) => {
+        const res = scanJsTsFile(filePath, relFile, code, { lineOffset });
+        parseFailures.push(...res.parseFailures);
+        hardcodedStrings.push(...res.hardcodedStrings);
+        concatenations.push(...res.concatenations);
+        hardcodedFormatting.push(...res.hardcodedFormatting);
+        layoutRisks.push(...res.layoutRisks);
+        for (const [k, sites] of Object.entries(res.usageByKey)) {
+          usageByKey[k] = [...(usageByKey[k] ?? []), ...sites];
+        }
+      };
+
       if (ext === ".astro") {
         const componentName = path.basename(filePath, ".astro");
         const fmMatch = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -185,17 +160,17 @@ export class AstroAdapter implements ScannerAdapter {
         let baseLineOffset = 0;
 
         if (fmMatch) {
-          const frontmatter = fmMatch[1];
-          const fmScan = scanJsTsFile(filePath, relFile, frontmatter, { lineOffset: 1 });
-          hardcodedStrings.push(...fmScan.hardcodedStrings);
-          concatenations.push(...fmScan.concatenations);
-          hardcodedFormatting.push(...(fmScan.hardcodedFormatting ?? []));
-          layoutRisks.push(...fmScan.layoutRisks);
-          for (const [k, sites] of Object.entries(fmScan.usageByKey)) {
-            usageByKey[k] = [...(usageByKey[k] ?? []), ...sites];
-          }
+          scanScript(fmMatch[1], 1);
           baseLineOffset = fmMatch[0].split(/\r?\n/).length - 1;
           template = source.slice(fmMatch[0].length);
+        }
+
+        const markup = template.replace(/<!--[\s\S]*?-->/g, m => m.replace(/[^\n]/g, " "));
+        for (const match of markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+          const type = /\btype\s*=\s*["']([^"']+)["']/i.exec(match[1])?.[1];
+          if (type && !/^(?:module|(?:text|application)\/(?:java|type)script)$/i.test(type)) continue;
+          const start = match.index! + match[0].indexOf(">") + 1;
+          scanScript(match[2], baseLineOffset + offsetToLine(markup, start) - 1);
         }
 
         scanAstroTemplate(template, baseLineOffset, relFile, componentName, {
@@ -205,14 +180,7 @@ export class AstroAdapter implements ScannerAdapter {
           layoutRisks,
         });
       } else {
-        const res = scanJsTsFile(filePath, relFile, source);
-        hardcodedStrings.push(...res.hardcodedStrings);
-        concatenations.push(...res.concatenations);
-        hardcodedFormatting.push(...(res.hardcodedFormatting ?? []));
-        layoutRisks.push(...res.layoutRisks);
-        for (const [k, sites] of Object.entries(res.usageByKey)) {
-          usageByKey[k] = [...(usageByKey[k] ?? []), ...sites];
-        }
+        scanScript(source, 0);
       }
     }
 
@@ -223,7 +191,7 @@ export class AstroAdapter implements ScannerAdapter {
       hardcodedFormatting,
       layoutRisks,
       usageByKey,
-      parseFailures: [],
+      parseFailures,
     };
   }
 

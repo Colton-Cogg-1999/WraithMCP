@@ -1,3 +1,4 @@
+import { renderedLiterals } from "./template-literals.js";
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseSvelte } from "svelte/compiler";
@@ -49,6 +50,10 @@ interface SvelteNode {
   body?: SvelteNode;
   consequent?: SvelteNode;
   alternate?: SvelteNode;
+  pending?: SvelteNode;
+  then?: SvelteNode;
+  catch?: SvelteNode;
+  fallback?: SvelteNode;
   expression?: { start?: number; end?: number };
 }
 
@@ -64,7 +69,8 @@ function walkSvelteNode(
     usageByKey: Record<string, UsageSite[]>;
     layoutRisks: LayoutRiskFinding[];
   },
-  parentTag?: string
+  parentTag?: string,
+  visibleExpression = true
 ): void {
   if (!node || typeof node !== "object") return;
   const line = offsetToLine(source, node.start ?? 0);
@@ -87,6 +93,11 @@ function walkSvelteNode(
 
   if (node.type === "ExpressionTag" && node.start !== undefined && node.end !== undefined) {
     const rawExpr = source.slice(node.start, node.end);
+    if (visibleExpression && !["code", "pre"].includes(parentTag ?? "")) {
+      for (const text of renderedLiterals(rawExpr.slice(1, -1))) {
+        out.hardcoded.push({ file: relFile, line, column: 0, text, kind: "template-text", component: componentName, snippet });
+      }
+    }
     // Paraglide m.some_key() or svelte-i18n $_('key') / $t('key')
     for (const m of rawExpr.matchAll(/\bm\.([a-zA-Z0-9_]+)\s*\(/g)) {
       const key = m[1];
@@ -161,7 +172,7 @@ function walkSvelteNode(
         }
         for (const v of valNodes) {
           if (v.type === "ExpressionTag") {
-            walkSvelteNode(v, source, relFile, componentName, lines, out, node.name);
+            walkSvelteNode(v, source, relFile, componentName, lines, out, node.name, USER_FACING_ATTRIBUTES.has(attr.name));
           }
         }
       }
@@ -193,6 +204,9 @@ function walkSvelteNode(
     }
   }
 
+  for (const branch of [node.pending, node.then, node.catch, node.fallback]) {
+    if (branch) walkSvelteNode(branch, source, relFile, componentName, lines, out, parentTag);
+  }
   if (node.body) walkSvelteNode(node.body, source, relFile, componentName, lines, out, parentTag);
   if (node.consequent) walkSvelteNode(node.consequent, source, relFile, componentName, lines, out, parentTag);
   if (node.alternate) walkSvelteNode(node.alternate, source, relFile, componentName, lines, out, parentTag);
@@ -252,6 +266,7 @@ export class SvelteKitAdapter implements ScannerAdapter {
       }
     );
 
+    const parseFailures: NonNullable<ScanSourceResult["parseFailures"]> = [];
     const hardcodedStrings: HardcodedStringFinding[] = [];
     const concatenations: ConcatenationFinding[] = [];
     const usageByKey: Record<string, UsageSite[]> = {};
@@ -268,7 +283,8 @@ export class SvelteKitAdapter implements ScannerAdapter {
         try {
           const ast = parseSvelte(source, { modern: true }) as unknown as {
             fragment?: SvelteNode;
-            instance?: { start: number; end: number };
+            instance?: { content: { start: number; end: number } };
+            module?: { content: { start: number; end: number } };
           };
           if (ast.fragment) {
             walkSvelteNode(ast.fragment, source, relFile, componentName, lines, {
@@ -278,11 +294,12 @@ export class SvelteKitAdapter implements ScannerAdapter {
               layoutRisks,
             });
           }
-          // Extract <script> inner content for Babel analysis
-          const scriptMatch = /<script\b[^>]*>([\s\S]*?)<\/script>/i.exec(source);
-          if (scriptMatch) {
-            const lineOffset = offsetToLine(source, scriptMatch.index) - 1;
-            const res = scanJsTsFile(absFile, relFile, scriptMatch[1], { lineOffset });
+          for (const block of [ast.module, ast.instance]) {
+            if (!block) continue;
+            const { start, end } = block.content;
+            const lineOffset = offsetToLine(source, start) - 1;
+            const res = scanJsTsFile(absFile, relFile, source.slice(start, end), { lineOffset });
+            parseFailures.push(...res.parseFailures);
             hardcodedStrings.push(...res.hardcodedStrings);
             concatenations.push(...res.concatenations);
             layoutRisks.push(...res.layoutRisks);
@@ -291,11 +308,12 @@ export class SvelteKitAdapter implements ScannerAdapter {
               usageByKey[k] = [...(usageByKey[k] ?? []), ...sites];
             }
           }
-        } catch {
-          // Skip unparseable template
+        } catch (error) {
+          parseFailures.push({ file: relFile, error: String(error) });
         }
       } else {
         const res = scanJsTsFile(absFile, relFile, source);
+        parseFailures.push(...res.parseFailures);
         hardcodedStrings.push(...res.hardcodedStrings);
         concatenations.push(...res.concatenations);
         layoutRisks.push(...res.layoutRisks);
@@ -313,6 +331,7 @@ export class SvelteKitAdapter implements ScannerAdapter {
       usageByKey,
       layoutRisks,
       hardcodedFormatting,
+      parseFailures,
     };
   }
 

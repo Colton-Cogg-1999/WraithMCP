@@ -970,10 +970,14 @@ function checkProject(options: CheckOptions, parent?: WraithConfig): CheckSummar
   // or when unscanned UI template/MDX files exist under sourcePaths)
   if (adapter && !options.skipScan) {
     const adapterExts: Record<string, string[]> = {
-      "react-nextjs": [".tsx", ".jsx", ".ts", ".js", ".mjs"],
-      "vue-nuxt": [".vue", ".ts", ".js"],
+      "react-nextjs": [".html", ".tsx", ".jsx", ".ts", ".js", ".mjs"],
+      "vue-nuxt": [".html", ".vue", ".ts", ".js"],
       sveltekit: [".svelte", ".ts", ".js"],
       astro: [".astro", ".ts", ".tsx", ".js", ".jsx"],
+      electron: [".html", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"],
+      flutter: [".dart"],
+      android: [".kt", ".java", ".xml"],
+      ios: [".swift"],
       angular: [".html", ".ts"],
       rails: [".erb", ".rb"],
       django: [".html", ".py"],

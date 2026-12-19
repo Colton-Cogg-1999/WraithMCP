@@ -1,3 +1,4 @@
+import { scanHtml } from "./html.js";
 import path from "node:path";
 import { HardcodedFormattingFinding } from "../core/formatting-scanner.js";
 import { resolveConfinedPath, validateLocaleTag } from "../core/security.js";
@@ -20,7 +21,7 @@ import {
 } from "./utils.js";
 import fs from "node:fs";
 
-const ELECTRON_EXTS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
+const ELECTRON_EXTS = new Set([".html", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
 
 export class ElectronAdapter implements ScannerAdapter {
   readonly id = "electron";
@@ -62,6 +63,7 @@ export class ElectronAdapter implements ScannerAdapter {
     options: { sourcePaths: string[]; ignore: string[]; i18nLibrary?: string | null }
   ): ScanSourceResult {
     const files = walkFiles(rootDir, options.sourcePaths, [...options.ignore, "out", "release"], ELECTRON_EXTS);
+    const parseFailures: NonNullable<ScanSourceResult["parseFailures"]> = [];
     const hardcodedStrings: HardcodedStringFinding[] = [];
     const concatenations: ConcatenationFinding[] = [];
     const hardcodedFormatting: HardcodedFormattingFinding[] = [];
@@ -71,7 +73,12 @@ export class ElectronAdapter implements ScannerAdapter {
     for (const filePath of files) {
       const relFile = path.relative(rootDir, filePath).replace(/\\/g, "/");
       const source = fs.readFileSync(filePath, "utf8");
+      if (relFile.endsWith(".html")) {
+        scanHtml(source, relFile, hardcodedStrings);
+        continue;
+      }
       const res = scanJsTsFile(filePath, relFile, source);
+      parseFailures.push(...res.parseFailures);
       hardcodedStrings.push(...res.hardcodedStrings);
       concatenations.push(...res.concatenations);
       hardcodedFormatting.push(...(res.hardcodedFormatting ?? []));
@@ -88,7 +95,7 @@ export class ElectronAdapter implements ScannerAdapter {
       hardcodedFormatting,
       layoutRisks,
       usageByKey,
-      parseFailures: [],
+      parseFailures,
     };
   }
 

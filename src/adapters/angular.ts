@@ -1,3 +1,4 @@
+import { renderedLiterals } from "./template-literals.js";
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseTs } from "@babel/parser";
@@ -36,7 +37,13 @@ function scanTemplate(html: string, file: string, offset: number, out: ScanSourc
   function visit(node: TemplateChildNode) {
     const line = node.loc.start.line;
     if (node.type === NodeTypes.TEXT) literal(node.content, line);
-    if (node.type === NodeTypes.INTERPOLATION) expression(node.content.loc.source, line);
+    if (node.type === NodeTypes.INTERPOLATION) {
+      const raw = node.content.loc.source;
+      expression(raw, line);
+      if (!/\|\s*(translate|transloco)\b/.test(raw)) {
+        for (const text of renderedLiterals(raw)) literal(text, line);
+      }
+    }
     if (node.type !== NodeTypes.ELEMENT || ["script", "style", "code", "pre"].includes(node.tag)) return;
     let translated = false;
     for (const attr of node.props) {

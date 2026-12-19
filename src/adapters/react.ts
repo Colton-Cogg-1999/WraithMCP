@@ -1,3 +1,4 @@
+import { scanHtml } from "./html.js";
 import fs from "node:fs";
 import path from "node:path";
 import { parse as babelParse } from "@babel/parser";
@@ -42,7 +43,7 @@ const traverse: TraverseFn =
     ? (_traverse as unknown as TraverseFn)
     : _traverse.default;
 
-const REACT_EXTS = new Set([".tsx", ".jsx", ".ts", ".js", ".mjs"]);
+const REACT_EXTS = new Set([".html", ".tsx", ".jsx", ".ts", ".js", ".mjs"]);
 const TOAST_CALLEES = new Set(["toast", "alert", "confirm", "notify"]);
 const TOAST_METHODS = new Set(["success", "error", "info", "warning", "loading", "message", "custom", "alert", "confirm"]);
 const LOGGER_CALLEES = new Set(["console", "logger", "log", "pino", "winston", "debug"]);
@@ -50,6 +51,17 @@ const ZOD_VALIDATION_METHODS = new Set(["email", "min", "max", "length", "regex"
 const SQL_QUERY_RE = /^\s*(?:SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+TABLE|ALTER\s+TABLE|WITH)\b/i;
 const AUTH_HEADER_PREFIX_RE = /^(?:Bearer|Basic|Token|Digest|ApiKey)\s+$/i;
 const CLASS_HELPER_CALLEES = new Set(["cn", "clsx", "classNames", "classnames", "twMerge", "cva"]);
+
+// Match the direct message of throw Error(...) without hiding nested calls
+// or props that happen to contain error text.
+function isThrownErrorMessage(p: NodePath): boolean {
+  const call = p.parentPath;
+  return !!call && call.isCallExpression() &&
+    call.node.arguments[0] === p.node &&
+    t.isIdentifier(call.node.callee, { name: "Error" }) &&
+    !call.scope.hasBinding("Error", true) &&
+    t.isThrowStatement(call.parent);
+}
 
 function extractClassLiteralsFromExpr(expr: t.Expression | t.JSXEmptyExpression): string[] {
   const out: string[] = [];
@@ -253,6 +265,7 @@ export function scanJsTsFile(
   try {
     ast = babelParse(sourceCode, {
       sourceType: "unambiguous",
+      allowReturnOutsideFunction: relFile.endsWith(".astro"),
       plugins: [
         "jsx",
         "typescript",
@@ -630,10 +643,28 @@ export function scanJsTsFile(
       }
     },
 
+    AssignmentExpression(p) {
+      const { left, right } = p.node;
+      if (!t.isMemberExpression(left) || left.computed || !t.isIdentifier(left.property)) return;
+      if (!["textContent", "innerText"].includes(left.property.name)) return;
+      const found: Array<{ text: string; line: number; col: number }> = [];
+      const binding = t.isIdentifier(right) ? p.scope.getBinding(right.name) : undefined;
+      const value = binding?.constant && binding.path.isVariableDeclarator() ? binding.path.node.init : right;
+      if (!value || (t.isIdentifier(right) && jsxRenderedVars.has(right.name))) return;
+      collectJsxExprStrings(value, found);
+      for (const item of found) {
+        if (hardcodedStrings.some(entry => entry.line === item.line + lineOffset && entry.column === item.col)) continue;
+        hardcodedStrings.push({
+          file: relFile, line: item.line + lineOffset, column: item.col, text: item.text,
+          kind: "template-text", component: findEnclosingComponent(p), snippet: getSnippet(item.line),
+        });
+      }
+    },
+
     AssignmentPattern(p) {
       // Component default props: { heading = "No projects yet", description = "..." }
       if (t.isIdentifier(p.node.left) && t.isStringLiteral(p.node.right)) {
-        if (isUserFacingPropName(p.node.left.name) && isLikelyUserFacingText(p.node.right.value)) {
+        if (!/^h[1-6]$/.test(p.node.right.value) && isUserFacingPropName(p.node.left.name) && isLikelyUserFacingText(p.node.right.value)) {
           const line = (p.node.right.loc?.start.line ?? 1) + lineOffset;
           hardcodedStrings.push({
             file: relFile,
@@ -714,6 +745,7 @@ export function scanJsTsFile(
             : "";
         if (isMetadata && !["title", "description", "applicationName"].includes(propName)) continue;
         if (!isLikelyUserFacingText(prop.value.value)) continue;
+        if (/^textSizes?$/i.test(varName) && /^text-[a-z0-9]+$/i.test(prop.value.value)) continue;
         const line = (prop.value.loc?.start.line ?? 1) + lineOffset;
         hardcodedStrings.push({
           file: relFile,
@@ -745,10 +777,16 @@ export function scanJsTsFile(
       if (!t.isStringLiteral(value) || !isLikelyUserFacingText(value.value)) return;
       const name = t.isIdentifier(key) ? key.name : t.isStringLiteral(key) ? key.value : "";
       if (!isUserFacingPropName(name)) return;
-      // Restrict nested option labels to objects passed directly as JSX props.
+      // Navigation model labels and toast actions are also rendered outside JSX.
+      const link = name === "label" && p.parentPath.isObjectExpression() &&
+        p.parentPath.node.properties.some(prop => t.isObjectProperty(prop) &&
+          t.isIdentifier(prop.key) && ["href", "to"].includes(prop.key.name));
       let parent = p.parentPath.parentPath;
       while (parent?.isArrayExpression() || parent?.isObjectProperty() || parent?.isObjectExpression()) parent = parent.parentPath;
-      if (!parent?.isJSXExpressionContainer() || !parent.parentPath.isJSXAttribute()) return;
+      const toast = parent?.isCallExpression() && t.isMemberExpression(parent.node.callee) &&
+        t.isIdentifier(parent.node.callee.object, { name: "toast" }) &&
+        t.isIdentifier(parent.node.callee.property, { name: "add" });
+      if (!link && !toast && !(parent?.isJSXExpressionContainer() && parent.parentPath.isJSXAttribute())) return;
       hardcodedStrings.push({
         file: relFile, line: (value.loc?.start.line ?? 1) + lineOffset,
         column: value.loc?.start.column ?? 0, text: normalizeWhitespace(value.value),
@@ -890,6 +928,21 @@ export function scanJsTsFile(
     CallExpression(p) {
       const callee = p.node.callee;
       const line = (p.node.loc?.start.line ?? 1) + lineOffset;
+
+      if (t.isMemberExpression(callee) && t.isIdentifier(callee.property, { name: "setAttribute" })) {
+        const [attr, value] = p.node.arguments;
+        if (t.isStringLiteral(attr) && isUserFacingPropName(attr.value) && t.isExpression(value)) {
+          const found: Array<{ text: string; line: number; col: number }> = [];
+          collectJsxExprStrings(value, found);
+          for (const item of found) {
+            hardcodedStrings.push({
+              file: relFile, line: item.line + lineOffset, column: item.col, text: item.text,
+              kind: "attribute", attribute: attr.value, component: findEnclosingComponent(p),
+              snippet: getSnippet(item.line),
+            });
+          }
+        }
+      }
 
       // 0a. react-intl defineMessages({ k: { id: "foo.bar", defaultMessage: "..." } }) / defineMessage({ id: "..." })
       if (t.isIdentifier(callee) && (callee.name === "defineMessages" || callee.name === "defineMessage")) {
@@ -1137,6 +1190,7 @@ export function scanJsTsFile(
       if (p.node.operator !== "+") return;
       if (t.isBinaryExpression(p.parent) && p.parent.operator === "+") return;
 
+      if (isThrownErrorMessage(p)) return;
       const parts = collectBinaryParts(p.node);
       const stringParts = parts.filter((part): part is t.StringLiteral => t.isStringLiteral(part));
       const dynamicParts = parts.filter((part) => !t.isStringLiteral(part));
@@ -1221,6 +1275,27 @@ export function scanJsTsFile(
     TemplateLiteral(p) {
       if (p.node.expressions.length === 0) return;
       if (t.isTaggedTemplateExpression(p.parent)) return;
+      if (isThrownErrorMessage(p)) return;
+      if (p.node.leadingComments?.some(comment => comment.value.trim().toLowerCase() === "graphql")) return;
+      const parent = p.parent;
+      const memberCall = t.isCallExpression(parent) && t.isMemberExpression(parent.callee) &&
+        !parent.callee.computed && t.isIdentifier(parent.callee.property) ? parent.callee.property.name : undefined;
+      if (memberCall && ["querySelector", "querySelectorAll", "closest", "matches"].includes(memberCall)) return;
+      if (/^\s*user-agent:\s*/i.test(p.node.quasis[0].value.raw) && /robots\.txt\.[jt]s$/.test(relFile)) return;
+
+      const target = t.isAssignmentExpression(parent) && t.isMemberExpression(parent.left) ? parent.left : undefined;
+      if (target && !target.computed && t.isIdentifier(target.property, { name: "className" })) return;
+      if (target && t.isMemberExpression(target.object) && t.isIdentifier(target.object.property, { name: "style" })) return;
+
+      const header = memberCall === "set" && t.isCallExpression(parent) && parent.arguments[1] === p.node
+        ? parent.arguments[0] : target?.property;
+      if (
+        ((t.isStringLiteral(header) && /^authorization$/i.test(header.value)) ||
+          (target && !target.computed && t.isIdentifier(header) && /^authorization$/i.test(header.name))) &&
+        p.node.expressions.length === 1 &&
+        AUTH_HEADER_PREFIX_RE.test(p.node.quasis[0].value.raw) &&
+        p.node.quasis[1]?.value.raw === ""
+      ) return;
 
       // Skip non-user-facing JSX attributes (className, href, src, etc.)
       const parentAttr = p.findParent((anc) => t.isJSXAttribute(anc.node));
@@ -1387,6 +1462,10 @@ export class ReactNextAdapter implements ScannerAdapter {
     for (const absFile of files) {
       const relFile = path.relative(rootDir, absFile).replace(/\\/g, "/");
       const code = fs.readFileSync(absFile, "utf8");
+      if (relFile.endsWith(".html")) {
+        scanHtml(code, relFile, hardcodedStrings);
+        continue;
+      }
       const res = scanJsTsFile(absFile, relFile, code, { cssRulesByClass });
       hardcodedStrings.push(...res.hardcodedStrings);
       concatenations.push(...res.concatenations);
