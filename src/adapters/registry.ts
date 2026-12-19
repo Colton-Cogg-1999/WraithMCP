@@ -216,8 +216,10 @@ export function detectProjectAdapter(
       subMatches.every(m => m.detection.localesDir && Object.keys(m.detection.localeFiles).length)
       ? subMatches.map(m => path.relative(absRoot, m.subDir).split(path.sep).join("/")) : undefined;
     const systems = [...byRoot].map(([dir, m]) => ({ framework: m.detection.framework, path: dir }));
-    return { adapter: null, detection: {
-      framework: "unknown", i18nLibrary: null, confidence: 0, localesDir: null,
+    const scanner = kinds.size === 1 && !workspaceApps ? [...byRoot.values()][0] : undefined;
+    return { adapter: scanner?.adapter ?? null, detection: {
+      framework: scanner?.detection.framework ?? "unknown", i18nLibrary: scanner?.detection.i18nLibrary ?? null,
+      confidence: scanner?.detection.confidence ?? 0, localesDir: null,
       localeFiles: {}, placeholderSyntaxes: [], systems, workspaceApps,
       notes: ["Multiple localization systems. Choose one with wraith init --framework <name> --locales-dir <path>. " +
         systems.map(s => s.framework + " " + s.path).join(", ")],

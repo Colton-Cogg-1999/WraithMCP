@@ -154,3 +154,11 @@ it("does not reinterpret one namespace as many when iw and he coexist",()=>{
  const {adapter,detection}=detectProjectAdapter(root);
  expect(loadSourceCatalog(adapter!,detection,"en").entries.has("save")).toBe(true);
 });
+it("retains a Django scanner across multiple gettext domains but requires a choice for edits",()=>{
+ const rootDir=project({"manage.py":"","locale/de/LC_MESSAGES/django.po":"msgid \"Hi\"\nmsgstr \"Hallo\"","docs/locale/de/LC_MESSAGES/django.po":"msgid \"Hi\"\nmsgstr \"Hallo\""});
+ const found=detectProjectAdapter(rootDir);
+ expect(found.detection.framework).toBe("django");
+ expect(found.adapter?.id).toBe("django");
+ expect(runCheck({rootDir,scope:"translations"}).outcome).toBe("INCONCLUSIVE");
+ expect(applyTranslations({rootDir,targetLocale:"de",translations:[{key:"Hi",value:"Guten Tag"}]}).ok).toBe(false);
+});

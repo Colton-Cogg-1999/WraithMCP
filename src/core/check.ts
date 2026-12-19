@@ -198,6 +198,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
   const unsupportedConstructs: Array<{ file?: string; key?: string; description: string }> = [];
   const executedChecks: string[] = [];
   const inconclusiveReasons: string[] = [];
+  if (adapter && detection.systems) inconclusiveReasons.push(...detection.notes);
   let documentsChecked = 0;
   let documentsUnchecked = 0;
   let unscannedFileTypes: Record<string, number> = {};

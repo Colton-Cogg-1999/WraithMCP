@@ -82,7 +82,7 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
     config.paths.locales
   );
 
-  if (!adapter) {
+  if (!adapter || detection.systems) {
     return {
       ok: false,
       targetLocale: options.targetLocale,
