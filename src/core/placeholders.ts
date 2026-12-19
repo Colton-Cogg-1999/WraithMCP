@@ -374,8 +374,12 @@ export function validateTranslationString(
     });
   }
 
-  const src = extractPlaceholders(sourceText, syntaxes);
-  const tgt = extractPlaceholders(targetText, syntaxes);
+  // React Trans uses numeric component tags which are invalid ICU tag names.
+  const normalize = (text: string) => options?.pluralModel === "i18next"
+    ? text.replace(/<(\/?)(\d+)(?=\s*\/?>)/g, "<$1component$2")
+    : text;
+  const src = extractPlaceholders(normalize(sourceText), syntaxes);
+  const tgt = extractPlaceholders(normalize(targetText), syntaxes);
 
   if (tgt.icuError) {
     problems.push({

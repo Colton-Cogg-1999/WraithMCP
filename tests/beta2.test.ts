@@ -74,3 +74,9 @@ it("matches a zero branch against its actual source branch, retaining named argu
  expect(validate("Keine für %{user}")).toEqual([]);
  expect(validate("Keine").some(p=>p.code==="placeholder_mismatch")).toBe(true);
 });
+it("checks numeric React Trans tags as markup rather than ICU arguments",()=>{
+ const source="Please <3>sign in</3>.<br />Continue";
+ const validate=(value:string)=>validateTranslationString(source,value,"de",["double-mustache","icu"],{pluralModel:"i18next"});
+ expect(validate("Bitte <3>anmelden</3>.<br />Weiter")).toEqual([]);
+ expect(validate("Bitte <4>anmelden</4>.<br />Weiter").some(p=>p.code==="inline_tag_mismatch")).toBe(true);
+});
