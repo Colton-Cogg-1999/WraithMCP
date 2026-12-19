@@ -62,3 +62,14 @@ it("requires the count in Ukrainian ICU one even when English spells it out",()=
  const src="{n, plural, one {one day} other {# days}}";
  expect(validate(src,"{n, plural, one {день} few {# дні} many {# днів} other {# дня}}","uk",["icu"])).toContainEqual(expect.objectContaining({code:"placeholder_mismatch"}));
 });
+
+it("rejects unbalanced and swapped JSON interpolation delimiters without breaking nested ICU",()=>{
+ const problems=(a:string,b:string)=>validate(a,b,"de",["icu","double-mustache"],{pluralModel:"i18next"});
+ for(const b of ["{{name}","{ {name}}","{name}}","{name}","{{name}}}","{{{name}}}"]){
+  expect(problems("{{name}}",b),b).toContainEqual(expect.objectContaining({code:"placeholder_mismatch"}));
+ }
+ expect(problems("{name}","{{name}}")).toContainEqual(expect.objectContaining({code:"placeholder_mismatch"}));
+ expect(problems("Hi {{ name }}","Hallo {{name}}")).toEqual([]);
+ const plural="{n, plural, one {{name} has one} other {{name} has #}}";
+ expect(validate(plural,plural,"en",["icu"])).toEqual([]);
+});

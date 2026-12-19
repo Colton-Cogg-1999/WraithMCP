@@ -337,6 +337,27 @@ export function extractPlaceholders(
   };
 }
 
+// A JSON catalog may accept both syntaxes. Parsing each side independently
+// loses delimiter width. Never interpret nested ICU branches as interpolation.
+function braceMismatch(source: string, target: string): string | undefined {
+  const complex = /\{\s*[^{} ,]+\s*,\s*(?:plural|selectordinal|select)\s*,/;
+  if (complex.test(source) || complex.test(target)) return;
+  const tokens = /((?:\{\s*)+)([\p{L}\p{N}_.-]+)((?:\s*\})+)/gu;
+  const allowed = new Map<string, Set<number>>();
+  for (const [,open,name,close] of source.matchAll(tokens)) {
+    const width = open.trim().length;
+    if (width > 2 || width !== close.trim().length || open.trim().includes(" ")) continue;
+    if (!allowed.has(name)) allowed.set(name, new Set());
+    allowed.get(name)!.add(width);
+  }
+  for (const [,open,name,close] of target.matchAll(tokens)) {
+    const widths = allowed.get(name);
+    if (!widths) continue;
+    const width = open.trim().length;
+    if (!widths.has(width) || open.trim() !== "{".repeat(width) || close.trim() !== "}".repeat(width)) return name;
+  }
+}
+
 export interface PluralValidationContext {
   suffixCategory?: string;
   sourcePlurals?: Record<string, string>;
@@ -396,6 +417,15 @@ export function validateTranslationString(
     : text;
   const src = extractPlaceholders(normalize(sourceText), syntaxes);
   const tgt = extractPlaceholders(normalize(targetText), syntaxes);
+
+  if (syntaxes.some(s => s === "double-mustache" || s === "single-brace" || s === "icu")) {
+    const field = braceMismatch(sourceText, targetText);
+    if (field) problems.push({
+      code: "placeholder_mismatch",
+      message: `Incorrect interpolation braces around "${field}". Match the source delimiters.`,
+      details: { field },
+    });
+  }
 
   if (tgt.icuError) {
     problems.push({
