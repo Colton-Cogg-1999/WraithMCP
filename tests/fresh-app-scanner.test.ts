@@ -134,3 +134,14 @@ describe("Fresh unseen app scanner recall & precision (N7)", () => {
     expect(fps).toEqual([]);
   });
 });
+
+it("finds static template text on both sides of an inline link", () => {
+  const dir = mkProject({
+    "package.json": JSON.stringify({ dependencies: { react: "19" } }),
+    "src/Home.tsx": 'export const Home = () => <p className={`grow`}>{`Visit `}<a href="/">Acme</a>{` for more options.`}</p>;',
+  });
+  const found = scanProject({ rootDir: dir }).hardcodedStrings.items.map(h => h.text);
+  expect(found).toContain("Visit");
+  expect(found).toContain("for more options.");
+  expect(found).not.toContain("grow");
+});

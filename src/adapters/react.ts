@@ -120,10 +120,11 @@ function collectJsxExprStrings(
 ): void {
   if (t.isJSXEmptyExpression(expr)) return;
   const unwrapped = unwrapTsExpression(expr);
-  if (t.isStringLiteral(unwrapped)) {
-    if (isLikelyUserFacingText(unwrapped.value)) {
+  if (t.isStringLiteral(unwrapped) || (t.isTemplateLiteral(unwrapped) && !unwrapped.expressions.length)) {
+    const value = t.isStringLiteral(unwrapped) ? unwrapped.value : unwrapped.quasis[0]?.value.cooked;
+    if (value && isLikelyUserFacingText(value)) {
       out.push({
-        text: normalizeWhitespace(unwrapped.value),
+        text: normalizeWhitespace(value),
         line: unwrapped.loc?.start.line ?? 1,
         col: unwrapped.loc?.start.column ?? 0,
       });
