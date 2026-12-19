@@ -289,6 +289,8 @@ export function getAllDependencies(pkg: Record<string, unknown> | null): Record<
  * Supports flat `<dir>/<locale>.json` (including underscore variants like `pt_BR.json`),
  * and nested `<dir>/<locale>/<namespace>.json` (react-i18next).
  */
+export const jsonCatalogRoots = new WeakMap<string[], { root: string; namespaced: boolean }>();
+
 export function discoverJsonLocaleFiles(
   rootDir: string,
   candidateDirs: string[]
@@ -327,6 +329,9 @@ export function discoverJsonLocaleFiles(
     }
 
     if (Object.keys(localeFiles).length > 0) {
+      const lists = Object.values(localeFiles);
+      const namespaced = lists.some(list => list.length > 1 && list.some(f => path.dirname(f) !== abs));
+      for (const list of lists) jsonCatalogRoots.set(list, { root: abs, namespaced });
       return {
         localesDir: path.relative(rootDir, abs).replace(/\\/g, "/") || ".",
         localeFiles,

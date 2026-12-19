@@ -16,7 +16,7 @@ import { SvelteKitAdapter } from "./svelte.js";
 import { FrameworkDetection, ScannerAdapter } from "./types.js";
 import { VueNuxtAdapter } from "./vue.js";
 import { GettextPoFormatAdapter } from "../formats/po.js";
-import { discoverJsonLocaleFiles } from "./utils.js";
+import { discoverJsonLocaleFiles, jsonCatalogRoots } from "./utils.js";
 
 const adapters: ScannerAdapter[] = [
   new AngularAdapter(),
@@ -231,10 +231,11 @@ export function loadLocaleCatalog(
     if (!fs.existsSync(file)) continue;
     try {
       const data = adapter.format.readFile(file, locale);
-      const parts = path.dirname(file).split(path.sep);
-      const index = parts.map(canonicalizeLocaleTag).lastIndexOf(locale);
+      const layout = jsonCatalogRoots.get(files);
+      const parts = path.dirname(layout ? path.relative(layout.root, file) : file).split(path.sep);
+      const index = layout ? (parts[0] === "." ? -1 : 0) : parts.map(canonicalizeLocaleTag).lastIndexOf(locale);
       const useNamespacePrefix = file.endsWith(".json") && index >= 0 &&
-        (files.length > 1 || index < parts.length - 1);
+        (layout?.namespaced || files.length > 1 || index < parts.length - 1);
       const ns = [...parts.slice(index + 1), path.basename(file, ".json")].join(".");
 
       for (const [key, entry] of data.entries) {

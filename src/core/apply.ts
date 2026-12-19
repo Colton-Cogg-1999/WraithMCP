@@ -1,5 +1,6 @@
 import { setContextNotes } from "./context.js";
 import { appendRunEvents } from "./run-log.js";
+import { jsonCatalogRoots } from "../adapters/utils.js";
 import fs from "node:fs";
 import path from "node:path";
 import { detectProjectAdapter, loadLocaleCatalog, loadSourceCatalog } from "../adapters/registry.js";
@@ -214,7 +215,16 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
         (!existing && tgtFiles.length > 1 && srcFiles.length === 1 && adapter.format.extensions.includes(".json"))) {
       return refuse(key, "ambiguous_target", "Multiple catalog locations for " + key + ". Select a unique namespace.");
     }
-    const targetFile = resolveConfinedPath(store.rootDir, existing ??
+    const layout = jsonCatalogRoots.get(srcFiles);
+    const segments = layout ? path.relative(layout.root, v.sourceFile).split(path.sep) : [];
+    const targetDirs = new Set(layout ? tgtFiles.map(f => path.relative(layout.root, f).split(path.sep)[0]) : []);
+    if (!existing && targetDirs.size > 1) {
+      return refuse(key, "ambiguous_target", "Multiple locale directories for " + options.targetLocale);
+    }
+    const mirrored = layout && segments.length > 1
+      ? path.join(layout.root, [...targetDirs][0] ?? options.targetLocale, ...segments.slice(1))
+      : undefined;
+    const targetFile = resolveConfinedPath(store.rootDir, existing ?? mirrored ??
       adapter.resolveTargetLocaleFile(store.rootDir, config.sourceLocale, options.targetLocale, v.sourceFile),
       { label: "targetLocaleFile" });
     const localKey = tgtCatalog.localKeys?.get(key) ?? srcCatalog.localKeys?.get(key) ?? key;
@@ -257,6 +267,13 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
         if (!matches) throw new Error("Readback mismatch for " + update.key + " in " + entry.file);
       }
       filesWritten.push(path.relative(store.rootDir, entry.file).split(path.sep).join("/"));
+    }
+    const fresh = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales).detection;
+    const current = loadLocaleCatalog(adapter, fresh.localeFiles[options.targetLocale] ?? [], options.targetLocale);
+    for (const { input } of validItems) {
+      if (current.ambiguous?.has(input.key) || !current.entries.has(input.key)) {
+        throw new Error("Cannot uniquely rediscover " + input.key + " after writing");
+      }
     }
   } catch (error) {
     for (const entry of touched.reverse()) {

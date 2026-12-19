@@ -61,3 +61,15 @@ it("changes only the requested ARB token, even with metadata, escapes and CRLF",
  expect(result.ok).toBe(true);
  expect(fs.readFileSync(path.join(rootDir,"lib/l10n/app_de.arb"),"utf8")).toBe(raw.replace("Old","Neu"));
 });
+it("routes newly translated nested namespaces into the matching locale tree",()=>{
+ const rootDir=project({"package.json":{dependencies:{svelte:"5","@inlang/paraglide-js":"2"}},"messages/source/en/auth/login.json":{title:"Log in"},"messages/source/en/common.json":{hello:"Hello"}});
+ const r=applyTranslations({rootDir,targetLocale:"pl",translations:[{key:"auth.login.title",value:"Zaloguj"}]});
+ expect(r.filesWritten).toEqual(["messages/source/pl/auth/login.json"]);
+ expect(r.ok).toBe(true);
+});
+it("keeps namespace identity while a target only has one of two files",()=>{
+ const rootDir=project({"package.json":{dependencies:{electron:"33","react-i18next":"1"}},"locales/en/game.json":{a:"A"},"locales/en/page.json":{b:"B"},"locales/de/game.json":{a:"A"}});
+ const r=applyTranslations({rootDir,targetLocale:"de",translations:[{key:"game.a",value:"Spiel"}]});
+ expect(r.filesWritten).toEqual(["locales/de/game.json"]);
+ expect(r.ok).toBe(true);
+});
