@@ -10,7 +10,7 @@ import {
   ScannerAdapter,
   ScanSourceResult,
 } from "./types.js";
-import { isLikelyUserFacingText, normalizeWhitespace, walkFiles } from "./utils.js";
+import { findCatalogDirs, isLikelyUserFacingText, normalizeWhitespace, walkFiles } from "./utils.js";
 
 const ANDROID_EXTS = new Set([".kt", ".java", ".xml"]);
 
@@ -57,7 +57,7 @@ function discoverAndroidResDirs(
 ): { localesDir: string | null; localeFiles: Record<string, string[]> } {
   const candidates = localesPathOverride
     ? [localesPathOverride]
-    : ["app/src/main/res", "src/main/res", "res"];
+    : ["app/src/main/res", "src/main/res", "res", ...findCatalogDirs(rootDir, /\/src\/main\/res$/)];
 
   for (const rel of candidates) {
     const abs = path.join(rootDir, rel);

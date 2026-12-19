@@ -341,3 +341,20 @@ export function discoverJsonLocaleFiles(
 
   return { localesDir: null, localeFiles: {} };
 }
+
+// Search only real directories. Discovery must not follow a checkout symlink
+// into another app or dependency tree.
+export function findCatalogDirs(root: string, pattern: RegExp): string[] {
+  const dirs: string[] = [];
+  function visit(rel: string) {
+    for (const entry of fs.readdirSync(path.join(root, rel), { withFileTypes: true })) {
+      if (!entry.isDirectory() || entry.name.startsWith(".") ||
+          ["node_modules", "vendor", "dist", "build", "coverage", "__tests__"].includes(entry.name)) continue;
+      const child = path.posix.join(rel, entry.name);
+      if (pattern.test(child)) dirs.push(child);
+      else visit(child);
+    }
+  }
+  visit("");
+  return dirs.sort();
+}
