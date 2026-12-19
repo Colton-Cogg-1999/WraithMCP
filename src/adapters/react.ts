@@ -318,6 +318,7 @@ export function scanJsTsFile(
   const useStateSetters = new Map<string, string>();
   // Track variables whose values flow into JSX children or user-facing JSX props
   const jsxRenderedVars = new Set<string>();
+  const renderedFields = new Map<t.ArrayExpression, Set<string>>();
   const lines = sourceCode.split(/\r?\n/);
   const getSnippet = (line: number) => (lines[line - 1] ?? "").trim().slice(0, 120);
 
@@ -463,6 +464,23 @@ export function scanJsTsFile(
         const u = unwrapTsExpression(node);
         if (t.isIdentifier(u)) {
           jsxRenderedVars.add(u.name);
+        } else if (t.isMemberExpression(u) && !u.computed && t.isIdentifier(u.object) && t.isIdentifier(u.property)) {
+          // Tie a rendered row.field to the actual callback parameter and array binding.
+          const row = p.scope.getBinding(u.object.name);
+          const callback = row?.path.parentPath;
+          const call = callback?.parentPath;
+          if (!row || !callback?.isFunction() || callback.node.params[0] !== row.identifier ||
+              !call?.isCallExpression() || call.node.arguments[0] !== callback.node) return;
+          const method = call.node.callee;
+          if (!t.isMemberExpression(method) || method.computed || !t.isIdentifier(method.property) ||
+              !["map", "flatMap"].includes(method.property.name) || !t.isIdentifier(method.object)) return;
+          const list = call.scope.getBinding(method.object.name);
+          if (!list?.constant || !list.path.isVariableDeclarator() || !list.path.node.init) return;
+          const array = unwrapTsExpression(list.path.node.init);
+          if (!t.isArrayExpression(array)) return;
+          const fields = renderedFields.get(array) ?? new Set<string>();
+          fields.add(u.property.name);
+          renderedFields.set(array, fields);
         } else if (t.isLogicalExpression(u)) {
           if (u.operator === "&&") {
             collectRenderedIdentifiers(u.right);
@@ -783,7 +801,9 @@ export function scanJsTsFile(
       const { key, value } = p.node;
       if (!t.isStringLiteral(value) || !isLikelyUserFacingText(value.value)) return;
       const name = t.isIdentifier(key) ? key.name : t.isStringLiteral(key) ? key.value : "";
-      if (!isUserFacingPropName(name) && name !== "message") return;
+      const array = p.parentPath.parentPath;
+      const rendered = !p.node.computed && array?.isArrayExpression() && renderedFields.get(array.node)?.has(name);
+      if (!rendered && !isUserFacingPropName(name) && name !== "message") return;
       // Navigation model labels and toast actions are also rendered outside JSX.
       const link = name === "label" && p.parentPath.isObjectExpression() &&
         p.parentPath.node.properties.some(prop => t.isObjectProperty(prop) &&
@@ -795,7 +815,7 @@ export function scanJsTsFile(
         t.isIdentifier(parent.node.callee.property, { name: "add" });
       const bound = parent?.isVariableDeclarator() && t.isIdentifier(parent.node.id) &&
         options?.templateModels?.get(parent.node.id.name) === name;
-      if (!bound && !link && !toast && !(parent?.isJSXExpressionContainer() && parent.parentPath.isJSXAttribute())) return;
+      if (!rendered && !bound && !link && !toast && !(parent?.isJSXExpressionContainer() && parent.parentPath.isJSXAttribute())) return;
       hardcodedStrings.push({
         file: relFile, line: (value.loc?.start.line ?? 1) + lineOffset,
         column: value.loc?.start.column ?? 0, text: normalizeWhitespace(value.value),

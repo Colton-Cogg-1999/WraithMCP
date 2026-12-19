@@ -159,3 +159,15 @@ it("reports embedded next-intl messages separately from identifiers and options"
   const found = scanProject({ rootDir: dir }).hardcodedStrings.items.map(h => h.text);
   expect(found).toEqual(["Time remaining"]);
 });
+
+it("finds copy rendered from mapped cards without collecting unused fields or shadowed names", () => {
+  const rootDir = mkProject({
+    "package.json": JSON.stringify({ dependencies: { react: "19" } }),
+    "src/Home.tsx": `
+      const cards = [{ content: "A very helpful guide", slug: "hidden route", note: "Hidden metadata" }];
+      function Other() { const cards = [{content: "Unused copy"}]; return null; }
+      export default () => <>{cards.map(card => <p key={card.slug}>{card.content}</p>)}</>;
+    `,
+  });
+  expect(scanProject({ rootDir }).hardcodedStrings.items.map(h => h.text)).toEqual(["A very helpful guide"]);
+});
