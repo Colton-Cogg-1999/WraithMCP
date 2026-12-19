@@ -78,3 +78,18 @@ describe("P0 Verification Semantics (PASS / FAIL / INCONCLUSIVE & Read-Only)", (
     expect(fs.existsSync(usagePath)).toBe(false);
   });
 });
+
+it("cannot verify an explicitly configured missing or empty catalog directory just by scanning JSX", () => {
+  const rootDir = makeDir();
+  fs.writeFileSync(path.join(rootDir, "package.json"), JSON.stringify({ dependencies: { next: "15" } }));
+  fs.writeFileSync(path.join(rootDir, "page.tsx"), "export default () => <main>Choose plan</main>");
+  initProject({ rootDir, localesPath: "src/locales", targetLocales: ["de"] });
+  for (const empty of [false, true]) {
+    if (empty) fs.mkdirSync(path.join(rootDir, "src/locales"), {recursive: true});
+    const check = runCheck({ rootDir });
+    expect(check.outcome).toBe("INCONCLUSIVE");
+    expect(check.inconclusiveReasons.join(" ")).toContain("src/locales");
+  }
+  fs.writeFileSync(path.join(rootDir, "src/locales/en.json"), '{"plan":"Choose plan"}');
+  expect(runCheck({ rootDir }).outcome).toBe("PASS");
+});

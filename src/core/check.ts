@@ -1075,7 +1075,11 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
     }
   }
 
-  if (adapter && totalSourceKeys === 0 && Object.keys(detection.localeFiles).length > 0) {
+  if (totalSourceKeys === 0 && config.paths.locales) {
+    inconclusiveReasons.push(
+      `No source entries loaded for ${config.sourceLocale} in configured catalog path ${config.paths.locales}. Verify --source and --locales-dir.`
+    );
+  } else if (adapter && totalSourceKeys === 0 && Object.keys(detection.localeFiles).length > 0) {
     inconclusiveReasons.push(`No source entries loaded for ${config.sourceLocale}. Verify --source and --locales-dir.`);
   }
   if (adapter?.id === "angular" && totalSourceKeys === 0) {
