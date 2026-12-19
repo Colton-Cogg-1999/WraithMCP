@@ -71,7 +71,7 @@ export class IosAdapter implements ScannerAdapter {
       confidence: xcstringsFiles.length > 0 ? 0.94 : 0.85,
       localesDir,
       localeFiles,
-      placeholderSyntaxes: ["python-printf", "single-brace"],
+      placeholderSyntaxes: ["apple-printf", "single-brace"],
       notes: [],
     };
   }
@@ -106,7 +106,7 @@ export class IosAdapter implements ScannerAdapter {
         //    Section("key"), Picker("key", ...), navigationTitle("key"), accessibilityLabel("key"),
         //    alert("key", ...), confirmationDialog("key", ...)
         for (const m of lineText.matchAll(
-          /\b(?:String\(\s*localized:\s*|NSLocalizedString\(\s*|LocalizedStringKey\(\s*|(?:Text|Button|Label|Toggle|Section|Picker|Link|Menu|DisclosureGroup|navigationTitle|accessibilityLabel|accessibilityHint|alert|confirmationDialog)\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"/g
+          /\b(?:String\(\s*localized:\s*|NSLocalizedString\(\s*|LocalizedStringKey\(\s*|(?:Text|TextField|SecureField|NavigationLink|Button|Label|Toggle|Section|Picker|Link|Menu|DisclosureGroup|navigationBarTitle|navigationTitle|accessibilityLabel|accessibilityHint|alert|confirmationDialog)\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"/g
         )) {
           const rawLit = m[1];
           // Convert SwiftUI string interpolation `\(expr)` to xcstrings format specifiers (%@ / %lld)

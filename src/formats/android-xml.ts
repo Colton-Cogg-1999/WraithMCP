@@ -34,7 +34,7 @@ function encodeAndroidXml(s: string): string {
 export class AndroidXmlFormatAdapter implements FormatAdapter {
   readonly id = "android-xml";
   readonly extensions = [".xml"] as const;
-  readonly placeholderSyntaxes = ["python-printf", "single-brace"] as const;
+  readonly placeholderSyntaxes = ["android-printf", "single-brace"] as const;
 
   readFile(filePath: string, locale: string): LocaleFileData {
     const raw = fs.readFileSync(filePath, "utf8");

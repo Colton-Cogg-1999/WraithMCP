@@ -3,6 +3,8 @@ export type PlaceholderSyntax =
   | "double-mustache"
   | "single-brace"
   | "percent-brace"
+  | "android-printf"
+  | "apple-printf"
   | "python-printf";
 
 export interface LocaleEntry {

@@ -1,3 +1,4 @@
+import { ANDROID_FORMAT, APPLE_FORMAT, countNativeArguments } from "./native-printf.js";
 import {
   parse as parseIcu,
   TYPE,
@@ -267,6 +268,9 @@ export function extractPlaceholders(
     }
   }
 
+  if (syntaxes.includes("android-printf")) countNativeArguments(text, ANDROID_FORMAT, counts);
+  if (syntaxes.includes("apple-printf")) countNativeArguments(text, APPLE_FORMAT, counts);
+
   if (syntaxes.includes("python-printf")) {
     for (const m of text.matchAll(PYTHON_NAMED_PRINTF_RE)) {
       counts[m[1]] = (counts[m[1]] ?? 0) + 1;
@@ -303,7 +307,7 @@ export function extractPlaceholders(
     for (const m of text.matchAll(VUE_LINKED_RE)) {
       linkedMessages.push(m[1]);
     }
-    if (!syntaxes.includes("python-printf")) {
+    if (!syntaxes.some(s => s.endsWith("-printf"))) {
       vuePipeBranches = countVuePipeBranches(text);
       vueRawAtError = hasVueRawAtError(text);
     }
@@ -418,7 +422,7 @@ export function validateTranslationString(
   const isVueSingleBrace =
     syntaxes.includes("single-brace") &&
     !syntaxes.includes("icu") &&
-    !syntaxes.includes("python-printf");
+    !syntaxes.some(s => s.endsWith("-printf"));
   const isVuePipePlural = isVueSingleBrace && src.vuePipeBranches >= 2;
 
   for (const name of src.names) {

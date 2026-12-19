@@ -44,7 +44,7 @@ interface XcStringsCatalog {
 export class XcstringsFormatAdapter implements FormatAdapter {
   readonly id = "xcstrings";
   readonly extensions = [".xcstrings"] as const;
-  readonly placeholderSyntaxes = ["python-printf", "single-brace"] as const;
+  readonly placeholderSyntaxes = ["apple-printf", "single-brace"] as const;
 
   readFile(filePath: string, locale: string): LocaleFileData {
     const raw = fs.readFileSync(filePath, "utf8");

@@ -1,3 +1,4 @@
+import { ANDROID_FORMAT, APPLE_FORMAT } from "./native-printf.js";
 import { parse as parseIcu, TYPE, type MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { PlaceholderSyntax } from "../formats/types.js";
 
@@ -129,8 +130,11 @@ export function ibmExpansionFactor(plainLength: number): number {
 }
 
 // Protected token patterns that must NEVER be pseudo-localized
-const PROTECTED_TOKEN_RE =
+const BASE_TOKEN_RE =
   /(<x\b[^>]*\/>|<\/?g\b[^>]*>|<\/?[a-zA-Z][a-zA-Z0-9_-]*(?:\s+[^>]*)?\/?>|\{\{[^}]+\}\}|%\{[^}]+\}|%<[^>]+>[.0-9]*[a-zA-Z]|%\([^)]+\)[#0\- +]*\d*(?:\.\d+)?[diouxXeEfFgGcrsa%]|@(?:\.[a-zA-Z]+)?:[a-zA-Z0-9_.-]+|\{[a-zA-Z0-9_.-]+\})/g;
+const PROTECTED_TOKEN_RE = new RegExp(
+  [BASE_TOKEN_RE, APPLE_FORMAT, ANDROID_FORMAT].map(pattern => pattern.source).join("|"), "g"
+);
 
 function toArabicIndicDigits(str: string): string {
   return str.replace(/[0-9]/g, (d) => ARABIC_INDIC_DIGITS[Number(d)] ?? d);

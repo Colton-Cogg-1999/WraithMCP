@@ -98,7 +98,7 @@ export class AndroidAdapter implements ScannerAdapter {
       confidence: 0.92,
       localesDir: discovered.localesDir,
       localeFiles: discovered.localeFiles,
-      placeholderSyntaxes: ["python-printf", "single-brace"],
+      placeholderSyntaxes: ["android-printf", "single-brace"],
       notes: [],
     };
   }
@@ -145,6 +145,15 @@ export class AndroidAdapter implements ScannerAdapter {
             }
           }
         } else {
+          if (!/^\s*\/\//.test(lineText)) {
+            for (const m of lineText.matchAll(/\b(?:Text\(\s*(?:text\s*=\s*)?|contentDescription\s*=\s*)"([^"$\\]+)"/g)) {
+              const text = normalizeWhitespace(m[1]);
+              if (isLikelyUserFacingText(text)) {
+                hardcodedStrings.push({ file: relFile, line, column: m.index ?? 0, text,
+                  kind: "template-text", component: componentName, snippet: lineText.trim().slice(0, 120) });
+              }
+            }
+          }
           for (const m of lineText.matchAll(/\bR\.(?:string|plurals)\.([a-zA-Z0-9_]+)/g)) {
             const key = m[1];
             usageByKey[key] = usageByKey[key] ?? [];

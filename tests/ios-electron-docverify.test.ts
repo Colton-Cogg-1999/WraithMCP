@@ -134,6 +134,15 @@ struct ContentView: View {
     });
     expect(apply.appliedCount).toBe(2);
 
+    const file = path.join(dir, "Sources/Localizable.xcstrings");
+    const prior = fs.readFileSync(file);
+    const invalid = applyTranslations({
+      rootDir: dir, targetLocale: "de", translations: [{ key: "Hello, %@!", value: "Hallo!" }],
+    });
+    expect(invalid.errors[0]?.code).toBe("placeholder_mismatch");
+    expect(invalid.filesWritten).toEqual([]);
+    expect(fs.readFileSync(file)).toEqual(prior);
+
     // Existing French localization and shouldTranslate: false must be preserved losslessly
     const catalog = JSON.parse(fs.readFileSync(path.join(dir, "Sources/Localizable.xcstrings"), "utf8"));
     expect(catalog.strings["Northstar"].shouldTranslate).toBe(false);

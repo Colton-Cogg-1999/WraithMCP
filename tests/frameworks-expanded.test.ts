@@ -204,6 +204,13 @@ class HomeScreen extends StatelessWidget {
     expect(check.countsByCode["placeholder_mismatch"] ?? 0).toBe(0);
     expect(check.errorCount).toBe(1);
 
+    const invalid = applyTranslations({
+      rootDir: dir, targetLocale: "es-MX", translations: [{ key: "greeting", value: "¡Hola!" }],
+    });
+    expect(invalid.errors[0]?.code).toBe("placeholder_mismatch");
+    expect(invalid.filesWritten).toEqual([]);
+    expect(fs.readFileSync(targetXmlPath, "utf8")).toBe(targetXml);
+
     // Script subtags (e.g. zh-Hans) must use Android BCP-47 values-b+zh+Hans/strings.xml
     const applyZh = applyTranslations({
       rootDir: dir,
