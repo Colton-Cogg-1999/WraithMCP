@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-11-27T21:33:00.395Z",
-  "workDir": "/tmp/wraith-unprepared-e2e-1795813796236",
+  "workDir": "id-55ccc57e4fa7d05f3b46f8388396421396e20ea50458f5ee26354db6e63ec8b0",
   "stage1_unpreparedApp_toodle": {
     "A0_vanilla": {
       "wallS": 359.1,
@@ -14,7 +14,7 @@
         "mcpCallsByTool": {},
         "shellCallsCount": 37,
         "estApiUsd": 0.6125,
-        "lastMessage": "Toodle now supports English, Mexican Spanish, and Modern Standard Arabic. Choose a language in the header or use `?locale=en`, `?locale=es-MX`, or `?locale=ar`. English is the default. Selecting Arabic switches the page to RTL immediately.\n\nThe catalogs cover UI text, keyboard hints, confirmations, accessibility announcements, and pluralized counts. Scheduling uses the active locale for both input and display. Existing due dates survive language changes, and the Toodle brand stays unchanged.\n\n`n",
+        "lastMessage": "id-46bce89e0c88b45ec87d6e5058dfc46364915afb2769bee01a13abf9ab8ce604",
         "errors": []
       },
       "evaluation": {
@@ -27,9 +27,9 @@
           "error": null
         },
         "localeFiles": [
-          "src/locales/ar.json",
-          "src/locales/en.json",
-          "src/locales/es-MX.json"
+          "id-151b04e5ce24794431c617958753897b35f09df42e1e77bda25f9e70ace42189",
+          "id-b1791c7a47875ce85f2f1e57ef6c25a9b993660f9bcc840d8f21daac6161b5a0",
+          "id-7703ad8291ca14d5ce01830ccdb3abe3d351f7c1ebf929c01efd8a17aeefd9fc"
         ],
         "scanCounts": {
           "hardcodedStrings": 1,
@@ -39,7 +39,7 @@
           "parseFailures": 0,
           "documents": 0
         },
-        "i18nLibrary": "react-i18next",
+        "i18nLibrary": "id-b75720eecce5ca72d52756ebfef260a7e4f7f2e7655b6eced8083a06c3dce3c9",
         "checkSummary": {
           "outcome": "FAIL",
           "errorCount": 2,
@@ -58,24 +58,24 @@
             "en": {
               "viewports": {
                 "desktop": {
-                  "dir": "ltr",
-                  "lang": "en",
+                  "dir": "id-9422b24d2f1f1fc85c11d8c79624a50a75fc77c4dedb8d12ad59d597ac545431",
+                  "lang": "id-dbd3a49d0d906b4ed9216b73330d2fb080ef2f758c12f3885068222e5e17151c",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nPast due\nToday\nTomorrow\nPress / to add your first todo\n0 todos\n•\nPress '?' to show shortcuts\n•\nv1.0.0",
+                  "emptyStateText": "id-f058671e1c21b701f146e108bd1fd1df500af79801af45e4fed33b649132ede6",
                   "pageErrors": [],
                   "consoleErrors": []
                 },
                 "mobile": {
-                  "dir": "ltr",
-                  "lang": "en",
+                  "dir": "id-9422b24d2f1f1fc85c11d8c79624a50a75fc77c4dedb8d12ad59d597ac545431",
+                  "lang": "id-dbd3a49d0d906b4ed9216b73330d2fb080ef2f758c12f3885068222e5e17151c",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nPast due\nToday\nTomorrow\nPress / to add your first todo\n0 todos\n•\nPress '?' to show shortcuts\n•\nv1.0.0",
+                  "emptyStateText": "id-f058671e1c21b701f146e108bd1fd1df500af79801af45e4fed33b649132ede6",
                   "pageErrors": [],
                   "consoleErrors": []
                 }
@@ -83,30 +83,30 @@
               "functional": {
                 "addedTodo": true,
                 "modalOpened": true,
-                "modalTitle": "Keyboard Shortcuts"
+                "modalTitle": "id-59cdaa26dd9dcd4cbcded97a7b91029b396bcfdbfd927356facbeb163283a3df"
               }
             },
             "es-MX": {
               "viewports": {
                 "desktop": {
-                  "dir": "ltr",
-                  "lang": "es-MX",
+                  "dir": "id-9422b24d2f1f1fc85c11d8c79624a50a75fc77c4dedb8d12ad59d597ac545431",
+                  "lang": "id-d8f9f1d71114000893933abfd408602824e6c5d0af0a21306f0a93338be11307",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nVencidas\nHoy\nMañana\nPresiona / para agregar tu primera tarea\n0 tareas\n•\nPresiona ? para ver los atajos\n•\nv1.0.0",
+                  "emptyStateText": "id-eb3631102932af64378c593100e3bf4c992a905693ee3c73973784268b05e772",
                   "pageErrors": [],
                   "consoleErrors": []
                 },
                 "mobile": {
-                  "dir": "ltr",
-                  "lang": "es-MX",
+                  "dir": "id-9422b24d2f1f1fc85c11d8c79624a50a75fc77c4dedb8d12ad59d597ac545431",
+                  "lang": "id-d8f9f1d71114000893933abfd408602824e6c5d0af0a21306f0a93338be11307",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nVencidas\nHoy\nMañana\nPresiona / para agregar tu primera tarea\n0 tareas\n•\nPresiona ? para ver los atajos\n•\nv1.0.0",
+                  "emptyStateText": "id-eb3631102932af64378c593100e3bf4c992a905693ee3c73973784268b05e772",
                   "pageErrors": [],
                   "consoleErrors": []
                 }
@@ -114,30 +114,30 @@
               "functional": {
                 "addedTodo": true,
                 "modalOpened": true,
-                "modalTitle": "Atajos de teclado"
+                "modalTitle": "id-95020e74e4ad156831d7cae60d032288de248341f898fe7c2394f9f4d271a49f"
               }
             },
             "ar": {
               "viewports": {
                 "desktop": {
-                  "dir": "rtl",
-                  "lang": "ar",
+                  "dir": "id-09317fe22ca2985249d900071ed1e7bba89a9eb8120d31f66e7143957e44dbcf",
+                  "lang": "id-ab5b62081b1d305e78d0daadb2cd23470b3faeb65af7370627798b7219ea2061",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nمتأخرة\nاليوم\nغدًا\nاضغط على / لإضافة مهمتك الأولى\nلا توجد مهام\n•\nاضغط على ? لعرض الاختصارات\n•\nالإصدار 1.0.0",
+                  "emptyStateText": "id-d1e446296be3bcaa0ad1667f4fc5ff7abadff64554686657ee59067ccce56d26",
                   "pageErrors": [],
                   "consoleErrors": []
                 },
                 "mobile": {
-                  "dir": "rtl",
-                  "lang": "ar",
+                  "dir": "id-09317fe22ca2985249d900071ed1e7bba89a9eb8120d31f66e7143957e44dbcf",
+                  "lang": "id-ab5b62081b1d305e78d0daadb2cd23470b3faeb65af7370627798b7219ea2061",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nمتأخرة\nاليوم\nغدًا\nاضغط على / لإضافة مهمتك الأولى\nلا توجد مهام\n•\nاضغط على ? لعرض الاختصارات\n•\nالإصدار 1.0.0",
+                  "emptyStateText": "id-d1e446296be3bcaa0ad1667f4fc5ff7abadff64554686657ee59067ccce56d26",
                   "pageErrors": [],
                   "consoleErrors": []
                 }
@@ -145,7 +145,7 @@
               "functional": {
                 "addedTodo": true,
                 "modalOpened": true,
-                "modalTitle": "اختصارات لوحة المفاتيح"
+                "modalTitle": "id-af30b44df686a893980e0545d5c0b5abecec37282f1b4925fb9edfa614c5adf0"
               }
             }
           }
@@ -170,7 +170,7 @@
         },
         "shellCallsCount": 36,
         "estApiUsd": 1.178,
-        "lastMessage": "Toodle now supports English, Mexican Spanish, and Modern Standard Arabic. Use the header language switcher or open `?locale=en`, `?locale=es-MX`, or `?locale=ar`. English is the default. Switching languages updates the page language, text direction, counts, and dates immediately. The Toodle brand stays unchanged.\n\nAll three JSON catalogs contain 65 messages, including keyboard hints, confirmations, and screen-reader announcements. Wraith’s final scan found **zero hardcoded UI strings, concatenat",
+        "lastMessage": "id-c466560b8ee6b853a9d9a53250a8f3656eac936887010bb2515b5a95d29355b7",
         "errors": []
       },
       "evaluation": {
@@ -183,9 +183,9 @@
           "error": null
         },
         "localeFiles": [
-          "src/locales/ar.json",
-          "src/locales/en.json",
-          "src/locales/es-MX.json"
+          "id-151b04e5ce24794431c617958753897b35f09df42e1e77bda25f9e70ace42189",
+          "id-b1791c7a47875ce85f2f1e57ef6c25a9b993660f9bcc840d8f21daac6161b5a0",
+          "id-7703ad8291ca14d5ce01830ccdb3abe3d351f7c1ebf929c01efd8a17aeefd9fc"
         ],
         "scanCounts": {
           "hardcodedStrings": 0,
@@ -195,7 +195,7 @@
           "parseFailures": 0,
           "documents": 0
         },
-        "i18nLibrary": "react-i18next",
+        "i18nLibrary": "id-b75720eecce5ca72d52756ebfef260a7e4f7f2e7655b6eced8083a06c3dce3c9",
         "checkSummary": {
           "outcome": "PASS",
           "errorCount": 0,
@@ -209,24 +209,24 @@
             "en": {
               "viewports": {
                 "desktop": {
-                  "dir": "ltr",
-                  "lang": "en",
+                  "dir": "id-9422b24d2f1f1fc85c11d8c79624a50a75fc77c4dedb8d12ad59d597ac545431",
+                  "lang": "id-dbd3a49d0d906b4ed9216b73330d2fb080ef2f758c12f3885068222e5e17151c",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nPast due\nToday\nTomorrow\nPress / to add your first todo\n0 todos\nPress ? to show shortcuts.\nv1.0.0",
+                  "emptyStateText": "id-4b4088696dcdbb905e798702ece96d64ad3dd0c990f2fff7ff6fdcead0d1c332",
                   "pageErrors": [],
                   "consoleErrors": []
                 },
                 "mobile": {
-                  "dir": "ltr",
-                  "lang": "en",
+                  "dir": "id-9422b24d2f1f1fc85c11d8c79624a50a75fc77c4dedb8d12ad59d597ac545431",
+                  "lang": "id-dbd3a49d0d906b4ed9216b73330d2fb080ef2f758c12f3885068222e5e17151c",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nPast due\nToday\nTomorrow\nPress / to add your first todo\n0 todos\nPress ? to show shortcuts.\nv1.0.0",
+                  "emptyStateText": "id-4b4088696dcdbb905e798702ece96d64ad3dd0c990f2fff7ff6fdcead0d1c332",
                   "pageErrors": [],
                   "consoleErrors": []
                 }
@@ -234,30 +234,30 @@
               "functional": {
                 "addedTodo": true,
                 "modalOpened": true,
-                "modalTitle": "Keyboard shortcuts"
+                "modalTitle": "id-e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f"
               }
             },
             "es-MX": {
               "viewports": {
                 "desktop": {
-                  "dir": "ltr",
-                  "lang": "es-MX",
+                  "dir": "id-9422b24d2f1f1fc85c11d8c79624a50a75fc77c4dedb8d12ad59d597ac545431",
+                  "lang": "id-d8f9f1d71114000893933abfd408602824e6c5d0af0a21306f0a93338be11307",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nVencidas\nHoy\nMañana\nPresiona / para agregar tu primera tarea\n0 tareas\nPresiona ? para ver los atajos.\nv1.0.0",
+                  "emptyStateText": "id-932bb75be396f55d105a607ea24e106a4afa380100b7c7159413a324ea3770b7",
                   "pageErrors": [],
                   "consoleErrors": []
                 },
                 "mobile": {
-                  "dir": "ltr",
-                  "lang": "es-MX",
+                  "dir": "id-9422b24d2f1f1fc85c11d8c79624a50a75fc77c4dedb8d12ad59d597ac545431",
+                  "lang": "id-d8f9f1d71114000893933abfd408602824e6c5d0af0a21306f0a93338be11307",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nVencidas\nHoy\nMañana\nPresiona / para agregar tu primera tarea\n0 tareas\nPresiona ? para ver los atajos.\nv1.0.0",
+                  "emptyStateText": "id-932bb75be396f55d105a607ea24e106a4afa380100b7c7159413a324ea3770b7",
                   "pageErrors": [],
                   "consoleErrors": []
                 }
@@ -265,30 +265,30 @@
               "functional": {
                 "addedTodo": true,
                 "modalOpened": true,
-                "modalTitle": "Atajos de teclado"
+                "modalTitle": "id-95020e74e4ad156831d7cae60d032288de248341f898fe7c2394f9f4d271a49f"
               }
             },
             "ar": {
               "viewports": {
                 "desktop": {
-                  "dir": "rtl",
-                  "lang": "ar",
+                  "dir": "id-09317fe22ca2985249d900071ed1e7bba89a9eb8120d31f66e7143957e44dbcf",
+                  "lang": "id-ab5b62081b1d305e78d0daadb2cd23470b3faeb65af7370627798b7219ea2061",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nمتأخرة\nاليوم\nغدًا\nاضغط على / لإضافة مهمتك الأولى\nلا توجد مهام\nاضغط على ? لعرض الاختصارات.\nالإصدار ⁦1.0.0⁩",
+                  "emptyStateText": "id-d9ecd69611c9e2317bcfa69b54b7966982bf9e50b30f07684a93940826f13fd1",
                   "pageErrors": [],
                   "consoleErrors": []
                 },
                 "mobile": {
-                  "dir": "rtl",
-                  "lang": "ar",
+                  "dir": "id-09317fe22ca2985249d900071ed1e7bba89a9eb8120d31f66e7143957e44dbcf",
+                  "lang": "id-ab5b62081b1d305e78d0daadb2cd23470b3faeb65af7370627798b7219ea2061",
                   "overflowPx": 0,
                   "clippedCount": 0,
                   "clippedSamples": [],
                   "rawIcuLeak": false,
-                  "emptyStateText": "Toodle\nEnglish\nEspañol (México)\nالعربية\nمتأخرة\nاليوم\nغدًا\nاضغط على / لإضافة مهمتك الأولى\nلا توجد مهام\nاضغط على ? لعرض الاختصارات.\nالإصدار ⁦1.0.0⁩",
+                  "emptyStateText": "id-d9ecd69611c9e2317bcfa69b54b7966982bf9e50b30f07684a93940826f13fd1",
                   "pageErrors": [],
                   "consoleErrors": []
                 }
@@ -296,7 +296,7 @@
               "functional": {
                 "addedTodo": true,
                 "modalOpened": true,
-                "modalTitle": "اختصارات لوحة المفاتيح"
+                "modalTitle": "id-af30b44df686a893980e0545d5c0b5abecec37282f1b4925fb9edfa614c5adf0"
               }
             }
           }
@@ -317,7 +317,7 @@
         "mcpCallsByTool": {},
         "shellCallsCount": 15,
         "estApiUsd": 0.232,
-        "lastMessage": "[Download the Mexican Spanish SOP](</tmp/wraith-unprepared-e2e-1795813796236/docx_A0/docs/sop-lay-down-tubulars.es-MX.docx>)\n\nVerified that the translation preserves all 19 body tables, their nesting, inline formatting, headers, footers, OOXML structure, and document code `240-DOP-1013A`. The translated copy rendered successfully, and the source file’s checksum remained unchanged.",
+        "lastMessage": "id-85418eea95c338f9e54be721721cc012b86039b7dc3711d05045de0069511c58",
         "errors": []
       },
       "evaluation": {
@@ -331,16 +331,16 @@
         "footersTranslated": 0,
         "tableCount": 19,
         "codePreserved": false,
-        "docVerifyOutcome": "PASS",
+        "docVerifyOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "sourcePages": 5,
         "targetPages": 5,
         "docVerifyFindings": [],
         "renders": [
-          "sop-A0-es-MX-1.png",
-          "sop-A0-es-MX-2.png",
-          "sop-A0-es-MX-3.png",
-          "sop-A0-es-MX-4.png",
-          "sop-A0-es-MX-5.png"
+          "id-2b7959b6c95d19f6337c8578b9202e3eb9549cb09b7c786ed75bd861832c0e85",
+          "id-38ede7a3c3e3c5679536b61e50a75094ef015b4e6515f192fa781b866fc622d2",
+          "id-e28dbc46ca6da268b83531aa815af62a299924ef2a6ce9e224e9bdabd3d11232",
+          "id-f5b3d7a170e274470e9cd4eb7855ff585bdba69cf556151e572e972330e11589",
+          "id-5f1a034adfb83ccdbdbe15567c35d0bac6dedf744ae568681d26e899acfdac04"
         ]
       }
     },
@@ -359,7 +359,7 @@
         },
         "shellCallsCount": 6,
         "estApiUsd": 0.253,
-        "lastMessage": "[Download the Mexican Spanish SOP](</tmp/wraith-unprepared-e2e-1795813796236/docx_W/docs/sop-lay-down-tubulars.es-MX.docx>)\n\nUsed Wraith to prepare and apply the translation. I verified all 163 text segments and confirmed that the copy preserves all 19 body tables, including 16 nested tables, along with the headers, footers, inline formatting, OOXML structure, and document code `240-DOP-1013A`. The source file’s checksum is unchanged.\n\nOne term needs local confirmation before field use. The corr",
+        "lastMessage": "id-5c9be971d86fc8ad20d02c179853d94de74cb3fa87b86e90453a461f0e2fe2a9",
         "errors": []
       },
       "evaluation": {
@@ -373,25 +373,25 @@
         "footersTranslated": 0,
         "tableCount": 19,
         "codePreserved": true,
-        "docVerifyOutcome": "PASS",
+        "docVerifyOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "sourcePages": 5,
         "targetPages": 5,
         "docVerifyFindings": [],
         "renders": [
-          "sop-W-es-MX-1.png",
-          "sop-W-es-MX-2.png",
-          "sop-W-es-MX-3.png",
-          "sop-W-es-MX-4.png",
-          "sop-W-es-MX-5.png"
+          "id-a230900a923caa13de6bc8de0bee890b6794a3377b47d59c38d248581db96559",
+          "id-8b0506e78028f264fe95e10cf6088097739d4244d9e4c6d05b721f51fc58bd69",
+          "id-470c91cc40842bbb1fab8b703d9f9d794e16d1ecf9a968947c8a19b24512b594",
+          "id-8d21972a77114fb2574b89f98f657cbd2cd0a30c9bb137c2a3e2e3c32af6d5f5",
+          "id-5ba7268a75deb3cef5fe30645ae1397bc2b6ab5dca4c3a64cff812ebbf285519"
         ]
       }
     },
     "sourceRenders": [
-      "sop-en-1.png",
-      "sop-en-2.png",
-      "sop-en-3.png",
-      "sop-en-4.png",
-      "sop-en-5.png"
+      "id-7d7642e10d214171e2791774b2de6aff30b6f194051a61a00429190fcad73664",
+      "id-3d5cb0a873fd7014941c52ef8a067907eacead30ab9c6891d37f83851ef1f23a",
+      "id-f16467cd7dbec6c86606139be84b771734966daeb1a6d4a8257c0bccbf1ae5eb",
+      "id-a9b262298c0dc707d3f9bbe0421a855bf2bef5239fce648d4c5a5b3f6cb48562",
+      "id-a0b2997821cd39bd26bd9268cbd7f28f61e5ee8557a8a4cfec7e90a5e0eb26e4"
     ]
   },
   "stage3_maintenance": {
@@ -408,7 +408,7 @@
           "mcpCallsByTool": {},
           "shellCallsCount": 12,
           "estApiUsd": 0.0634,
-          "lastMessage": "AppHeader now renders the release subtitle from `header.subtitle` in all three locales. In `es-MX` and `ar`, I added the subtitle and updated only `theme.dark` and `theme.light`.\n\nA before-and-after comparison confirmed that every other translation, including the linguists’ manual edits, was preserved. Both `npm run lint` and `npm run build` passed cleanly.",
+          "lastMessage": "id-a9dd3bf0112313fe4fbd5747ecf49083f3050b13d8c289cc04818a42d9ce64f4",
           "errors": []
         },
         "evaluation": {
@@ -441,7 +441,7 @@
           },
           "shellCallsCount": 10,
           "estApiUsd": 0.1187,
-          "lastMessage": "Extracted the header subtitle into `header.subtitle`. Wraith identified and applied exactly three translation updates in each of `es-MX` and `ar`: the new subtitle and the revised `language.en` and `language.es-MX` labels.\n\nA before-and-after comparison confirmed that **all 63 other values in each locale match their originals**, including every human linguist edit.\n\n`npm run lint` and `npm run build` both passed cleanly. Wraith’s full check passed with zero errors. Its only warnings concerned th",
+          "lastMessage": "id-a382d67ca4ea6cde0b2ea5227b3a70c61039310ccea5f9f6f4375136f25e5389",
           "errors": []
         },
         "evaluation": {
@@ -471,7 +471,7 @@
           "mcpCallsByTool": {},
           "shellCallsCount": 6,
           "estApiUsd": 0.0699,
-          "lastMessage": "Updated the [Mexican Spanish SOP](./docs/sop-lay-down-tubulars.es-MX.docx) for Revision 2.0. I added “Adenda de la revisión 2.0: Verifique que la zona de exclusión esté establecida en el piso de perforación antes de izar los tubulares.” I also updated the existing table entry to “Trabajo en caliente y control de chispas.”\n\nI verified that every other translated segment, including both reviewer edits, and all existing Word formatting and tables were preserved. The English source remained byte-for",
+          "lastMessage": "id-11540d210cddecd4c57a05c64b6158664bcac210df6668116c0db3eb9f42cc41",
           "errors": []
         },
         "evaluation": {
@@ -485,11 +485,11 @@
           "footersTranslated": 0,
           "tableCount": 19,
           "codePreserved": false,
-          "docVerifyOutcome": "PASS",
+          "docVerifyOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
           "sourcePages": 5,
           "targetPages": 6,
           "docVerifyFindings": [
-            "info:doc_reflow_info"
+            "id-28d6a5ed0ff7d82722c61ae125762eebe16ae452599ceff27fec3dc0c0d00e16"
           ],
           "human1Preserved": false,
           "human2Preserved": true,
@@ -512,7 +512,7 @@
           },
           "shellCallsCount": 4,
           "estApiUsd": 0.0821,
-          "lastMessage": "Updated the [Mexican Spanish SOP](/tmp/wraith-unprepared-e2e-1795813796236/docx_W/docs/sop-lay-down-tubulars.es-MX.docx) for Revision 2.0 using Wraith. I translated the new exclusion-zone addendum and revised the existing heading to “Trabajo en caliente y control de chispas.”\n\nVerified that all 162 other segments, including both HSE reviewer edits, were preserved exactly. All 19 tables retained their structure and formatting, and the English source remained byte-for-byte identical.\n\nThe existing",
+          "lastMessage": "id-7edf5e2f08c71836732b05becd83a726ec6a63174466dbc258ec6e009165d263",
           "errors": []
         },
         "evaluation": {
@@ -526,11 +526,11 @@
           "footersTranslated": 0,
           "tableCount": 19,
           "codePreserved": true,
-          "docVerifyOutcome": "PASS",
+          "docVerifyOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
           "sourcePages": 5,
           "targetPages": 6,
           "docVerifyFindings": [
-            "info:doc_reflow_info"
+            "id-28d6a5ed0ff7d82722c61ae125762eebe16ae452599ceff27fec3dc0c0d00e16"
           ],
           "human1Preserved": true,
           "human2Preserved": true,
@@ -549,10 +549,10 @@
     "catalogUntouchedByQe": true,
     "tmsRoundTrip": {
       "exportedFiles": [
-        ".wraith/crowdin-eval/source.xlf",
-        ".wraith/crowdin-eval/es-MX.xlf",
-        ".wraith/crowdin-eval/tm.tmx",
-        ".wraith/crowdin-eval/glossary.tbx"
+        "id-82a9c93d99d0ecc56c754f53c89013bc72f9a608a9cf6a4dae7ab09f5f8be0f5",
+        "id-61cf80684f277307ffa3df9393b5034c7593ff4ee1d8e41ab06e8147cce79a6b",
+        "id-8c1751b8e603bb9093e9ed42adbc32a76feb07a3f3bf44c0c8cee7cb090bf9c4",
+        "id-21d102ba0192e41d3e297bf537296523b3b0465b732d2748b740865b3020ac5b"
       ],
       "flaggedExported": 1,
       "importedApplied": 1,
@@ -560,5 +560,12 @@
       "importedRejected": 0,
       "humanVerifiedProtected": true
     }
+  },
+  "_provenance": {
+    "sources": [
+      "https://github.com/nicbet/toodle/tree/dd3a0bf6a53010ae5cdf3ef8b4222ada941e7cf4",
+      "https://github.com/ShayHill/docx2python/tree/66b1ae3e24ffa7040ed5244490ce2872ac2e86bb"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
   }
 }

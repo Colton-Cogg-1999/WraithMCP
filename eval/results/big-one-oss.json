@@ -38,7 +38,7 @@
           "unreviewed": 0,
           "humanVerified": 0
         },
-        "qeFinalOutcome": "PASS",
+        "qeFinalOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "translateWallS": 60.9,
         "qeWallS": 35.8,
         "totalCostUsd": 0.5633
@@ -83,7 +83,7 @@
           "unreviewed": 0,
           "humanVerified": 0
         },
-        "qeFinalOutcome": "PASS",
+        "qeFinalOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "translateWallS": 73.2,
         "qeWallS": 40,
         "totalCostUsd": 0.5939
@@ -130,7 +130,7 @@
           "unreviewed": 0,
           "humanVerified": 0
         },
-        "qeFinalOutcome": "PASS",
+        "qeFinalOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "translateWallS": 60.5,
         "qeWallS": 39.9,
         "totalCostUsd": 0.6681
@@ -170,7 +170,7 @@
           "unreviewed": 0,
           "humanVerified": 0
         },
-        "qeFinalOutcome": "PASS",
+        "qeFinalOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "translateWallS": 25.5,
         "qeWallS": 21.7,
         "totalCostUsd": 0.248
@@ -208,7 +208,7 @@
           "unreviewed": 0,
           "humanVerified": 0
         },
-        "qeFinalOutcome": "PASS",
+        "qeFinalOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "translateWallS": 49.4,
         "qeWallS": 39.7,
         "totalCostUsd": 0.4227
@@ -244,11 +244,25 @@
           "unreviewed": 0,
           "humanVerified": 0
         },
-        "qeFinalOutcome": "PASS",
+        "qeFinalOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "translateWallS": 69.4,
         "qeWallS": 21.6,
         "totalCostUsd": 0.4262
       }
     }
-  ]
+  ],
+  "_provenance": {
+    "sources": [
+      "https://github.com/Dimillian/IceCubesApp/tree/98098b9c4b5928f89f338203193c2bf40ab7f38c",
+      "https://github.com/FossifyOrg/Calendar/tree/7f1e9b10f0ccf74c67d9093aa679b2449f6d9aca",
+      "https://github.com/amannn/next-intl/tree/19675be7ef183b7dcf406e3d604075e8820ee4dc",
+      "https://github.com/gokadzev/Musify/tree/e9e4b094d9e057bd2bf62114f55d9dc4ec6653f7",
+      "https://github.com/hoppscotch/hoppscotch/tree/6177eae1875ea4cc8fc46604d65bf85478912d85",
+      "https://github.com/immich-app/immich/tree/7b27863b13d7ec52340e87637d71a39aa8d7efc0",
+      "https://github.com/mastodon/mastodon/tree/a458489bdeca95646665d9cffe5682de68a96e9b",
+      "https://github.com/wagtail/wagtail/tree/21e272e03e7bf8cff1a08c2ce6e048e8b96b28f2",
+      "https://github.com/withastro/starlight/tree/38ba094af1d8ce0568a3c4ebe75d30bb953e251b"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
+  }
 }

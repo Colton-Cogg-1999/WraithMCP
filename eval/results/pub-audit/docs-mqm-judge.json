@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-11-27T16:46:21.335Z",
+  "updatedAt": "id-c6536ac2790067a8875ff48ca164fa05775e6b0fc70448b66a20112f8e8d93cd",
   "results": [
     {
       "id": "northstar-policy.docx::de",
       "locale": "de",
       "segmentCount": 24,
       "mapping": {
-        "System_A": "DeepL",
-        "System_B": "Wraith+Codex"
+        "System_A": "id-35d1922b7f8dba991b0a58fad7c6a5553f81a119f825668e71caf20c37c8e0a0",
+        "System_B": "id-122d719dea4b1e894c85f64ea13b02d5bf3cf60290739706a5241b5e9db21149"
       },
       "DeepL": {
         "mqmScore": 79.17,
@@ -17,18 +17,18 @@
         "terminologyErrors": 1,
         "registerErrors": 0,
         "topFindings": [
-          "CRITICAL (document-p18): The tracked-change insertion 'formally' is translated as 'unteroffiziell' ('unofficially'). This reverses the meaning of a legal approval statement.",
-          "MAJOR (document-p18): <g id=\"2\"> ends with a space and <g id=\"4\"> starts with one ('unteroffiziell </g><x/><g> vierteljährliche'). This produces a double space around the tracked-change marker.",
-          "MAJOR terminology (document-p4): 'Workspace' is left in English instead of the required glossary term 'Arbeitsbereich'.",
-          "MAJOR mistranslation (footer1-p22): 'Confidential policy summary' becomes 'Zusammenfassung der Vertraulichkeitsrichtlinie' ('summary of the confidentiality policy'), which changes what the footer says.",
-          "MAJOR broken spacing/field (footer1-p22): The space after 'Seite' is missing, so the page-number field runs straight into the word ('Seite1').",
-          "MINOR (document-p3): 'Grace Periods' is translated as 'Zahlungsfristen' (payment terms), while footnotes-p23 uses 'Nachfrist'. The term is inaccurate and inconsistent.",
-          "MINOR (document-p14): The plan name 'Enterprise' is translated as 'Unternehmensarbeitsbereich'. This is inconsistent with 'Starter-Arbeitsbereich'.",
-          "MINOR (document-p2): Spaces are moved inside the formatted brand runs ('Northstar ', 'Northstar Pay '), which can carry run formatting onto the whitespace.",
-          "MINOR (comments-p21 / header1-p24): The phrasing is awkward ('Zeitplan „erster Werktag“'), 'confirm' is weakened to 'überprüfen', and 'Richtlinien' is plural where the source is singular."
+          "id-8e0dfae960bc2f7ba6b3060e0bf86757409d6437788634ea9ead69a9dd064678",
+          "id-6addf30b966eceb7f03912eaf69a76b6ab58eca626621db30c01b0f8844b02de",
+          "id-129f33d838cd63858c19c2c470a1562e2d1525c4815fb4e99514237add24e209",
+          "id-27a0c27029a72463712d7b020f282e77ee4eface1dbea4e2c1b522565fad2076",
+          "id-aee9e86b96e22e3cb54ff0e6988aafdd9bed7d4466ea540483bd7c3600f85cb5",
+          "id-581d952ecadcd45cee0583ea9ec9b50db0914b6aacb2e6b49b0d00930601345f",
+          "id-6d12403a8b5646334a1f00603d54541beddde712e8c95a45bf4cc9b68ae2ac1b",
+          "id-e98601ee7224883731b25877135bc7876dd3dc262d98ac69564ac6b0edc94cee",
+          "id-6ea61a4b4bd293c52fc6dfe052085ff249aee278f7f95f47f1ea40d73392d027"
         ]
       },
-      "Wraith+Codex": {
+      "id-122d719dea4b1e894c85f64ea13b02d5bf3cf60290739706a5241b5e9db21149": {
         "mqmScore": 98.33,
         "critical": 0,
         "major": 0,
@@ -36,15 +36,15 @@
         "terminologyErrors": 0,
         "registerErrors": 0,
         "topFindings": [
-          "The tracked-change insertion 'formally' is correctly rendered as 'förmlich' and placed in the right position for German verb-final syntax. Tag integrity and spacing are preserved.",
-          "All glossary terms (Arbeitsbereich, Rechnung) and DNT brands (Northstar, Northstar Pay, LedgerVault) are handled correctly. The formal 'Sie' register is used throughout.",
-          "MINOR (document-p20): One source sentence is split into two. Acceptable, but it departs from the source structure.",
-          "MINOR (comments-p21): Adds 'des Abrechnungszeitraums', which is not in the source.",
-          "MINOR (document-p12 / document-p17): The phrasing is awkward ('Aktivitäten der letzten 90 Tage durchsuchbar') or wordy ('Änderungen an den rechtlichen Bestimmungen')."
+          "id-48d6bb3e16d93e3e5eae83eda063ba88e386df4361b624f53ff4b7aee7c31619",
+          "id-959ed8f1537d5e2834312ab07335bdd873863e03e38f7e5d899d319b51fe6f80",
+          "id-d1f3901e026a51a000557fb92e5ddd9961d7f3d14825d2214e2c9d634c4f7489",
+          "id-c2aa642ea0d776de152dbd4a792934603ba65b4c30b700d1dd0b5ad786d56d1d",
+          "id-844d44793b11bc4b3808f594901ea3aa5d7b35a49f55460a82c82d61e95dafed"
         ]
       },
       "winner": "Wraith+Codex",
-      "rationale": "System_A has a critical meaning inversion in the legally sensitive tracked-change segment: it renders 'formally' as 'unofficially'. It also breaks the Workspace=Arbeitsbereich glossary rule, mistranslates the confidential footer, and has spacing defects around the tracked-change marker and the page field. System_B is faithful, follows the glossary and DNT list, keeps the formal register, preserves tags and spacing, and places 'förmlich' correctly. Its only issues are minor stylistic liberties.",
+      "rationale": "id-a05b5e885fda8296e64e2294132f6c51ec90ee2efaf551c9add6d8291ee811cd",
       "judgeCostUsd": 0.1699436
     },
     {
@@ -52,10 +52,10 @@
       "locale": "es-MX",
       "segmentCount": 14,
       "mapping": {
-        "System_A": "Wraith+Codex",
-        "System_B": "DeepL"
+        "System_A": "id-122d719dea4b1e894c85f64ea13b02d5bf3cf60290739706a5241b5e9db21149",
+        "System_B": "id-35d1922b7f8dba991b0a58fad7c6a5553f81a119f825668e71caf20c37c8e0a0"
       },
-      "Wraith+Codex": {
+      "id-122d719dea4b1e894c85f64ea13b02d5bf3cf60290739706a5241b5e9db21149": {
         "mqmScore": 99.29,
         "critical": 0,
         "major": 0,
@@ -63,11 +63,11 @@
         "terminologyErrors": 0,
         "registerErrors": 0,
         "topFindings": [
-          "p1: 'Resumen de alta' leaves out 'del paciente' (minor omission; still acceptable for a heading).",
-          "Uses formal 'usted' throughout (Lea, No deje, Acuda, Tome, Mídase, Evite, Su cita, lleve) as required.",
-          "All required Mexican terms are used: 'tableta', 'jugo de toronja', 'médico tratante', 'presión arterial'.",
-          "The DNT brand names CardioPulse and LedgerVault are kept, and all <g> tags are intact.",
-          "p13: 'dentro de los 14 días posteriores al alta' keeps the 'within 14 days' meaning."
+          "id-ad0b5a337a8de2152cc0100e1bf18d0e0a31b999923a3ce2f1893efa3b6d9cba",
+          "id-73d9986d644b13f519ca3b98093b94e0299acac0c80aad60cd54525d9004a167",
+          "id-1e5697c86b1ab407b5285b260cdec804856122337fdcc46c186841dd1c080702",
+          "id-d109e4ed51b5b6b655b8edcb2d4733053c71949b2d2013206e903ba7a303ae9c",
+          "id-cfa9285471193defce68045c015bdc96362a5fbe408f05459e523bda8f81174c"
         ]
       },
       "DeepL": {
@@ -78,18 +78,24 @@
         "terminologyErrors": 8,
         "registerErrors": 7,
         "topFindings": [
-          "Wrong register: informal 'tú' in 7 segments (p2 'Lee'; p3 'dejes/te/tu/Acude/sientes'; p8/p11 'Tómate'; p9 'Controla'; p12 'Evita'; p13 'Tu/Trae/tu') where formal 'usted' was required (7 major).",
-          "p12: 'zumo de pomelo' is Peninsular Spanish and breaks the required 'jugo de toronja'. This is a drug-food interaction warning, and Mexican patients may not recognize the term, which is a safety risk (major).",
-          "p3: 'médico de cabecera' (GP/family doctor) mistranslates 'attending physician'; the required term is 'médico tratante'. This could send patients to the wrong doctor before changing their medication (major).",
-          "p3/p9: 'tensión arterial' is Peninsular Spanish; the required term is 'presión arterial' (2 major).",
-          "p8/p11: 'comprimido' replaces the required 'tableta' (2 major).",
-          "p13: 'programada para dentro de 14 días tras el alta' changes 'within 14 days' to 'in 14 days' (mistranslation, major).",
-          "Minor Peninsular wording: 'Medicación' (p3, p4) instead of 'medicamento'; 'te han recetado' uses the Spain-style compound past; 'Trae' is used where 'lleve' is meant."
+          "id-5c8f5b8ffe3fad268ae0924f3bfb7abbc7a55b773214570241dab2d48f3c8030",
+          "id-14a198190bddacc9dc207ad58971e162a9d75a3ab8aa13774d8a5805416cdb0e",
+          "id-682386e70edfee08d87302c4ea53bbe56dab0758ada55e76b13029b77fbc0ab8",
+          "id-9a8c867d1ed3fce0139514f4760cd08da876e7fb9f9beb6049fbe756c913e6e9",
+          "id-97fa8601c539302851ee9621103be3edd94c61f31c3d413aa5325cd4860d8bb1",
+          "id-8c13ccf088f180e68a67d8de6249615060f1a54dd2b6de9d4b8c4bf31e28d94f",
+          "id-4d1f97fac25cbd9d9b49c931a225a2b2012b37958afeadc6fdbb4e6bbc87a16f"
         ]
       },
       "winner": "Wraith+Codex",
-      "rationale": "System_A meets every stated requirement: formal 'usted', Mexican terms (tableta, jugo de toronja, médico tratante, presión arterial), brand names left untranslated, and tags intact. Its only flaw is a minor heading omission. System_B uses informal 'tú' throughout and Peninsular Spanish (tensión arterial, comprimido, zumo de pomelo, médico de cabecera, medicación), which breaks the es-MX glossary. Some of these errors affect safety in a clinical letter: the grapefruit interaction warning and who the patient should consult before stopping blood-pressure medication. It also gets the follow-up timeframe wrong. System_A wins decisively: 99.29 to 47.14.",
+      "rationale": "id-d6a6a52303397e0cf5c4d1531e77d53a77b91a31ba39dc1c9d4d4b3cc7198241",
       "judgeCostUsd": 0.14651160000000002
     }
-  ]
+  ],
+  "_provenance": {
+    "sources": [
+      "https://github.com/Colton-Cogg-1999/WraithMCP/tree/900226854ab4f57b63d06c2843869ff930e30a66/eval/docx"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
+  }
 }

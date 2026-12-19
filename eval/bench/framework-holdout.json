@@ -7,17 +7,26 @@
       [
         "text",
         "src/shared/components/CopyLinkButton.jsx",
-        "Copy link"
+        {
+          "sha256": "dbf362d4f210c780513a9258278d4d07abe8a224f84ba7ad775d819039342e77",
+          "length": 9
+        }
       ],
       [
         "text",
         "src/shared/components/CopyLinkButton.jsx",
-        "Link Copied"
+        {
+          "sha256": "93f102a54ec85e9cf40343b0e7e75cd6158732cda6d15a12ddfe7be46345bc29",
+          "length": 11
+        }
       ],
       [
         "text",
         "src/Project/Board/IssueDetails/Title/index.jsx",
-        "Short summary"
+        {
+          "sha256": "c57d4ecc83b7a2c7dfa4ea5e691b6a72bf11c68442592e5cc4fc9e269f4e3928",
+          "length": 13
+        }
       ]
     ],
     "app": "client"
@@ -30,17 +39,26 @@
       [
         "text",
         "components/ui/Navbar/Navlinks.tsx",
-        "Account"
+        {
+          "sha256": "7e1b0d5641f2640ce9a953ec231eea2c27a2a7633f7d3c273e5735e2b30c10b7",
+          "length": 7
+        }
       ],
       [
         "text",
         "components/ui/AuthForms/EmailSignIn.tsx",
-        "Sign in"
+        {
+          "sha256": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+          "length": 7
+        }
       ],
       [
         "noConcat",
         "utils/supabase/admin.ts",
-        "Product deletion failed:"
+        {
+          "sha256": "1efcaa95c860cff1acf43d4bb9368a1faa8c13cf5f8fce8109f44b9c865b6a1f",
+          "length": 24
+        }
       ]
     ],
     "app": "."
@@ -53,17 +71,26 @@
       [
         "text",
         "index.html",
-        "vue-manage-system后台管理系统"
+        {
+          "sha256": "c46dc61d1116b26849a6fee99faa305d39425fd6bcf05514ff19530fc41788f4",
+          "length": 23
+        }
       ],
       [
         "text",
         "src/views/pages/login.vue",
-        "记住密码"
+        {
+          "sha256": "6d1d717a83e18f51c1889efbb821935e1ef9790f83eb239f5301bb0d591d045b",
+          "length": 4
+        }
       ],
       [
         "text",
         "src/views/pages/login.vue",
-        "请输入用户名"
+        {
+          "sha256": "c723b1fab58f5dbcb9a9f9b0455d74d87084067526165f96f77c4c465d990de0",
+          "length": 6
+        }
       ]
     ],
     "app": "."
@@ -76,17 +103,26 @@
       [
         "text",
         "app/components/AppHeader.vue",
-        "Pricing"
+        {
+          "sha256": "dfe95783edfef7918760312f94edd764f4ce3ffd38b90c2c955a0cc3b250f040",
+          "length": 7
+        }
       ],
       [
         "text",
         "app/components/AppFooter.vue",
-        "Subscribed!"
+        {
+          "sha256": "81afa60182f732ee8b43d236bec31549cfccaf29e64e2f315809d350dfb9b0dc",
+          "length": 11
+        }
       ],
       [
         "text",
         "app/components/AppFooter.vue",
-        "Help center"
+        {
+          "sha256": "e2f55c84f3b4841d23d20232c3a8e80b91056350cb7397e957200144f2c54c92",
+          "length": 11
+        }
       ]
     ],
     "app": "."
@@ -99,17 +135,26 @@
       [
         "text",
         "src/lib/components/lock-button.svelte",
-        "Unlock"
+        {
+          "sha256": "4ac709aa58bcfe5dca223072cd22986a2ad4e15f577c344466851b65322e416c",
+          "length": 6
+        }
       ],
       [
         "text",
         "src/lib/components/lock-button.svelte",
-        "Locked"
+        {
+          "sha256": "a424e33d90931d1ed22f2af37a3f3491a5c9de0dfae079f6f3ff4edf0309e07f",
+          "length": 6
+        }
       ],
       [
         "text",
         "src/lib/components/copy-button.svelte",
-        "Copy to Clipboard"
+        {
+          "sha256": "fa8f2b6c07fb514c9dd6d5b1b44ad4fae8f9960e03f155f9dbb9ed89b76c0576",
+          "length": 17
+        }
       ]
     ],
     "app": "docs"
@@ -122,17 +167,26 @@
       [
         "contains",
         "src/components/BackToTop.astro",
-        "Back to top"
+        {
+          "sha256": "b05d95c62372213f56757332ef42e74f20cbf3b186d1a6cd37eab373d09c3b97",
+          "length": 11
+        }
       ],
       [
         "contains",
         "src/components/Footer.astro",
-        "Light theme"
+        {
+          "sha256": "3669a1b2770f0f397ce00265548b43387d4208de81249ee595b4dd45bb0659f5",
+          "length": 11
+        }
       ],
       [
         "contains",
         "src/pages/index.astro",
-        "I have a lighthouse scores of 100"
+        {
+          "sha256": "2322c9ad4c32e5310597b20375834b30441b9d065632cd44f03b647ae971479d",
+          "length": 33
+        }
       ]
     ],
     "app": "."
@@ -145,17 +199,26 @@
       [
         "text",
         "src/app/courses/course-card/course-card.component.html",
-        "Edit Title:"
+        {
+          "sha256": "917c298fd3c1d01f6009e8337deec8c270b6ec2492707c362bb645c50cea4f62",
+          "length": 11
+        }
       ],
       [
         "text",
         "src/app/courses/course-card/course-card.component.html",
-        "Save Course"
+        {
+          "sha256": "6a338cb3f4e7883d3f42aef7d5e468a53e6ed65298c1c40218975ade3be12222",
+          "length": 11
+        }
       ],
       [
         "noText",
         "src/app/courses/course-card/course-card.component.html",
-        "BEGINNER {Beginner}"
+        {
+          "sha256": "79a2b4530ca89a899264ebc819493f764c128ee56d1e67875b7dd11315dca3d6",
+          "length": 19
+        }
       ]
     ],
     "app": "."
@@ -168,17 +231,26 @@
       [
         "text",
         "index.html",
-        "Hash"
+        {
+          "sha256": "a91069147f9bd9245cdacaef8ead4c3578ed44f179d7eb6bd4690e62ba4658f2",
+          "length": 4
+        }
       ],
       [
         "text",
         "index.html",
-        "Input"
+        {
+          "sha256": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+          "length": 5
+        }
       ],
       [
         "text",
         "index.html",
-        "Enter text and see it hashed..."
+        {
+          "sha256": "33a66557dc4e461df4219d5d3ebb7a957a8d68856565d2a945ece69d017f01e3",
+          "length": 31
+        }
       ]
     ],
     "app": "hash"
@@ -191,17 +263,26 @@
       [
         "text",
         "lib/commons/example_app.dart",
-        "Description"
+        {
+          "sha256": "526e0087cc3f254d9f86f6c7d8e23d954c4dfda2b312efc29194ae8a860106ba",
+          "length": 11
+        }
       ],
       [
         "text",
         "lib/commons/example_app.dart",
-        "See code"
+        {
+          "sha256": "79e5364541b670cb5a1b4f5635b4f3eb84624fab181e873b2094eaf1940cdce3",
+          "length": 8
+        }
       ],
       [
         "text",
         "lib/commons/example_app.dart",
-        "Close"
+        {
+          "sha256": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed",
+          "length": 5
+        }
       ]
     ],
     "app": "examples"
@@ -214,12 +295,18 @@
       [
         "text",
         "app/src/main/java/com/example/reply/ui/components/ReplyEmailThreadItem.kt",
-        "Favorite"
+        {
+          "sha256": "ea713ecd8537f77ec9a7abaaf39c03f4ad011f8ad960dc557e65b0237812190f",
+          "length": 8
+        }
       ],
       [
         "text",
         "app/src/main/java/com/example/reply/ui/components/ReplyEmailListItem.kt",
-        "Favorite"
+        {
+          "sha256": "ea713ecd8537f77ec9a7abaaf39c03f4ad011f8ad960dc557e65b0237812190f",
+          "length": 8
+        }
       ],
       [
         "key",
@@ -260,17 +347,26 @@
       [
         "text",
         "app/views/banned_ips/index.html.erb",
-        "IP address"
+        {
+          "sha256": "0302a467885abfdd4772c9e16c57edab91b02231248202d63170f1c669d13303",
+          "length": 10
+        }
       ],
       [
         "text",
         "app/views/banned_ips/index.html.erb",
-        "Check"
+        {
+          "sha256": "9d60841e0a7891df0fd55b24d5c883a5d92ae544808675c2ec84537c12589c49",
+          "length": 5
+        }
       ],
       [
         "text",
         "app/views/hat_requests/new.html.erb",
-        "Request Hat"
+        {
+          "sha256": "207359c34a2e9cc8a913a9b69e7a3cb70a84eb1370d16a04d54b4b7961359bd7",
+          "length": 11
+        }
       ]
     ],
     "app": "."
@@ -293,7 +389,10 @@
       [
         "noText",
         "cms/templates/admin/cms/page/tree/base.html",
-        "&nbsp;"
+        {
+          "sha256": "610c35ce19ab75f358432d6ee59584307ae486c4040d336d1d80c5ce7016e2af",
+          "length": 6
+        }
       ]
     ],
     "app": "."

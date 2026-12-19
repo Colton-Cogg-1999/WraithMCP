@@ -1,23 +1,23 @@
 {
   "id": "sop-lay-down-tubulars",
-  "title": "240-DOP-1013A Lay Down Tubulars — Rig Floor Standard Operating Procedure",
+  "title": "id-971b1319bbd1a8c78e68cf4b111ccd8abe38a3ac83261c0af9de85bf036a5686",
   "targetLocale": "es-MX",
-  "sourceFile": "/home/colton/Projects/Wraith MCP/eval/corpora/real-docs/sop-lay-down-tubulars.docx",
-  "outputFile": "/home/colton/Projects/Wraith MCP/eval/results/real-world-v2/docs/translated/sop-lay-down-tubulars.wraith.es-MX.docx",
+  "sourceFile": "id-2d9f0bd528ad2a3349373d419ce735ed7339fd3d33d69d8ec9f254614faeab26",
+  "outputFile": "id-9ebc7b3ba7b32544ed063f1ce05b9beaba0a9fc8d90c26eeb31f5a7866ee5c57",
   "segmentsTotal": 163,
   "segmentsUpdated": 153,
   "wordCount": 1377,
   "parts": [
-    "word/document.xml",
-    "word/footer.xml",
-    "word/header.xml"
+    "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+    "id-641c9088328a7a7bbdd0f34bc4c4f5e1316618efd901c6f658bf7b7cea7ec343",
+    "id-9b577612987d287ad7538c5e1d47fb8175e5f89749938b29cc72529e6f793a98"
   ],
   "unsupportedParts": [],
   "verify": {
     "outcome": "PASS",
     "format": "docx",
-    "sourceFile": "/home/colton/Projects/Wraith MCP/eval/corpora/real-docs/sop-lay-down-tubulars.docx",
-    "targetFile": "/home/colton/Projects/Wraith MCP/eval/results/real-world-v2/docs/translated/sop-lay-down-tubulars.wraith.es-MX.docx",
+    "sourceFile": "id-2d9f0bd528ad2a3349373d419ce735ed7339fd3d33d69d8ec9f254614faeab26",
+    "targetFile": "id-9ebc7b3ba7b32544ed063f1ce05b9beaba0a9fc8d90c26eeb31f5a7866ee5c57",
     "libreOfficeAvailable": true,
     "sourcePages": 5,
     "targetPages": 6,
@@ -25,26 +25,26 @@
       {
         "code": "doc_reflow_info",
         "severity": "info",
-        "message": "Translated DOCX reflowed cleanly from 5 to 6 page(s) with intact formatting (informational; set maxPages only for fixed-page layouts)."
+        "message": "id-ffee0fba5d3ca5e6e52f169a76431c8000a6b4346e6096f565df39ac801df5b5"
       }
     ]
   },
   "originalPages": 5,
   "translatedPages": 6,
   "originalPngs": [
-    "sop-lay-down-tubulars-en-1.png",
-    "sop-lay-down-tubulars-en-2.png",
-    "sop-lay-down-tubulars-en-3.png",
-    "sop-lay-down-tubulars-en-4.png",
-    "sop-lay-down-tubulars-en-5.png"
+    "id-87237ca4d1e9df26c5289c32a7001eb19ec4742ad7cd8d5b5b642ffaaa885d11",
+    "id-928c00eae7d820ede870f51c0a5717cb4867f3b04a1ded326d7314d197424445",
+    "id-011ab1894a2baa49fd8356c562444e6759206bcdf4ff9aecf5a732b8793e2617",
+    "id-5e1f0001e452feedbd2d6cccffb38e9cebcabe5f1c73b0a89039c4491c099cd7",
+    "id-fb4554072fe6283cf504b7aa4648d266dcc5121a17863d0f22e3e3da414b817d"
   ],
   "translatedPngs": [
-    "sop-lay-down-tubulars-wraith-es-MX-1.png",
-    "sop-lay-down-tubulars-wraith-es-MX-2.png",
-    "sop-lay-down-tubulars-wraith-es-MX-3.png",
-    "sop-lay-down-tubulars-wraith-es-MX-4.png",
-    "sop-lay-down-tubulars-wraith-es-MX-5.png",
-    "sop-lay-down-tubulars-wraith-es-MX-6.png"
+    "id-9dc795b4503b29d8a6e23c161dc1617941c83e95c59211b749159f55a5085c8b",
+    "id-ce09e1e16fcd466b1aaced1a43d02209e43ab986f62be84a2e4cf27a0243e244",
+    "id-61fb51b4c07e5280e07dff9afa2480dcc8c9b020bd23ddba00c176fc2668864e",
+    "id-fb834e4c3becd6a21cf05eeb9b3476ca16ec495eae0e16fa7ac56d22db1852ec",
+    "id-a492f401cc2a7dad59b24111879399df9fea69fe917a3d711e974a0a07fd108c",
+    "id-a3e0ca546e34cdb3a780442b7db778c660298388a2441e7c4be57ee93d30bcd9"
   ],
   "usage": {
     "modelTurns": 4,
@@ -58,981 +58,987 @@
   "segments": [
     {
       "id": "document-p1",
-      "part": "word/document.xml",
-      "source": "Last Issue Date",
-      "translated": "Fecha de la última emisión"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-7f9eba1f2a57e9169264671f33b9f636d7fdae0e5664c61a79a598d69b790353",
+      "translated": "id-538b1f5923c77d56828a77de4a6182f9daf8f1132b3d91055b4af537baa303dd"
     },
     {
       "id": "document-p2",
-      "part": "word/document.xml",
-      "source": "Task and Revision Number",
-      "translated": "Número de tarea y de revisión"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d9c037f7322488fe52d411a63638d5b87a42e7665cf53f2ded8072208387e4af",
+      "translated": "id-9af85b6486804075e5d1ae6402c5cc769ae04555d6d6c80fb558d80622e63c2e"
     },
     {
       "id": "document-p3",
-      "part": "word/document.xml",
-      "source": "11 December 2017",
-      "translated": "11 de diciembre de 2017"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-fd7821feae93f61eddf2ceca1604fecfa37d3c3a91dbc1d728aa7c409a942cf0",
+      "translated": "id-36c68bf93c011c8099468bff9b839005e72d24d6994917fd5f00b55b1e6f580c"
     },
     {
       "id": "document-p4",
-      "part": "word/document.xml",
-      "source": "240-DOP-1013A                                                      Revision: 1",
-      "translated": "240-DOP-1013A                                                      Revisión: 1"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-bdb4281f1586e07f332294bde750abd0712aab96e1cdd6523ebf6f4c66b4327c",
+      "translated": "id-ad4306d585bcb834a286473932b5235f148f7afe8aed63cb7596c6f21c51b180"
     },
     {
       "id": "document-p5",
-      "part": "word/document.xml",
-      "source": "Task Name:",
-      "translated": "Nombre de la tarea:"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-3df5fb8ecdc79306e400100f2f4b0fbb17d60ad396c89f460ce62a3f42af0396",
+      "translated": "id-387f8fbf8589a056b4e5671eaeb16b03f85d8a2e0d979881ebe2e6ecfe6498a2"
     },
     {
       "id": "document-p6",
-      "part": "word/document.xml",
-      "source": "Lay Down Tubulars",
-      "translated": "Tendido de tubulares"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4d93e6815037e238ce3128e06d008f3e2289b05f576f65555ef4f1a101153e9f",
+      "translated": "id-027df98784f4a9d894833acdf8d25ffbd24501b50416bf68708e71aed4ec1522"
     },
     {
       "id": "document-p7",
-      "part": "word/document.xml",
-      "source": "Job Location:",
-      "translated": "Lugar de trabajo:"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d379426c956d4eb6d8f2de3a3d7953d1d61a739c4973a1a7e15352853704b889",
+      "translated": "id-d49f86dcaa937d670dfd5b88b36d8a3d7680013775f6eefed4b11a713eb86b9b"
     },
     {
       "id": "document-p8",
-      "part": "word/document.xml",
-      "source": "Rig Floor",
-      "translated": "Piso de perforación"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-fde6c5eb37f28e65e2109520043e8cff8264c4249e19fcf84b634fe208824357",
+      "translated": "id-3b39a1a728d98aa52ecb15ab5017387daa4d8ae8c0fd230670904a7810eee17c"
     },
     {
       "id": "document-p9",
-      "part": "word/document.xml",
-      "source": "PART A (1 of 2)",
-      "translated": "PARTE A (1 de 2)"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-367814dce2d69bbbf5cec4f26cd24df5c32c0ba23aa2fd3846d9e0ddd1c1bda9",
+      "translated": "id-1427e57749d58369c76b58585d3a9086185d9a3d775e43338240ddf037f31d06"
     },
     {
       "id": "document-p10",
-      "part": "word/document.xml",
-      "source": "Documentation",
-      "translated": "Documentación"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-c205924de0fe636ccdde4ed616fef66f75b78e98b03620637965c033fd161141",
+      "translated": "id-e0d07848277c3b0d3962cf1e1da658d289d15336d2fe74fb09ed7ab9c7512d41"
     },
     {
       "id": "document-p11",
-      "part": "word/document.xml",
-      "source": "Hot Work",
-      "translated": "Trabajo en caliente"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-03d42cd130af524acfa3d662868b2cef5e4b3dc4ddd6305fe0ae2c6c509658b2",
+      "translated": "id-3e4a5cad3929827bb3eedb715b8dfefbd3b5097c11123dbe634c57c6fb8b3675"
     },
     {
       "id": "document-p12",
-      "part": "word/document.xml",
-      "source": "Cold Work",
-      "translated": "Trabajo en frío"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-776ae9a58d74759a0e5f6cd2017337add0ae58cdb86ff1974791a5119c9df774",
+      "translated": "id-8b28307f6cbc9018f9ace0ca86f5c59f88f76cce206ce06e3ae01dc0f45b0bf7"
     },
     {
       "id": "document-p13",
-      "part": "word/document.xml",
-      "source": "Isolation",
-      "translated": "Aislamiento"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-45c4fc064e525974b1c12d9f7168edcde18dcbbf878aa21fd761da5cdfc59702",
+      "translated": "id-5b293767513e3e9af905ca6363f3b30e03128276f875086999ea1e64d2c413c4"
     },
     {
       "id": "document-p14",
-      "part": "word/document.xml",
-      "source": "Confined Space",
-      "translated": "Espacio confinado"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-3615e7ff1cc8dcdfada0ff0ba8bb6efcddef2d57e4a9f74eabfcfe438996adb3",
+      "translated": "id-6013e3f6ffbdfa092a10d8833d832876a4ef74fb9768b5a2aae1a03f09a9e8d8"
     },
     {
       "id": "document-p15",
-      "part": "word/document.xml",
-      "source": "Lift Plan",
-      "translated": "Plan de izaje"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-46bd205798e8ad7ae016d32d95a2272a508067b24e80946b80aa176addc59b75",
+      "translated": "id-6fa3ac9ab71aa98e8b0d3fcc525df06a997e162268c1fb72a36f28ad7ff69c61"
     },
     {
       "id": "document-p16",
-      "part": "word/document.xml",
-      "source": "Safety Critical Considerations",
-      "translated": "Consideraciones críticas de seguridad"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d3458823a5ded05858a162382e1bfcf0e54d6c0762f74f43e1ac69cc1ca9c1f9",
+      "translated": "id-46a6fa034fe519b37f65a702a881a27d8a5d29f54576b434e4fb569ce3889a22"
     },
     {
       "id": "document-p17",
-      "part": "word/document.xml",
-      "source": "Occupational Health Controls",
-      "translated": "Controles de salud ocupacional"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-43bfc12326b04484886c046db3009c5bf5deefb4e88c753a18cbb0f5e6c6c2e9",
+      "translated": "id-0e13eb25aeea9879f1c7c9f502988e748c2e0820073e4334fb92508ba8199b68"
     },
     {
       "id": "document-p18",
-      "part": "word/document.xml",
-      "source": "Review MSDS for thread dope being used.",
-      "translated": "Revise la hoja de datos de seguridad (HDS) del compuesto para roscas que se utilice."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-994eecf887aa85de30cbcc65faaba0a175a1100e7521050f4ff89f81dd43c5e3",
+      "translated": "id-500da86e5fa91f62ac862495a79ef1a0046b7f05234d8ccbad1c706e1f269075"
     },
     {
       "id": "document-p19",
-      "part": "word/document.xml",
-      "source": "RMS References",
-      "translated": "Referencias del RMS"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-68d6f2e498c0d3393f84a246c0224382d9f7faa0bd414638aefca2ccc01f3281",
+      "translated": "id-320d3254722b2de195ea30a96fe5ae4d153bb4681c9b8968a18414baf4fc1b09"
     },
     {
       "id": "document-p20",
-      "part": "word/document.xml",
-      "source": "Red Zone RMS-QHSE-0116",
-      "translated": "Zona roja RMS-QHSE-0116"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f37eb092d876a88f017fc9918d56487583bf0dfc565e1bd82593d3187b44b016",
+      "translated": "id-9c10973c2eef623f65512dff8d7ba2c4442da64403fafc111e049354f877ef60"
     },
     {
       "id": "document-p21",
-      "part": "word/document.xml",
-      "source": "Green on Green RMS-DOP-013",
-      "translated": "Green on Green RMS-DOP-013"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-5c21d24192b8f501fa9a830d3c32b7d8f83a681ab95ada402508b3e1aab77c13",
+      "translated": "id-5c21d24192b8f501fa9a830d3c32b7d8f83a681ab95ada402508b3e1aab77c13"
     },
     {
       "id": "document-p22",
-      "part": "word/document.xml",
-      "source": "Lifting Operations RMS-DOP-904",
-      "translated": "Operaciones de izaje RMS-DOP-904"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-83af173f23a31f173f8d0752f5cbf247d4f0640c08952bbcd2cfc1a63a4c1963",
+      "translated": "id-c260efeeb8b89f00af0a89e6f1714175b6e89bab183c14d545743227b338a484"
     },
     {
       "id": "document-p23",
-      "part": "word/document.xml",
-      "source": "Lifting Equip. Procedure RMS-DOP-909",
-      "translated": "Procedimiento para equipos de izaje RMS-DOP-909"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-bf10cfe8d52fb9d15019a7026149da00fab47a2336d107b32c43f1fdc4f13568",
+      "translated": "id-a4a7239e67b4666e52297bd60c1b9bcec239965dc73f7d1c4bed29748d9542ac"
     },
     {
       "id": "document-p24",
-      "part": "word/document.xml",
-      "source": "Manual Handling Operation Policy RMS-QHSE-0109",
-      "translated": "Política de manejo manual de cargas RMS-QHSE-0109"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ec482354e44ecd6d398b84bfeae0d899b06a870f44fdb0feca26cef8fa5b8f40",
+      "translated": "id-35257a11a34ca46d202180cfbca2a345469c3f5299b6d19a0a54a31adb14f25e"
     },
     {
       "id": "document-p25",
-      "part": "word/document.xml",
-      "source": "Platinum Rules RMS-WCM-003",
-      "translated": "Reglas de platino RMS-WCM-003"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f18779b2a12151bd61de46863266a8fce4bab0c16bd72e613bc671971172e84c",
+      "translated": "id-f88b449d99207a78c0d337050f37aa3f1eba5a79a97635002f6eeb1bb20635e1"
     },
     {
       "id": "document-p26",
-      "part": "word/document.xml",
-      "source": "Key Personnel",
-      "translated": "Personal clave"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e523b82a3cf319552f7ee26a8f7f2aff2e05f21ed126cf0c06d11749ede910bb",
+      "translated": "id-1d694a6f399886375d4e175c488edb7fc9c02efc287e7441a36dacf666d3e3fe"
     },
     {
       "id": "document-p27",
-      "part": "word/document.xml",
-      "source": "Drill Crew and Crane Crew",
-      "translated": "Cuadrilla de perforación y cuadrilla de grúa"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-1aec5a819ca0999e4b15088b6796f97744c685d86730be9bcdf4c83810712afc",
+      "translated": "id-7ca0e996c6955430cde327fea1e69217d8c08f60a85b3e32b4efd9aa51650418"
     },
     {
       "id": "document-p28",
-      "part": "word/document.xml",
-      "source": "Specific PPE",
-      "translated": "EPP específico"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4c7b1f2860585d7e709c16035b8fa7d97456fba13bdaa3134be3e7997bc5ae58",
+      "translated": "id-df1ba827fd858615a539f7b191821d3768958084c498b3e1c1608570acaf18c8"
     },
     {
       "id": "document-p29",
-      "part": "word/document.xml",
-      "source": "Safety Harness ",
-      "translated": "Arnés de seguridad "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-129297bccbb9ade52d5ad65e190d26bb567be26d0bfa13bbf4074449128b6244",
+      "translated": "id-2dbf228f732e3120863ed17496101aa3f72018cead53438140b10eb6599fc043"
     },
     {
       "id": "document-p30",
-      "part": "word/document.xml",
-      "source": "Specific Tools",
-      "translated": "Herramientas específicas"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-857e8730776d79349088b9ae2bd8b47ce8f8ab5679e28aac269e6223688facb7",
+      "translated": "id-3a8fee517bbc5720087160d615f64b228488b333109067a34560368b165fe4df"
     },
     {
       "id": "document-p31",
-      "part": "word/document.xml",
-      "source": "Iron Roughneck, Correct Size Handling Equipment (Slips, Elevators, Single Joint Elevators), Signalers Vest",
-      "translated": "Llave mecanizada de apriete y quiebre (Iron Roughneck), equipo de manejo de tubulares de la medida adecuada (cuñas, elevadores y elevadores para un solo tubo), chaleco para el señalero"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-6b979cb8a9b49e2f6dae153fbc1327067e52882d087dc1897f725bb899bd9236",
+      "translated": "id-27296bb338db5dd3b03e4e7f69ced8a67dc78a5a703222b9a2786887420189e6"
     },
     {
       "id": "document-p32",
-      "part": "word/document.xml",
-      "source": "Step",
-      "translated": "Paso"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-8e6a6cca7aae1d1e781d3ee04849d6b00f7aaf48f7c642f35105e4bf990a8cb4",
+      "translated": "id-2b88f694472fa9b8c3ddd0291f792459ad9456d127a1ee4ca2f5e73d803bb69c"
     },
     {
       "id": "document-p33",
-      "part": "word/document.xml",
-      "source": "Work Activity",
-      "translated": "Actividad de trabajo"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a78d0f7f71b039da07af89058230929ecd04b0533862877938f721dd75a63ff3",
+      "translated": "id-59de0a64b0f5a4b472cc6cd1fbb335787ab164cf29589c2802bb2e2954f98a5f"
     },
     {
       "id": "document-p34",
-      "part": "word/document.xml",
-      "source": "Known Hazards",
-      "translated": "Peligros conocidos"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-66bbb5588ea0960a8ebd72b32e88ce3959032479e3fa611377393f1915d7858f",
+      "translated": "id-0ad6bf3bc4dec3a87baf2b2d2ac086b339e577a5b514d50826b22b4771c726eb"
     },
     {
       "id": "document-p35",
-      "part": "word/document.xml",
-      "source": "Base Line Control",
-      "translated": "Medida de control básica"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e7266cefbfe1324b8d34b9e8118144cf9f8a5b29dcec179d4c2d00208933c7d5",
+      "translated": "id-36124d06012b991b76209b6b005a9c96e308c9a67830651f628bffe2691a60b1"
     },
     {
       "id": "document-p36",
-      "part": "word/document.xml",
-      "source": "Lay down Tubulars DOP-1013 RSOP has been developed to control the method for laying down tubulars not requiring special consideration and should be used in most cases.",
-      "translated": "El RSOP DOP-1013, Tendido de tubulares, establece el método para tender tubulares que no requieren consideraciones especiales. Debe aplicarse en la mayoría de los casos."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-57a4c8e0eeb0d7e6ff56f4ec9fa0218beeb02219fcddfc2aae17def5d4c95276",
+      "translated": "id-0d80a82a8abad8b98da27ca8806b4e00bef6ed5ebf68467406f9d7962068fb19"
     },
     {
       "id": "document-p37",
-      "part": "word/document.xml",
-      "source": "Any tubulars with special considerations will require a series 5000 RSOP to be developed for use by the rig",
-      "translated": "Para cualquier tubular que requiera consideraciones especiales, elabore un RSOP de la serie 5000 para su uso en el equipo de perforación."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f1a621cbff2bfaf9900999ba6c0cd4155034c1b4507c35e152b8a43be05a795f",
+      "translated": "id-847edefb7bb9f5720b9241182001fd8609ae71abcefe558739787514c1cd96ea"
     },
     {
       "id": "document-p38",
-      "part": "word/document.xml",
-      "source": "1",
-      "translated": "1"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "translated": "id-6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
     },
     {
       "id": "document-p39",
-      "part": "word/document.xml",
-      "source": "Check elevator and slip size and condition.",
-      "translated": "Revise la medida y el estado del elevador y de las cuñas."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d20ec9be53c40e3f508c4ec994db24948343c91f02b56c6f96b854fc80fc5b32",
+      "translated": "id-e421436f0d7a58f943213e31dd375c62f196ca58fa57c349d80fbcb03312d905"
     },
     {
       "id": "document-p40",
-      "part": "word/document.xml",
-      "source": "Verify correct sizes using calipers on the tubular as well as the handling tools.",
-      "translated": "Verifique con un calibrador que las dimensiones del tubular y de las herramientas de manejo sean las correctas."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-377bac70506763209688d1a3816146106cd646a6e52e406b17b502465aa9ab7d",
+      "translated": "id-109c8961b330da9193fbc4403e5236933cda1d995d4f9fd4f8d0b02d4b42a50b"
     },
     {
       "id": "document-p41",
-      "part": "word/document.xml",
-      "source": "Latch elevators to the stump.",
-      "translated": "Cierre y asegure los elevadores alrededor del extremo de la sarta que sobresale de la mesa rotaria."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-6552d1a8966415a73cfe5f089f70ca2dd3b465c52da3e74e9184aa937ec38bb9",
+      "translated": "id-da0698b2b8b8dcf7855288ec26367406dab729920410f6712b0410892ec6ec7a"
     },
     {
       "id": "document-p42",
-      "part": "word/document.xml",
-      "source": "Raise the string, and pull the slips.",
-      "translated": "Eleve la sarta y retire las cuñas."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-44ae8cd57402d56a0ca3dae2db223b211c0ab62926390e28681eb9faea894a3a",
+      "translated": "id-699bfeee3e8b9823161ffcd65730635053ec9033d9eea76106b267117a98757d"
     },
     {
       "id": "document-p43",
-      "part": "word/document.xml",
-      "source": "Hand and body crush between the elevators and stump. ",
-      "translated": "Aplastamiento de las manos y de otras partes del cuerpo entre los elevadores y el extremo sobresaliente de la sarta. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-c953f3e4964633c0e921c08a281687cf3e11b75e9a49ed6fa9a335dfff09448b",
+      "translated": "id-b8b1d940810fe145f0956ec673dd093aee91809296c440c98c4bdddbc0ea5a6f"
     },
     {
       "id": "document-p44",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Automated Slips;</g><g id=\"2\" type=\"format\"> Hands and other body parts caught in moving parts.</g>",
-      "translated": "<g id=\"1\" type=\"format\">Cuñas automatizadas:</g><g id=\"2\" type=\"format\"> Atrapamiento de las manos y de otras partes del cuerpo en los componentes móviles.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-bdcf6d1517836e2702cc41395e4089176e683771f26e66c930fc69d63a356490",
+      "translated": "id-273b5d558c2e7a4f57c8479fee9c33bb097e0b6d974813929af4e591078166e3"
     },
     {
       "id": "document-p45",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Manual Slips;</g><g id=\"2\" type=\"format\"> Muscle strains when pulling/setting the slips.</g>",
-      "translated": "<g id=\"1\" type=\"format\">Cuñas manuales:</g><g id=\"2\" type=\"format\"> Distensiones musculares al retirar o colocar las cuñas.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-0dd45456e2d2629105d378c3572df761f6de7e9338775445c94bc061ef30037a",
+      "translated": "id-bb1206e99fc6098d4ad70f33a20e80b6f5ff22c14e11047fb859c8635129f26c"
     },
     {
       "id": "document-p46",
-      "part": "word/document.xml",
-      "source": "Pay attention to hand placement.",
-      "translated": "Preste atención a dónde coloca las manos."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a7abe9068f552c5ec2edd917b21ed14f12f43a484b28d5fae5ff47d1c7d2ff8b",
+      "translated": "id-9aeae444c5b1f392819034938fed9d552d84e7b43f47f428230e7682f9646259"
     },
     {
       "id": "document-p47",
-      "part": "word/document.xml",
-      "source": "Green on Green policy/procedure. ",
-      "translated": "Política/procedimiento Green on Green. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-528402a7924aa4f889a208e5312809e343889c14fcb812e3bea8a8d00e4a4628",
+      "translated": "id-6afaa1465ed056045ead4981151e01518e4305df280ead0cfbfb6679c2ca53c5"
     },
     {
       "id": "document-p48",
-      "part": "word/document.xml",
-      "source": "Use proper lifting techniques and team work when pulling/setting the slips.",
-      "translated": "Use técnicas de levantamiento adecuadas y trabaje en equipo al retirar o colocar las cuñas."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-09fa2429b723a07669999f60a70708067dd01a90fc465ac0908fa80fa10de75d",
+      "translated": "id-29e8bf67583d6bc544d3420fbd3796334f9fe0b01d0957658af1bbabdc7a8edb"
     },
     {
       "id": "document-p49",
-      "part": "word/document.xml",
-      "source": "2",
-      "translated": "2"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "translated": "id-d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
     },
     {
       "id": "document-p50",
-      "part": "word/document.xml",
-      "source": "Pull joint, and set slips, verify adequate distance for latching elevators on stump.",
-      "translated": "Levante el tramo de tubería y coloque las cuñas. Verifique que el extremo de la sarta sobresalga lo suficiente para cerrar los elevadores sobre él."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e0cd15648124fc2a81c98cacfa61beae50090cac4208fe70f26440827e4789f9",
+      "translated": "id-cf426e08a61c9d26da929a72661fbe6bfaa297975b7e8af6132b8693ed582851"
     },
     {
       "id": "document-p51",
-      "part": "word/document.xml",
-      "source": "When instructed by the driller, position the Wrangler to receive the pipe.",
-      "translated": "Cuando lo indique el perforador, coloque el Wrangler en posición para recibir la tubería."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f4df70bb3ebd6f5f00088f90e2bc4377b6ce235eabf1d4eca669ac45885dcdfa",
+      "translated": "id-2644e0a92f21c9de8dcb573d954356bc47535665d32fc8cfcf1395cc003912ea"
     },
     {
       "id": "document-p52",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Automated Slips;</g><g id=\"2\" type=\"format\"> Hands and other body parts caught in moving parts.</g>",
-      "translated": "<g id=\"1\" type=\"format\">Cuñas automáticas:</g><g id=\"2\" type=\"format\"> Atrapamiento de las manos u otras partes del cuerpo en las piezas móviles.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-bdcf6d1517836e2702cc41395e4089176e683771f26e66c930fc69d63a356490",
+      "translated": "id-248bb969382cb2c37a39b67bf143047b68deadab7673ba11d316f84639f37958"
     },
     {
       "id": "document-p53",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Manual Slips;</g><g id=\"2\" type=\"format\"> Muscle strains when pulling/setting the slips. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Cuñas manuales:</g><g id=\"2\" type=\"format\"> Distensiones musculares al retirar o colocar las cuñas. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b07f50e7afe75418a94e43a360a10ab836fffa727ecaefd07b800c07ff609926",
+      "translated": "id-c3f2374b5e2d826aaf2c99fd048fc9c05beb8c67036a7fd38970b43419de3d2b"
     },
     {
       "id": "document-p54",
-      "part": "word/document.xml",
-      "source": "Dropping a joint on someone, or damaging equipment.",
-      "translated": "Caída de un tramo de tubería sobre una persona o sobre el equipo, con posibles daños al equipo."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4451086bce1dadae8e4b65aa9c5ee355eec7136310a360aa2c6cb8557ce6f093",
+      "translated": "id-736bf0040a289ec5a8516e7eaba8b8760e0a601a17823f6450dd6cc58a0f0a70"
     },
     {
       "id": "document-p55",
-      "part": "word/document.xml",
-      "source": "Crushed between Wrangler and loads coming in and out of the V-door and equipment on the drill floor.",
-      "translated": "Aplastamiento entre el Wrangler, las cargas que entran o salen por la puerta en V y los equipos del piso de perforación."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-8cd464bcf9e7e529fe556b5e7875addf15332102c1c7ae727999e7feaa7269cf",
+      "translated": "id-bfb41200b73b004cc5db6218f651b0c7babcd8b4e8e5639c637fa58347ce43d6"
     },
     {
       "id": "document-p56",
-      "part": "word/document.xml",
-      "source": "Pay attention to hand placement.",
-      "translated": "Preste atención a dónde coloca las manos."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a7abe9068f552c5ec2edd917b21ed14f12f43a484b28d5fae5ff47d1c7d2ff8b",
+      "translated": "id-9aeae444c5b1f392819034938fed9d552d84e7b43f47f428230e7682f9646259"
     },
     {
       "id": "document-p57",
-      "part": "word/document.xml",
-      "source": "Green on Green policy/procedure. ",
-      "translated": "Política/procedimiento Green on Green. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-528402a7924aa4f889a208e5312809e343889c14fcb812e3bea8a8d00e4a4628",
+      "translated": "id-6afaa1465ed056045ead4981151e01518e4305df280ead0cfbfb6679c2ca53c5"
     },
     {
       "id": "document-p58",
-      "part": "word/document.xml",
-      "source": "Use proper lifting techniques and team work when pulling/setting the slips.",
-      "translated": "Use técnicas de levantamiento adecuadas y trabaje en equipo al retirar o colocar las cuñas."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-09fa2429b723a07669999f60a70708067dd01a90fc465ac0908fa80fa10de75d",
+      "translated": "id-29e8bf67583d6bc544d3420fbd3796334f9fe0b01d0957658af1bbabdc7a8edb"
     },
     {
       "id": "document-p59",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Ensure that </g><g id=\"2\" type=\"format\">ALL</g><g id=\"3\" type=\"format\"> handling tools are the correct size for the tubulars being utilized. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Verifique que </g><g id=\"2\" type=\"format\">TODAS</g><g id=\"3\" type=\"format\"> las herramientas de manejo sean del tamaño adecuado para los tubulares que se utilicen. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-895ef3928bfd11ecd7de241d7b9763a19ef00530ae357b37a174a646d0f6feac",
+      "translated": "id-79f1040123bad37921ad868ae0f6d50639176b077b16c5fd993ac7debe4d36d6"
     },
     {
       "id": "document-p60",
-      "part": "word/document.xml",
-      "source": "Never turn your back to the V-door.  ",
-      "translated": "Nunca dé la espalda a la puerta en V.  "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-62e95546c7c2543adfcf1e2d8208a5a9f64f8a77120c81fa3e44f40cbbbf0047",
+      "translated": "id-8ab0b62a7223a5a3a1449eeb8ad33bb04b7993daef82db49c3915d4720752102"
     },
     {
       "id": "document-p61",
-      "part": "word/document.xml",
-      "source": "Enforce Red Zones.",
-      "translated": "Haga respetar las restricciones de acceso a las zonas rojas."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-737c52c1815e0e13a5ad197b404315118ed809713d2958a7d1b07c05e9f1bb78",
+      "translated": "id-7e39c0c97439c74e134d842bc88b2a221842554800e5dd7ab7c3a68e948eb29b"
     },
     {
       "id": "document-p62",
-      "part": "word/document.xml",
-      "source": "3",
-      "translated": "3"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "translated": "id-4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
     },
     {
       "id": "document-p63",
-      "part": "word/document.xml",
-      "source": "Position the iron roughneck, break and spin out the joint. ",
-      "translated": "Coloque la llave de piso automatizada en posición, afloje la conexión y desenrosque por completo el tramo de tubería. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-20c8d18b4e4cf93d33127d878d7f4b8b566ee12ea72f9e80bc49994e6a1be0f7",
+      "translated": "id-83f999be53cc80a57687673bc91aa9ec4fc517206cfdf1e859075924e75cdf25"
     },
     {
       "id": "document-p64",
-      "part": "word/document.xml",
-      "source": "Retract and store the iron roughneck.",
-      "translated": "Retraiga la llave de piso automatizada y déjela en su posición de resguardo."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-431c1ebf5f7ea3032a71dbd8fa0e6e39a78a99774ab1b6aa6851cefb091f01ec",
+      "translated": "id-63c6a6286b538adfc4f8cbeedaac58aac01f8a9bfd4f1e3bc95eea905b04f57e"
     },
     {
       "id": "document-p65",
-      "part": "word/document.xml",
-      "source": "Being crushed between the iron roughneck and the drill pipe, or in the mechanics of the unit itself. ",
-      "translated": "Aplastamiento entre la llave de piso automatizada y la tubería de perforación o entre las piezas del mecanismo de la propia llave. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-3f85c7dff32c0272cf64e24ffa77f56818e4dc77ac210d459efaf237deaf3e8d",
+      "translated": "id-95dabf3cc514fc0e67fbd7f183853db3e7af89798c3b530b2ed6f204b34e3707"
     },
     {
       "id": "document-p66",
-      "part": "word/document.xml",
-      "source": "Enforce Red Zone.  Keep personnel clear.",
-      "translated": "Haga respetar las restricciones de acceso a la zona roja. Mantenga al personal fuera de ella."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-464c894cdbcbfbf6ca126332219a961ef55fa7eb9293e9717073f0cc0752bb23",
+      "translated": "id-32bf2a6159ff968a65b9dc97624885bd5ea4d24bf4b4e24d6c9a3c36bb7fa5d7"
     },
     {
       "id": "document-p67",
-      "part": "word/document.xml",
-      "source": "NEVER get between the iron roughneck and the drill pipe. ",
-      "translated": "NUNCA se coloque entre la llave de piso automatizada y la tubería de perforación. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-03af8df5fc72e21e9bc3167e08250909cf61ddf87dbf63e0c35e50091417d0b3",
+      "translated": "id-83207e475a4ea18928e804222ca5b0de75823d8d3ea92919fc03a4f7684e8dbc"
     },
     {
       "id": "document-p68",
-      "part": "word/document.xml",
-      "source": "Enforce Red Zone.  Keep personnel clear.",
-      "translated": "Haga respetar las restricciones de acceso a la zona roja. Mantenga al personal fuera de ella."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-464c894cdbcbfbf6ca126332219a961ef55fa7eb9293e9717073f0cc0752bb23",
+      "translated": "id-32bf2a6159ff968a65b9dc97624885bd5ea4d24bf4b4e24d6c9a3c36bb7fa5d7"
     },
     {
       "id": "document-p69",
-      "part": "word/document.xml",
-      "source": "Step",
-      "translated": "Paso"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-8e6a6cca7aae1d1e781d3ee04849d6b00f7aaf48f7c642f35105e4bf990a8cb4",
+      "translated": "id-2b88f694472fa9b8c3ddd0291f792459ad9456d127a1ee4ca2f5e73d803bb69c"
     },
     {
       "id": "document-p70",
-      "part": "word/document.xml",
-      "source": "Work Activity",
-      "translated": "Actividad de trabajo"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a78d0f7f71b039da07af89058230929ecd04b0533862877938f721dd75a63ff3",
+      "translated": "id-59de0a64b0f5a4b472cc6cd1fbb335787ab164cf29589c2802bb2e2954f98a5f"
     },
     {
       "id": "document-p71",
-      "part": "word/document.xml",
-      "source": "Known Hazards",
-      "translated": "Peligros conocidos"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-66bbb5588ea0960a8ebd72b32e88ce3959032479e3fa611377393f1915d7858f",
+      "translated": "id-0ad6bf3bc4dec3a87baf2b2d2ac086b339e577a5b514d50826b22b4771c726eb"
     },
     {
       "id": "document-p72",
-      "part": "word/document.xml",
-      "source": "Base Line Control",
-      "translated": "Medida de control básica"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e7266cefbfe1324b8d34b9e8118144cf9f8a5b29dcec179d4c2d00208933c7d5",
+      "translated": "id-36124d06012b991b76209b6b005a9c96e308c9a67830651f628bffe2691a60b1"
     },
     {
       "id": "document-p73",
-      "part": "word/document.xml",
-      "source": "4",
-      "translated": "4"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "translated": "id-4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
     },
     {
       "id": "document-p74",
-      "part": "word/document.xml",
-      "source": "Raise the joint with the TDS & activate the link tilt toward the trough ",
-      "translated": "Eleve el tramo de tubería con el TDS y accione el mecanismo de inclinación de los brazos del elevador hacia la canaleta. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a4f2860b2f67ecc999ea70290bf8b2c2e7a342b0fc5a56a484c1962216e59867",
+      "translated": "id-8a65548f2b24a5580b695c59c929192198165e5c3201aa85befaa2ccb9f801b2"
     },
     {
       "id": "document-p75",
-      "part": "word/document.xml",
-      "source": "Clean and dope threads and shoulder face.",
-      "translated": "Limpie las roscas y la cara del hombro de la conexión y aplique grasa para roscas en ambas superficies."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4d029913dc0fc380cdf12b643a6af05181675d8fa14917c95161b63d21495f76",
+      "translated": "id-4a6003d9ffb76e92fbe30656ddcf2eb155df0a524202a88e8bb7a27ede629fd6"
     },
     {
       "id": "document-p76",
-      "part": "word/document.xml",
-      "source": "Install the protector on the pin.",
-      "translated": "Instale el protector de rosca en el piñón."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4da21ecab291ab9c128b9be40505679b7bb2396c8c2d3049fe879343c30b6074",
+      "translated": "id-8f7122d072f1c911334d30d02173085d29bcb0e2c8adc52300afb8ee38008ea1"
     },
     {
       "id": "document-p77",
-      "part": "word/document.xml",
-      "source": "Activate the link tilt to drill position. ",
-      "translated": "Accione el mecanismo de inclinación para llevar los brazos del elevador a la posición de perforación. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b194957defc04ae989a5646baddbec421d97539c4a1b513bebf011ffdb7ddfcb",
+      "translated": "id-5e10b154161c06554b71ca3a16f19f7f7e1fb75876fcee3a611571fc2ed71228"
     },
     {
       "id": "document-p78",
-      "part": "word/document.xml",
-      "source": "Dropping a joint on someone, or damaging equipment.",
-      "translated": "Caída de un tramo de tubería sobre una persona o sobre el equipo, con posibles daños al equipo."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4451086bce1dadae8e4b65aa9c5ee355eec7136310a360aa2c6cb8557ce6f093",
+      "translated": "id-736bf0040a289ec5a8516e7eaba8b8760e0a601a17823f6450dd6cc58a0f0a70"
     },
     {
       "id": "document-p79",
-      "part": "word/document.xml",
-      "source": "Threads hanging up in the box, then coming free suddenly, and hitting someone, or dropping the string",
-      "translated": "Las roscas del piñón pueden atorarse en la caja y soltarse de golpe, lo que puede provocar que el tramo golpee a una persona o que caiga la sarta."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-484cd4ebd48481eca99e5cff5272cb1f2b6aeb292b008f9e3a0c8c573a0703f2",
+      "translated": "id-a28c9a5a72f487ad3cbd2a5ad1516911dcf9eead7ee6596c26d0a6aa321a2ff7"
     },
     {
       "id": "document-p80",
-      "part": "word/document.xml",
-      "source": "Threads not cleaned, lubed, or protected properly, can cause problem later.",
-      "translated": "La limpieza, lubricación o protección deficientes de las roscas pueden causar problemas más adelante."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-edbb8181cf968bedc04ad5ad0e53645c99d806ad9464194e64646e5c62faa26b",
+      "translated": "id-b2a1d20480d4c750868bb24474c82bb4343e3e63105491d33eb03ed5e6dac02b"
     },
     {
       "id": "document-p81",
-      "part": "word/document.xml",
-      "source": "Thread protector not being installed properly and falling off hitting someone, or threads of pipe getting damaged.",
-      "translated": "Si el protector de rosca se instala mal, puede desprenderse y golpear a una persona, o pueden dañarse las roscas de la tubería."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-c7324232bedc67077bf5259fb69ef87735bb25964ee9420e8c1e1bc587affb68",
+      "translated": "id-8da84b01f76a407006b11625e5f261d4cf90956d49ceb8155043ae6a85cb7914"
     },
     {
       "id": "document-p82",
-      "part": "word/document.xml",
-      "source": "Falling from the V-door.",
-      "translated": "Caída de una persona desde la puerta en V."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-dd1c2720f4f9005aafd2594824d3db9e1a4be37ab37b9e6de8235b1b9471b5ae",
+      "translated": "id-1c52c68a83e69a06c4a1629fa85b51289bfaeb275a197c4081ea628985dfff8c"
     },
     {
       "id": "document-p83",
-      "part": "word/document.xml",
-      "source": "Ensure that ALL handling tools are the correct size for the tubulars being utilized.",
-      "translated": "Verifique que TODAS las herramientas de manejo sean del tamaño adecuado para los tubulares que se utilicen."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-03bb0d65356d84caaf5e2e3388ebdaeff11a6c881c1ef832f492deeabc336a9c",
+      "translated": "id-6704c3a83a38cb996446b78f7aed42b856de497f7db8d31158e891092de21220"
     },
     {
       "id": "document-p84",
-      "part": "word/document.xml",
-      "source": "Come up slowly with TDS when pulling a joint from a connection. ",
-      "translated": "Eleve lentamente el TDS al separar el tramo de tubería de la conexión. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-0fdb672c24e9912bfd3622d756989d78503f2ddcebc5d7c4ee33e3501ba4813c",
+      "translated": "id-4722e24442a0a856187c199e72f79062c078a54f92e07488e0406b0eccba86c9"
     },
     {
       "id": "document-p85",
-      "part": "word/document.xml",
-      "source": "Properly clean and lube the pipe threads, and install the protector to the shoulder.",
-      "translated": "Limpie y lubrique bien las roscas de la tubería e instale el protector hasta que asiente contra el hombro."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-dd81878b994ff26c2e1630bb2669c7b3c458e46c879b12fecd02de110443e563",
+      "translated": "id-de255f57583c07d05c8e9266d5e7e3cc248e9f6c0096d69b6002d84833595f8b"
     },
     {
       "id": "document-p86",
-      "part": "word/document.xml",
-      "source": "If the V-door is not properly barricaded, a safety harness should be worn by whoever is working it.",
-      "translated": "Si la puerta en V carece de una barrera de protección adecuada, toda persona que trabaje en ella debe usar arnés de seguridad."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-3e26133fb2cfd782c0587a05b998d1600755596b747696e424a67aaaf1cbeb60",
+      "translated": "id-67551000b3fbf293b3a3c03a00c979177c1da03269442d06664a9686d32860e5"
     },
     {
       "id": "document-p87",
-      "part": "word/document.xml",
-      "source": "5",
-      "translated": "5"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "translated": "id-ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
     },
     {
       "id": "document-p88",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">E</g><g id=\"2\" type=\"format\">nsure skate is positioned to catch pin of joint. </g>",
-      "translated": "<g id=\"1\" type=\"format\">V</g><g id=\"2\" type=\"format\">erifique que el patín esté en posición para recibir el piñón del tramo de tubería. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a8d87b59b4bdd41e879f11f7e9040b1af930f16b4eeec98075ee570212c301ad",
+      "translated": "id-27ba1ca9e5ba41d52803504a20e6df742999ec08af3c64aed3380a3dda66b22d"
     },
     {
       "id": "document-p89",
-      "part": "word/document.xml",
-      "source": "Push or have two people standing off to both sides of the wrangler with a rope to pull the joint over the skate. ",
-      "translated": "Empuje el tramo hasta situarlo sobre el patín o pida a dos personas, ubicadas una a cada lado del Wrangler, que lo jalen con una cuerda hasta esa posición. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-89322bf71bcac5fa26cfbd80d770cb6d74fc7823eec2235fde99fc10b0565bec",
+      "translated": "id-ac76e0ccca33d19c7490efda940f3df3f1a53dd65e690922a16232030cfe6421"
     },
     {
       "id": "document-p90",
-      "part": "word/document.xml",
-      "source": "Lower the pin onto skate, once joint is on the skate, continue to slack off on TDS.",
-      "translated": "Baje el piñón hasta apoyarlo en el patín. Una vez que el tramo esté apoyado, siga bajando el TDS para descargar el peso sobre el patín."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-c13e01a24545ca3db41a216d03ba5fc3e2d7bee6dc6867932d39f6fbd88f695c",
+      "translated": "id-bffedf158c67e5b2959d62c325e80b4111c9ad7326400316558fb282b0296ff2"
     },
     {
       "id": "document-p91",
-      "part": "word/document.xml",
-      "source": "The Pipe Wrangler operator will lower the skate keeping up with the TDS as it descends.",
-      "translated": "El operador del Pipe Wrangler debe bajar el patín al ritmo de descenso del TDS."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-813702460f2580690eb674214dcf9a308d07ac60fdd5fe889ede82a9a8914a1a",
+      "translated": "id-f9ecc157e1ca472eec851446de17a4ffc94c5bf26bcb4a2fcbaccf65ead456fa"
     },
     {
       "id": "document-p92",
-      "part": "word/document.xml",
-      "source": "Moving equipment can crush and cut off body parts.",
-      "translated": "Los equipos en movimiento pueden aplastar o amputar partes del cuerpo."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-dc54de197e5e454781eaf4b0104d863128c5162c29f1161514b276add257404e",
+      "translated": "id-45ded0bb2c62caa01f9eb2c5606337584d0b430e910bf4da7ae99c5cf38a40da"
     },
     {
       "id": "document-p93",
-      "part": "word/document.xml",
-      "source": "Running over the joint with the TDS.",
-      "translated": "El TDS puede aplastar el tramo de tubería al descender sobre él."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d6511488d985f6aa6880d3802c3c6a8b1a193b830c18bb1d4a049a66204f7a49",
+      "translated": "id-5f9e56c15caf02c1a31e36d25dd8c5029ad0893be5b63666156cb3012ad18f4c"
     },
     {
       "id": "document-p94",
-      "part": "word/document.xml",
-      "source": "Losing the joint off of the Wrangler.",
-      "translated": "El tramo puede caer del Wrangler."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-75cceeb0498d224511e1fd241e776c2c88c4fd3637a4ed836b431d26c8458e1f",
+      "translated": "id-ee224a6073a5a3f58a18f4cfb08f9345a17e775b52ee4a64c7c6a41a2b196d71"
     },
     {
       "id": "document-p95",
-      "part": "word/document.xml",
-      "source": "Pay attention to hand placement.",
-      "translated": "Preste atención a dónde coloca las manos."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a7abe9068f552c5ec2edd917b21ed14f12f43a484b28d5fae5ff47d1c7d2ff8b",
+      "translated": "id-9aeae444c5b1f392819034938fed9d552d84e7b43f47f428230e7682f9646259"
     },
     {
       "id": "document-p96",
-      "part": "word/document.xml",
-      "source": "Green on Green policy/procedure. ",
-      "translated": "Política y procedimiento «Green on Green». "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-528402a7924aa4f889a208e5312809e343889c14fcb812e3bea8a8d00e4a4628",
+      "translated": "id-7e9e18c9b6e15ee3e70978acddc6fbe4754055d2f4b0cdfd1303ae77caa55bb2"
     },
     {
       "id": "document-p97",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Be aware of moving equipment.</g><g id=\"2\" type=\"format\"> </g><g id=\"3\" type=\"format\">Especially the chain that operates the skate. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Manténgase alerta ante los equipos en movimiento.</g><g id=\"2\" type=\"format\"> </g><g id=\"3\" type=\"format\">Preste especial atención a la cadena que acciona el patín. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-99f3c1e5d31b59996f6b86546b3278b847aa21d72c2e378e46125623ae1b6ab5",
+      "translated": "id-35588f39dc5a88aa063d356c713afab716175f08fb6d872d346db6bee93e0ff9"
     },
     {
       "id": "document-p98",
-      "part": "word/document.xml",
-      "source": "Red Zone , do not stand between elevators & stump.",
-      "translated": "En la zona roja, no se coloque entre los elevadores y el extremo de la sarta que sobresale de la mesa rotaria."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-dc7aee813d868d45973e52008cd960fab0520868ec491d8159d9bf98289ff08f",
+      "translated": "id-baefc381464f890301cf8079533f48caf8a348d36bce72695cffd35b3e2dd085"
     },
     {
       "id": "document-p99",
-      "part": "word/document.xml",
-      "source": "The driller and Wrangler operator must work together.",
-      "translated": "El perforador y el operador del Wrangler deben coordinar sus movimientos."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-31f2b776dd618d6606b383ee9ac7e4ff229323cbd1edea517e43db2d0b9cecfa",
+      "translated": "id-9161ddf36e58a98c315d79629dbcb3f5cef120e297512947eade8e4800d2a077"
     },
     {
       "id": "document-p100",
-      "part": "word/document.xml",
-      "source": "Use radio if needed.",
-      "translated": "Use el radio si es necesario."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f25939713bafebf8626e67c6c2aaa5c547a4e7fb9c828ee3b95eac2da1aa485c",
+      "translated": "id-79472edc0b665e6cad1c9702b7fca0c4d1841a3af5393b98a34f1ad2876526db"
     },
     {
       "id": "document-p101",
-      "part": "word/document.xml",
-      "source": "Keep windows of the drillers shack clean.",
-      "translated": "Mantenga limpias las ventanas de la cabina del perforador."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e6f8ad48f704136ec44759c42c72ec0256a191e11a27028caf537538698e5c67",
+      "translated": "id-8fd660ae184cdf8b57c1c7f065022186eebcf651ba1d867ce4a4e8542a3c6fa2"
     },
     {
       "id": "document-p102",
-      "part": "word/document.xml",
-      "source": "6",
-      "translated": "6"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "translated": "id-e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
     },
     {
       "id": "document-p103",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Once the pipe is close to the trough or resting on the Wrangler, r</g><g id=\"2\" type=\"format\">elease elevators from joint. Wrangler operator may have to skate the joint toward the stump for elevators to open. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Una vez que el tramo esté cerca de la canaleta o apoyado en el Wrangler, </g><g id=\"2\" type=\"format\">suelte los elevadores del tramo. Para que abran los elevadores, puede ser necesario que el operador del Wrangler use el patín para acercar el tramo al extremo sobresaliente de la sarta. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a626587863fbaf8cc965993af6ed9d381cb2d2e321b3f7d21fb23e7997ea0e19",
+      "translated": "id-94638b6f16e713cd9bffb2c1cb1335f91a0340ce7864cb8eed4a0674a2aee4fb"
     },
     {
       "id": "document-p104",
-      "part": "word/document.xml",
-      "source": "Once elevators have opened, lower the back arm of the wrangler to lift joint from elevators. ",
-      "translated": "Una vez abiertos los elevadores, baje el brazo trasero del Wrangler para levantar el tramo y separarlo de los elevadores. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-6bd14e1bec66cbc23f464a5274f600f59b2f800c12975e896127f18650f83c3b",
+      "translated": "id-9e8a02366a25dd336713a2ef75ba08abcfb80e9fe1e1b64d033e20fd877a99dc"
     },
     {
       "id": "document-p105",
-      "part": "word/document.xml",
-      "source": "Activate link tilt toward stump, lower TDS & latch elevators. ",
-      "translated": "Accione el mecanismo de inclinación de los eslabones hacia el extremo sobresaliente de la sarta, baje el TDS y asegure el cierre de los elevadores. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-25c0e01446f0f43e2f28c37ec1f07460891bb75894289e1d9799c17653cf908e",
+      "translated": "id-c48335cf532da3aceaf73a5367f008068f208ef3cf414f1fcbabb87acd4463fb"
     },
     {
       "id": "document-p106",
-      "part": "word/document.xml",
-      "source": "Skate pipe away from rotary & raise back arm. ",
-      "translated": "Use el patín para alejar el tramo de la mesa rotaria y levante el brazo trasero. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-80f20104926ec8631893b433fd79118675d246efc1bd6719ec66d9700897b9ae",
+      "translated": "id-b47889df311be4688037c9db68c5e8ab45601182dcffd562f36a1bb4d23e3d3e"
     },
     {
       "id": "document-p107",
-      "part": "word/document.xml",
-      "source": "Clean and dope box and install the box end protector once lying on the Wrangler.",
-      "translated": "Una vez que el tramo esté apoyado en el Wrangler, limpie la rosca de la caja, aplique grasa para roscas e instale el protector de caja."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-1a8bdf52e4553242397f62c5b26b56522d29eacd9e0abcde2691f3efa8920345",
+      "translated": "id-09f53e5023cab1fa5c11243f649fd2e4fd6833fe0e52cd4216422429c56bd122"
     },
     {
       "id": "document-p108",
-      "part": "word/document.xml",
-      "source": "Moving equipment can crush and cut off body parts.",
-      "translated": "Los equipos en movimiento pueden aplastar o amputar partes del cuerpo."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-dc54de197e5e454781eaf4b0104d863128c5162c29f1161514b276add257404e",
+      "translated": "id-45ded0bb2c62caa01f9eb2c5606337584d0b430e910bf4da7ae99c5cf38a40da"
     },
     {
       "id": "document-p109",
-      "part": "word/document.xml",
-      "source": "Hands and any other body parts that get between the elevators and stump will be crushed. ",
-      "translated": "Las manos o cualquier otra parte del cuerpo que quede entre los elevadores y el extremo sobresaliente de la sarta sufrirán lesiones por aplastamiento. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-babacc847efbc917d70c8879b4b50c0093185263ce897e206764a4fa486645fc",
+      "translated": "id-f4d80eaeb79328b7bd6713b64c84a486dae566b2a92954e8f8e6709199297485"
     },
     {
       "id": "document-p110",
-      "part": "word/document.xml",
-      "source": "Threads not cleaned, lubed, or protected properly, can cause problems later. ",
-      "translated": "Las deficiencias en la limpieza, lubricación o protección de las roscas pueden causar problemas más adelante. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a713fef87321d33f0d3be0545e299a44a8e58dc807184ab0a62977c027e8e7d3",
+      "translated": "id-068e0ffc974b869ab446a37c9931a404d8bdaa9afd22f28acf14d6441c7ceb1b"
     },
     {
       "id": "document-p111",
-      "part": "word/document.xml",
-      "source": "Thread protector not being installed properly and falling off hitting someone, or threads of pipe getting damaged.",
-      "translated": "Un protector de rosca mal instalado puede desprenderse y golpear a alguien o dejar la rosca de la tubería expuesta a daños."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-c7324232bedc67077bf5259fb69ef87735bb25964ee9420e8c1e1bc587affb68",
+      "translated": "id-e890202ac7111c6835cdd7fcaa4fa8af1b23595011cae6506a31c046adf7ce99"
     },
     {
       "id": "document-p112",
-      "part": "word/document.xml",
-      "source": "Red Zone recognition and awareness of surroundings.",
-      "translated": "Identifique la zona roja y manténgase atento a lo que ocurre a su alrededor."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-93c39832b1a3ee3b0b9dbc02b44269b2ff79c187d54d0ee62f7e51f556a09c96",
+      "translated": "id-6594d08f7b56581dd065eb38e3a112632d8d69dfa895c2cba6e86123f1a12d21"
     },
     {
       "id": "document-p113",
-      "part": "word/document.xml",
-      "source": "Be mindful of where the pipe wrangler is at all times stay clear of pipe wrangler path.  ",
-      "translated": "Ubique el Pipe Wrangler en todo momento y manténgase fuera de su trayectoria.  "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-db72743560cf4588baf57a29db49762d9653cea0dfbd5c514891ffd5ee50c8f7",
+      "translated": "id-240888dbfd8ac406a111cef2e66ab048be3c3511eb4a0a42d6338ee0b03a44bd"
     },
     {
       "id": "document-p114",
-      "part": "word/document.xml",
-      "source": "Properly clean and lube the pipe threads, and install the protector to the shoulder.",
-      "translated": "Limpie y lubrique bien las roscas de la tubería y enrosque el protector hasta que asiente contra el hombro de la conexión."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-dd81878b994ff26c2e1630bb2669c7b3c458e46c879b12fecd02de110443e563",
+      "translated": "id-1aaa2316ac90c6028485d6287445dca0d99db6c0595653528a9948e676f3170a"
     },
     {
       "id": "document-p115",
-      "part": "word/document.xml",
-      "source": "Have protectors staged to the side for easy access. ",
-      "translated": "Coloque los protectores a un lado, al alcance de la mano. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-091d55707d91d33189e88d2e62a1d476898a88d514ffd8107915b50a45870227",
+      "translated": "id-f65e429a3eb013853b70932b7abab1c68b43017ba052a5e9098eedd372d5f762"
     },
     {
       "id": "document-p116",
-      "part": "word/document.xml",
-      "source": "7",
-      "translated": "7"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "translated": "id-7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
     },
     {
       "id": "document-p117",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Exit V-Door with Pipe Wrangler.</g><g id=\"2\" type=\"format\"> </g>",
-      "translated": "<g id=\"1\" type=\"format\">Saque el tramo por la puerta en V con el Pipe Wrangler.</g><g id=\"2\" type=\"format\"> </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b670af0e960e6288335d97997c124c24080debb464c871b573aab218cc25151c",
+      "translated": "id-faf429a99239352460829f0c7ef212e3ecac805a9961b8ef8f8e3166fa75d3ab"
     },
     {
       "id": "document-p118",
-      "part": "word/document.xml",
-      "source": "Joint rolling off of the Wrangler. ",
-      "translated": "El tramo puede rodar y caer del Wrangler. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2ca1cc40d5a1e3bfe41333d8c517f9caaeb65f403151404e98f588c886b913b0",
+      "translated": "id-20c21ed215b258f8b01cf54238133ecd816362cb7fa8ff1500426cf8db634bff"
     },
     {
       "id": "document-p119",
-      "part": "word/document.xml",
-      "source": "Enforce Red zone beneath V-door.",
-      "translated": "Haga respetar las restricciones de acceso a la zona roja debajo de la puerta en V."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-9c19775036361f3343316a78964538ee43c8f6bb1cfd732c9304af24c8f4abf3",
+      "translated": "id-178068db382e86b8ff6cc432ddec6d0f7005a695105a1a0fcad430f2322d272c"
     },
     {
       "id": "document-p120",
-      "part": "word/document.xml",
-      "source": "Wrangler operator make sure area on cantilever is clear before lowering joint to cantilever.",
-      "translated": "Antes de bajar el tramo al voladizo, el operador del Wrangler debe verificar que el área de recepción esté despejada."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4f1da531dcb649a1c75588789205b3a89b10b3149d43c7f7c5ab78f2147d37ff",
+      "translated": "id-ddfe9a05a94f518711508d6576e89abfe52cce84fa1f30e7cc2c15d4d376f132"
     },
     {
       "id": "document-p121",
-      "part": "word/document.xml",
-      "source": "Step",
-      "translated": "Paso"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-8e6a6cca7aae1d1e781d3ee04849d6b00f7aaf48f7c642f35105e4bf990a8cb4",
+      "translated": "id-2b88f694472fa9b8c3ddd0291f792459ad9456d127a1ee4ca2f5e73d803bb69c"
     },
     {
       "id": "document-p122",
-      "part": "word/document.xml",
-      "source": "Work Activity",
-      "translated": "Actividad de trabajo"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a78d0f7f71b039da07af89058230929ecd04b0533862877938f721dd75a63ff3",
+      "translated": "id-59de0a64b0f5a4b472cc6cd1fbb335787ab164cf29589c2802bb2e2954f98a5f"
     },
     {
       "id": "document-p123",
-      "part": "word/document.xml",
-      "source": "Known Hazards",
-      "translated": "Peligros conocidos"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-66bbb5588ea0960a8ebd72b32e88ce3959032479e3fa611377393f1915d7858f",
+      "translated": "id-0ad6bf3bc4dec3a87baf2b2d2ac086b339e577a5b514d50826b22b4771c726eb"
     },
     {
       "id": "document-p124",
-      "part": "word/document.xml",
-      "source": "Base Line Control",
-      "translated": "Medida básica de control"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e7266cefbfe1324b8d34b9e8118144cf9f8a5b29dcec179d4c2d00208933c7d5",
+      "translated": "id-f7091ac7b8bbb3d2feea51f1a0908af8880f8064697378bb1e664af3f58321a8"
     },
     {
       "id": "document-p125",
-      "part": "word/document.xml",
-      "source": "8",
-      "translated": "8"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+      "translated": "id-2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
     },
     {
       "id": "document-p126",
-      "part": "word/document.xml",
-      "source": "The Wrangler operator will kick the single onto the gull wings.",
-      "translated": "El operador del Wrangler debe accionar el expulsor para pasar el tramo a las alas de gaviota."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-94dd96fa1026d66817ebb5ccf6236898c37561d785ebdfbc5b8da854f6096923",
+      "translated": "id-0b1d500135afb875c146a6ddabb415b79fd3e4862a5c423fe24b90a3255f5f38"
     },
     {
       "id": "document-p127",
-      "part": "word/document.xml",
-      "source": "Joint rolling off of the gull wings injuring men working nearby. ",
-      "translated": "El tramo puede rodar y caer de las alas de gaviota y lesionar al personal que trabaja cerca. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-9dce3695b06c5d16366cc158d4aa5b8c02ad59d96ecd503b54c636f9bc420de2",
+      "translated": "id-3af82fe0050348e997bad37d3b87a41f3de283d8f01d501ee3fdf80e73c44c60"
     },
     {
       "id": "document-p128",
-      "part": "word/document.xml",
-      "source": "Injury to skin and eyes due to coming in contact with drilling or completion fluids.",
-      "translated": "El contacto con fluidos de perforación o de terminación puede causar lesiones en la piel y los ojos."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-9d42e4a707e9b90aad650a20ef0c42a2c085d2f6d4bebd364940782f3cc84bea",
+      "translated": "id-d5003f02efa65a8dc5bf72b8205b7e800dd8e908f32b8715abeef1477cb81e89"
     },
     {
       "id": "document-p129",
-      "part": "word/document.xml",
-      "source": "Ensure not to have gull wings to low. ",
-      "translated": "Verifique que las alas de gaviota no estén demasiado bajas. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-3e4c99b3fed8aee96b387967b56345411e7db1533540b522f59e8f7284fc4283",
+      "translated": "id-5db7f851e0b5e7c01887af9a28c7735d28696bdb344d4e4923d377fb713f7e1f"
     },
     {
       "id": "document-p130",
-      "part": "word/document.xml",
-      "source": "Do not pull joint from trough if it does not kick out, push the joint out.",
-      "translated": "Si el expulsor no saca el tramo de la canaleta, empújelo hacia afuera. No jale el tramo."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2c804ec8134979d24cda5c4206f5001ee8789cf18adfb1dd8fd4bc9aede40543",
+      "translated": "id-e106c19829f0ad0a203d257fb5cafc43b209d4c741bfa6ed1cd3bb37b520b652"
     },
     {
       "id": "document-p131",
-      "part": "word/document.xml",
-      "source": "Make sure stanchion posts are in position in case joint rolls off of the gull wings.",
-      "translated": "Verifique que los postes de contención estén en posición para detener el tramo si rueda fuera de las alas de gaviota."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2fb626cd9b5be441f411ae78464ce753cfa2e0ac3fbf2f52965b62b1db417dc4",
+      "translated": "id-c675be4ed3a2cd8fbf4e5b3602e41149463a8a56e6354deda540b82ae4442817"
     },
     {
       "id": "document-p132",
-      "part": "word/document.xml",
-      "source": "9",
-      "translated": "9"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+      "translated": "id-19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7"
     },
     {
       "id": "document-p133",
-      "part": "word/document.xml",
-      "source": "When the pre-determined number of joints is rolled onto gull wings, the crane operator will remove the joints from the gull wings. ",
-      "translated": "Una vez que haya rodado hasta las alas de gaviota la cantidad prevista de tramos, el operador de la grúa debe retirarlos de las alas. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-92222b1f4d87fb79722351596d91aa1814a2b1ab67f0f4b0160dba7f3c22489b",
+      "translated": "id-446686ab024c7ebc802ba19ce472c54d1776e2f4820a335d8c4b82db1e22e837"
     },
     {
       "id": "document-p134",
-      "part": "word/document.xml",
-      "source": "Continue with steps 1-9 until the required number of joints are laid down.",
-      "translated": "Repita los pasos del 1 al 9 hasta completar la descarga de la cantidad requerida de tramos."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-616dce400b251ddedbba7bdc134e6b95dd478a98499ee31997f6384cdb465b7e",
+      "translated": "id-e16f78b47529843d77b30ed76ae0924710526dd9c6a57ecc60448d061b6318e0"
     },
     {
       "id": "document-p135",
-      "part": "word/document.xml",
-      "source": "Dropped objects, pinch points. ",
-      "translated": "Caída de objetos y puntos de atrapamiento. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-114f56677d99803008343aa99937bf9c9d1dfbf0cdb1e45fe2c54b742b786fa1",
+      "translated": "id-3cf7a511a6af076ce64e6fd86886a0a25a4ebde9d5d2beb0e4edaef03ff9fd8b"
     },
     {
       "id": "document-p136",
-      "part": "word/document.xml",
-      "source": "Injury to skin and eyes due to coming in contact with drilling or completion fluids.",
-      "translated": "Lesiones en la piel y los ojos por contacto con fluidos de perforación o de terminación."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-9d42e4a707e9b90aad650a20ef0c42a2c085d2f6d4bebd364940782f3cc84bea",
+      "translated": "id-018961f82785c59fb124cb43a6b53953e676c84f702dfb404166fa5d97fd428d"
     },
     {
       "id": "document-p137",
-      "part": "word/document.xml",
-      "source": "Be mindful of pinch points when wrapping pipe on gull wings. ",
-      "translated": "Identifique los puntos de atrapamiento al colocar las eslingas alrededor de la tubería en los soportes tipo ala de gaviota. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2e556ea336518459e981c7aa1d3786749ee679c0508eb98d14cc5ab6c6a80a1e",
+      "translated": "id-db420467551919fd10fe99e7294b08bfe94b4a6a02fb4a212f90565e469b4d77"
     },
     {
       "id": "document-p138",
-      "part": "word/document.xml",
-      "source": "Ensure to wrap all 6 joints and wrap both sets of slings the same way and direction.",
-      "translated": "Asegúrese de que ambos juegos de eslingas rodeen los 6 tramos de tubería de la misma manera y en el mismo sentido."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-003d599dca6133bb8dca31e5b3ae1f844826f2094c122215f809b5fe09a8e582",
+      "translated": "id-8c31731ca6a3f3e504572e2ba582d1904150082c349513f34e1dc130b2a5628c"
     },
     {
       "id": "document-p139",
-      "part": "word/document.xml",
-      "source": "Improvements to Procedure / Post-Job Review Notes",
-      "translated": "Mejoras al procedimiento / Notas de la revisión posterior al trabajo"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-1928fae338b1c8bd99afb2c90e5b9d37f7baa581ce6fd2aae49866632233df64",
+      "translated": "id-dc446b4d16784b9f3d28140731d3d91b87aef5cabd58a939590d9b84c18647a2"
     },
     {
       "id": "document-p140",
-      "part": "word/document.xml",
-      "source": "Workplace Risk Assessment (To Be Completed at The Job Site)",
-      "translated": "Evaluación de riesgos en el lugar de trabajo (llenar en el sitio de la operación)"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-39889ec8ed1a124feeb88dde35817aba9258e686eb8a0108992b1869ba5b0964",
+      "translated": "id-271546c6bc2d32301bb36059f6772a4483d262e7e5201737427c2b3cbc3160ad"
     },
     {
       "id": "document-p141",
-      "part": "word/document.xml",
-      "source": "PART B (2 of 2)",
-      "translated": "PARTE B (2 de 2)"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-13da3fedfb0b5f0ae3889d936115d27c5df5f98b0f42e32c011e56938e72c8f0",
+      "translated": "id-c01cd21c7008a0fe3610087ab0f48122012cdd1582d862ce58eacddbf8afc6b2"
     },
     {
       "id": "document-p142",
-      "part": "word/document.xml",
-      "source": "Job Supervisor Name",
-      "translated": "Nombre del supervisor del trabajo"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-bbee11ad045116f7f6c9be8727f3a1e37fb65379ddfb9a6f25a13c3d27e81dcf",
+      "translated": "id-530d67575e2e58b058c0ed5480854f64e8690171e2720e680ff0844c7eedfc4e"
     },
     {
       "id": "document-p143",
-      "part": "word/document.xml",
-      "source": "Date",
-      "translated": "Fecha"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-99c40ab405926cb5ad1def9cff4d7ce624f8f8abfff4e85f655347fcb949d08e",
+      "translated": "id-93b2a9ef782cacd671f23432b76f56fefd2c8882329e86306764bfdd4d2a58db"
     },
     {
       "id": "document-p144",
-      "part": "word/document.xml",
-      "source": "Job Steps",
-      "translated": "Pasos del trabajo"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-25d6562f3891ae225ddb5507823dd022707c65d2542d249477974d8d991a730d",
+      "translated": "id-c1ff8fb05326ade4d2304207954340d7dadc40acfcd2c9965acf64899d63d01e"
     },
     {
       "id": "document-p145",
-      "part": "word/document.xml",
-      "source": "Specific Potential Hazards",
-      "translated": "Peligros potenciales específicos"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d8801e644afae34aa6e7471eefc7d3cef38bf00a817ac5b771d1cbba7254f4da",
+      "translated": "id-5f0040dbadbedfb04c9826eaa8dbf059039a60f5223b953fe1a3a24693516056"
     },
     {
       "id": "document-p146",
-      "part": "word/document.xml",
-      "source": "Specific Hazard Additional Controls",
-      "translated": "Controles adicionales para cada peligro específico"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2ddcec5757d8bd11bd4f28e475d17a51ef503a6a09d2b3d12f582c4ca0bff7ff",
+      "translated": "id-5cc05020056e91f834f57e8f00c74e8662a6a33e7c590880af09ced06c1383b9"
     },
     {
       "id": "document-p147",
-      "part": "word/document.xml",
-      "source": "Responsible",
-      "translated": "Responsable"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-bc110a6d0722098ac63e93b5fd6222afe478819ec5a6f4ce2557330684eb6264",
+      "translated": "id-62c1aec4ffc86fa0d3a7b25e87dacf84ef65048ffe93588106c8a91b67d523bc"
     },
     {
       "id": "document-p148",
-      "part": "word/document.xml",
-      "source": "Pre-Job Safety Meeting?",
-      "translated": "¿Se realizó la reunión de seguridad previa al trabajo?"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-31badcf48f86b84e33618c52f07b6d7c915671517bbc61c8d8640625907e7892",
+      "translated": "id-f5d2d684da5997185ea1701d800763830d2085cc8773e6682be14187ecb26284"
     },
     {
       "id": "document-p149",
-      "part": "word/document.xml",
-      "source": "Open Questions Used?",
-      "translated": "¿Se hicieron preguntas abiertas?"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e9109271f279ea53fea51d1e2c4113b1fe9b46b350b3e7be487660863cfb4066",
+      "translated": "id-960302d5ddd9673ed94297421df9013f2808de459901229992d4cd11d3fefb34"
     },
     {
       "id": "document-p150",
-      "part": "word/document.xml",
-      "source": "Task Understood?",
-      "translated": "¿La cuadrilla comprendió la tarea?"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-565ae30e6f2e87f846b28a92737eab62d0becfe0374244923d22dcc7008b8f33",
+      "translated": "id-39b2319c19334502cb5c1ed2e2dd255df9dc62b2fe6f2aef2d6f804cc674bfdf"
     },
     {
       "id": "document-p151",
-      "part": "word/document.xml",
-      "source": "Superior Appointed?",
-      "translated": "¿Se designó a un supervisor?"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a053392d97d88cc9e0f9872dcc192ed9883bfcf3723f94068a8d0d1b5a2c4f3b",
+      "translated": "id-e2c05234aff306279d54ad60461b2bd611211e278fa3f1c0863e4411ac6b4d47"
     },
     {
       "id": "document-p152",
-      "part": "word/document.xml",
-      "source": "SWA Promoted?",
-      "translated": "¿Se promovió el ejercicio de la autoridad para detener el trabajo (SWA)?"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-3863c6ecefd2b2d68304eb3451a5dd008fe9167b101a3ccc6640d1f59280f2e4",
+      "translated": "id-b358db6a75f91a1d3bb3e3552ef9d2940a9387d00bc11595cd0399a35019ffd5"
     },
     {
       "id": "document-p153",
-      "part": "word/document.xml",
-      "source": "Lessons Learned From Industry",
-      "translated": "Lecciones aprendidas en la industria"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-1e3cd11e5d93e6556100b37a2e5fb9cd1130c8a782ed5a557e70b9d9797f0ca2",
+      "translated": "id-538936a1d4eb075887338cc067974dc0c57116abd6cd9fae66071e7afc93533e"
     },
     {
       "id": "document-p154",
-      "part": "word/document.xml",
-      "source": "Incident Date: January 26th 2013 2013-7",
-      "translated": "Fecha del incidente: 26 de enero de 2013 2013-7"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-31bb58fe5cf7b7675eecc5af1363880a47199876304ef9b5a7bf7fd093e4b8bf",
+      "translated": "id-5b26e8c0e419460b177f31c2df1183b247844459ef72144dabe25094782c0e51"
     },
     {
       "id": "document-p155",
-      "part": "word/document.xml",
-      "source": "Rowan HSE Alerts are intended communicate fleet wide information on recent safety, health and environmental related incidents that occur on either a Rowan installation or other drilling installation. Please contact the HSE Department for further information. Thank you!",
-      "translated": "Las alertas de seguridad, salud y medio ambiente (HSE) de Rowan informan a toda la flota sobre incidentes recientes en estas materias ocurridos en instalaciones de Rowan o en otras instalaciones de perforación. Para obtener más información, comuníquese con el Departamento de HSE. ¡Gracias!"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-93a08ff0e987df16948fd4d8edd25a8bff074d947be4253405af110a2091057c",
+      "translated": "id-7a0c6ef15f61173412cd81b7d84a23cedaedc80b66497c7624d1a51ec98088c2"
     },
     {
       "id": "document-p156",
-      "part": "word/document.xml",
-      "source": "Laying Out Pipe Causes Injury to Foot:",
-      "translated": "Lesión en el pie al tender tubería:"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-714777ec50ca1942feaabf58703522fdf85e78014034557a62d9fc7325274cf0",
+      "translated": "id-48db9682f528e2351ce2990b792edf2b69aaac839e6adcc754e2da288b8afed3"
     },
     {
       "id": "document-p157",
-      "part": "word/document.xml",
-      "source": "During the operation of laying out drill pipe on the cantilever deck, the crew began removing the slings from the bundles. One sling became stuck between two pieces of drill pipe, causing an employee to force the sling free. The joints of drill pipe began to separate; rolling toward the individual as he attempted to escape by jumping off the previously stacked drill pipe. The rolling drill pipe caught the individual’s right foot between the joint of drill pipe and the Samson post.",
-      "translated": "Mientras tendía la tubería de perforación sobre la cubierta en voladizo, la cuadrilla comenzó a retirar las eslingas de los paquetes de tubería. Una eslinga quedó atorada entre dos tramos y un trabajador la liberó a la fuerza. Los tramos comenzaron a separarse y a rodar hacia él. El trabajador intentó ponerse a salvo saltando de la tubería que ya estaba estibada. Su pie derecho quedó atrapado entre uno de los tramos que rodaban y el poste Samson."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b8c4fd2374422b2c21370f61e89fd64bbd54fd054975ad6bd50e6a6ba9480320",
+      "translated": "id-55b9b188251802117ea3e1f8fbc765295e88ea4cf5d29c13039cfad9018e0788"
     },
     {
       "id": "document-p158",
-      "part": "word/document.xml",
-      "source": "Causes:",
-      "translated": "Causas:"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-c317a7fab5cbd852db270e1b0bc1214a7acefc8d5bc22588865402d87b5675a9",
+      "translated": "id-3a9402ad3cf09a266ef5963e36ab5ac83d4c5ee30a9c3f36efbd825dd974b8c3"
     },
     {
       "id": "document-p159",
-      "part": "word/document.xml",
-      "source": "Injured person did not have a safe exit route when the drill pipe began to roll towards him. Stop Work Authority (SWA) was not utilized when the unsafe action began and slings that were used to land the pipe were too short for the job.",
-      "translated": "El trabajador lesionado carecía de una vía de escape segura cuando la tubería de perforación comenzó a rodar hacia él. Nadie ejerció la autoridad para detener el trabajo (SWA) al iniciarse la maniobra insegura. Las eslingas utilizadas para depositar la tubería en la cubierta eran demasiado cortas para la maniobra."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-5004e0f22e782ad3a75da8510ea2af402783d43ad77032d50e5092bffd3cf447",
+      "translated": "id-72c670522fee40c525d7a9ea132b3518fd22a1b6498109d82fae97a75771960b"
     },
     {
       "id": "document-p160",
-      "part": "word/document.xml",
-      "source": "Corrective Action:",
-      "translated": "Acción correctiva:"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-87f576b739d1a00a6c49b1549badfd29c34d9ecdf90ee48ad3f68492e78d0506",
+      "translated": "id-612c7945c604cb6d161afedaeb334151351e2ac582c4375e6b99417f55403303"
     },
     {
       "id": "document-p161",
-      "part": "word/document.xml",
-      "source": "Chokes or rope stubs are to be used to separate tubulars, escape routes shall be established and understood by the crew before the job begins, and an HSE Alert shall be generated.",
-      "translated": "Utilice lazos de estrangulamiento o tramos cortos de cabo para separar los tubulares. Antes de iniciar el trabajo, establezca las vías de escape y asegúrese de que toda la cuadrilla las conozca. Emita una alerta de HSE."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-7acc5914bcacc5d9cce7b88d39884f346573f0663cb7684ed320bfe75efb5c16",
+      "translated": "id-3d0cc7dc883485af035e7792a190cdbad63ecc50cfd346ed3c64dfe2da8801a7"
     },
     {
       "id": "document-p162",
-      "part": "word/document.xml",
-      "source": "Work Party Sign: Risks are acceptable as per RMS-QHSE-0107 Risk Assessment Procedure. I understand the task and my role.",
-      "translated": "Firma de los integrantes de la cuadrilla: Los riesgos son aceptables de acuerdo con el Procedimiento de Evaluación de Riesgos RMS-QHSE-0107. Comprendo la tarea y mi función."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b82fe75c0b7dde03b4ee9b1028d54535c790ef451f64dfd1b960608907bfc834",
+      "translated": "id-24aa9830034d2cc3f4c5a06b90f484f63bba584895500f8673a87e7cc090b3d7"
     },
     {
       "id": "document-p163",
-      "part": "word/document.xml",
-      "source": "Additional AA (If required)",
-      "translated": "AA adicional (si se requiere)"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-65411558decb273f23b42aa35840af636762a4024636750145bc0364fc67dfae",
+      "translated": "id-4c4719c336e7ea32740c383c86c1ae80efa1419e2fa38b7169ffbcfe8a3b67a0"
     }
-  ]
+  ],
+  "_provenance": {
+    "sources": [
+      "https://github.com/ShayHill/docx2python/blob/66b1ae3e24ffa7040ed5244490ce2872ac2e86bb/tests/resources/240-DOP-1013A%20Lay%20Down%20Tubulars.docx"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
+  }
 }

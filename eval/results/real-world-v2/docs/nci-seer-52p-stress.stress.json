@@ -1,6 +1,6 @@
 {
   "id": "nci-seer-52p-stress",
-  "title": "US National Cancer Institute SEER Cancer Statistics Report (52-Page Scalability Stress Test)",
+  "title": "id-9b84fa26254a9646eba9e72245633879e9e9093fdf6ba123f987e000d64210ac",
   "segmentsTotal": 864,
   "wordCount": 18370,
   "sampleTranslatedCount": 45,
@@ -10,12 +10,12 @@
   "mutatedApplyMs": 153,
   "mutatedApplyOk": true,
   "verifyMs": 3854,
-  "verifyOutcome": "PASS",
+  "verifyOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
   "verifyFindings": [
     {
       "code": "doc_reflow_info",
       "severity": "info",
-      "message": "Translated DOCX reflowed cleanly from 52 to 53 page(s) with intact formatting (informational; set maxPages only for fixed-page layouts)."
+      "message": "id-00e689129580c674565f53aa2f26f217cf7267417f6af7bad63c09ebd492b6ec"
     }
   ],
   "rssDeltaMB": 146,
@@ -25,5 +25,11 @@
     "outputTokens": 5783,
     "durationMs": 119224,
     "estimatedUsd": 0.0762
+  },
+  "_provenance": {
+    "sources": [
+      "https://github.com/apache/poi/blob/f63b77bb7497d950073969f9d418f2270dd87edd/test-data/document/bug59058.docx"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
   }
 }

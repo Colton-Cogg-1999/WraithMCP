@@ -1,190 +1,198 @@
-[
-  {
-    "file": "northstar-policy.docx",
-    "locale": "de",
-    "billableChars": 50000,
-    "verify": {
-      "outcome": "PASS",
-      "format": "docx",
-      "sourceFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/northstar-policy.docx",
-      "targetFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/northstar-policy.deepl.de.docx",
-      "libreOfficeAvailable": true,
-      "sourcePages": 1,
-      "targetPages": 1,
-      "findings": []
+{
+  "records": [
+    {
+      "file": "northstar-policy.docx",
+      "locale": "de",
+      "billableChars": 50000,
+      "verify": {
+        "outcome": "PASS",
+        "format": "docx",
+        "sourceFile": "id-a3227cdf86909e70119ee33ebb1fc8bb06b4045e89ae886334c583de59b3bd6c",
+        "targetFile": "id-3c14960d3457b81fc0065e269d25764f199ba60745a256f5c80a5a64dd23235f",
+        "libreOfficeAvailable": true,
+        "sourcePages": 1,
+        "targetPages": 1,
+        "findings": []
+      },
+      "segCount": 24,
+      "segments": [
+        {
+          "id": "document-p1",
+          "text": "id-a6d1f6b09a05e4e941253f584abe4b631d5f74e39e7a6848fa949538941ab2e8"
+        },
+        {
+          "id": "document-p2",
+          "text": "id-ab22d908ef2de84b9ca786a62ea52c95f9e767e83a33e1a5d2bced5f9a1d14a4"
+        },
+        {
+          "id": "document-p3",
+          "text": "id-318a78614732249b6766ef0227f3c4aa16f60b8d1dd102f00729d8b98a8df15a"
+        },
+        {
+          "id": "document-p4",
+          "text": "id-c98e75cd86903d5fd5c99c1e794b872567f388f407f7a120711be437b5b6f895"
+        },
+        {
+          "id": "document-p5",
+          "text": "id-1607a9d32e821e4ff92b7b981cdaf95692cf275fd587734351dcc0d62446f223"
+        },
+        {
+          "id": "document-p6",
+          "text": "id-814d19b7182e68e4726068277fad501dcc8cd4b90afb4cd4b7d55ed5ff350a30"
+        },
+        {
+          "id": "document-p7",
+          "text": "id-7ee299764275e2e09529dcb99b8d0e9081eaf504c593222788bc1420d71fcb37"
+        },
+        {
+          "id": "document-p8",
+          "text": "id-f5d468dbef2215f65e635d27a5b82f0d773e80dadfd02f4d3b2b93b9649820d4"
+        },
+        {
+          "id": "document-p9",
+          "text": "id-a3e3033cf29e5c1d65957c59d92d26e25d5727c36ad3f5ca4646b206d3a626fd"
+        },
+        {
+          "id": "document-p10",
+          "text": "id-02d35472f6d3a079b2060c31addc49135a774cebb0d92e5046956a11da01b386"
+        },
+        {
+          "id": "document-p11",
+          "text": "id-17b75e87b195a9be3644af7c81eb4e70d320a1b0e007479c36e23f451109d7ad"
+        },
+        {
+          "id": "document-p12",
+          "text": "id-ac10532cf8be81336f18eee23c25fa3fa36698ab6284ece19bae21c966759e5a"
+        },
+        {
+          "id": "document-p13",
+          "text": "id-102586794e30a24978c0574010a5a7c3d69f6345df2cccb48da0f69e5679b53e"
+        },
+        {
+          "id": "document-p14",
+          "text": "id-bc1a78d4e50d73c4eeb6d6ac0e73f717129def92ad4d5af2e41891d5ecaf1d92"
+        },
+        {
+          "id": "document-p15",
+          "text": "id-15d64cc3b8e7fcdcb26c34d443f0dfdec2cfd8e49f6d477bf4e1d223423fcefc"
+        },
+        {
+          "id": "document-p16",
+          "text": "id-5bbc9b5204e5a55101e75f3604119bf3e5110dc727c54758b7d08bb896543d62"
+        },
+        {
+          "id": "document-p17",
+          "text": "id-6699f6994d12070b6dc1f5a399ac28302b17972c2a305143229f3e2d3a8d22eb"
+        },
+        {
+          "id": "document-p18",
+          "text": "id-7020db765f9d2299befd994daf63b077875470bf6d7bb4315ef719a539b90e51"
+        },
+        {
+          "id": "document-p19",
+          "text": "id-645d99a8a12ab7eec344390362f8f541a9cf9029ac328e22c7c93d7b560b00f3"
+        },
+        {
+          "id": "document-p20",
+          "text": "id-58a18fdce89870c772533207c4488e9d6851b4765a661814d7fa62813f159d19"
+        },
+        {
+          "id": "comments-p21",
+          "text": "id-b78a042f12fde9ec44802f5d27a0773c5c5fdcde60fc4ed8dc1b8b1450e76587"
+        },
+        {
+          "id": "footer1-p22",
+          "text": "id-73eee27157e989ecad0aa39d4f8f7d6214ffcdf1924b422bfb26a8477f343f83"
+        },
+        {
+          "id": "footnotes-p23",
+          "text": "id-e22edeef633cc9842f52c6ecf59096c8c848626de2a10f313dcaae7b188ecb72"
+        },
+        {
+          "id": "header1-p24",
+          "text": "id-a79aa414201440d3153906b5c6fcc0854905ce3521afafd314eb55a3ca96598b"
+        }
+      ]
     },
-    "segCount": 24,
-    "segments": [
-      {
-        "id": "document-p1",
-        "text": "Richtlinie von Northstar zur Rechnungsstellung und Datenaufbewahrung"
+    {
+      "file": "clinical-patient-letter.docx",
+      "locale": "es-MX",
+      "billableChars": 50000,
+      "verify": {
+        "outcome": "PASS",
+        "format": "docx",
+        "sourceFile": "id-0e97efd1090b39224c785ecdb0e93da99874aed2f979e8471174ae8cba3dce4a",
+        "targetFile": "id-e8e3ccde80ca6e202c25b59dfe5b784049a07dc1c070728da1c726d43b37a66a",
+        "libreOfficeAvailable": true,
+        "sourcePages": 1,
+        "targetPages": 1,
+        "findings": []
       },
-      {
-        "id": "document-p2",
-        "text": "Diese Richtlinie erläutert, wie Northstar Abonnementzahlungen über Northstar Pay abwickelt und Compliance-Unterlagen in LedgerVault archiviert."
-      },
-      {
-        "id": "document-p3",
-        "text": "1. Abonnementrechnungen und Zahlungsfristen"
-      },
-      {
-        "id": "document-p4",
-        "text": "Jeder Workspace erhält am ersten Werktag des Abrechnungszyklus eine detaillierte Monatsrechnung."
-      },
-      {
-        "id": "document-p5",
-        "text": "Sollte eine Zahlung fehlschlagen, führen wir vierzehn Kalendertage lang automatisch erneute Zahlungsversuche durch, bevor wir nicht wesentliche Analyseexporte aussetzen."
-      },
-      {
-        "id": "document-p6",
-        "text": "Bitte lesen Sie die vollständigen Steuerunterlagen im Northstar-Hilfezentrum durch, bevor Sie eine Befreiungsbescheinigung einreichen."
-      },
-      {
-        "id": "document-p7",
-        "text": "2. Servicestufen und Aufbewahrungsfristen"
-      },
-      {
-        "id": "document-p8",
-        "text": "Tarifstufe"
-      },
-      {
-        "id": "document-p9",
-        "text": "Aufbewahrungsfrist für Audit-Protokolle"
-      },
-      {
-        "id": "document-p10",
-        "text": "Zielwert für die Support-Reaktionszeit"
-      },
-      {
-        "id": "document-p11",
-        "text": "Starter-Arbeitsbereich"
-      },
-      {
-        "id": "document-p12",
-        "text": "90 Tage durchsuchbare Aktivitäten"
-      },
-      {
-        "id": "document-p13",
-        "text": "Zwei Werktage per E-Mail"
-      },
-      {
-        "id": "document-p14",
-        "text": "Unternehmensarbeitsbereich"
-      },
-      {
-        "id": "document-p15",
-        "text": "Sieben Jahre in LedgerVault"
-      },
-      {
-        "id": "document-p16",
-        "text": "Vier Stunden mit vorrangiger Eskalation"
-      },
-      {
-        "id": "document-p17",
-        "text": "3. Genehmigte rechtliche Änderungen"
-      },
-      {
-        "id": "document-p18",
-        "text": "Der Compliance-Ausschuss hat unteroffiziell  vierteljährliche Löschprüfungen für inaktive Händlerkonten genehmigt."
-      },
-      {
-        "id": "document-p19",
-        "text": "Kontoinhaber können nach Begleichung aller offenen Rechnungen die sofortige Löschung archivierter Exporte beantragen."
-      },
-      {
-        "id": "document-p20",
-        "text": "Sicherheitsbenachrichtigungen werden an den Hauptadministrator gesendet und in PulseGrid protokolliert."
-      },
-      {
-        "id": "comments-p21",
-        "text": "Bitte überprüfen Sie, ob für Jahresrechnungen derselbe Zeitplan „erster Werktag“ gilt."
-      },
-      {
-        "id": "footer1-p22",
-        "text": "Zusammenfassung der Vertraulichkeitsrichtlinie – Seite"
-      },
-      {
-        "id": "footnotes-p23",
-        "text": "Erinnerungen zur Nachfrist werden automatisch am dritten, siebten und zwölften Tag versendet."
-      },
-      {
-        "id": "header1-p24",
-        "text": "Northstar Commerce – Richtlinien zur Kundenabrechnung"
-      }
-    ]
-  },
-  {
-    "file": "clinical-patient-letter.docx",
-    "locale": "es-MX",
-    "billableChars": 50000,
-    "verify": {
-      "outcome": "PASS",
-      "format": "docx",
-      "sourceFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/clinical-patient-letter.docx",
-      "targetFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/clinical-patient-letter.deepl.es-MX.docx",
-      "libreOfficeAvailable": true,
-      "sourcePages": 1,
-      "targetPages": 1,
-      "findings": []
-    },
-    "segCount": 14,
-    "segments": [
-      {
-        "id": "document-p1",
-        "text": "Centro Médico Northstar — Resumen de alta del paciente"
-      },
-      {
-        "id": "document-p2",
-        "text": "Estimado paciente, gracias por participar en el estudio CardioPulse de fase III. Lee con atención las instrucciones de seguimiento."
-      },
-      {
-        "id": "document-p3",
-        "text": "Advertencia de seguridad importante: No dejes de tomar la medicación para la tensión arterial que te han recetado sin consultar antes a tu médico de cabecera. Acude inmediatamente a urgencias si sientes dolor en el pecho, dificultad para respirar o mareos repentinos."
-      },
-      {
-        "id": "document-p4",
-        "text": "Medicación"
-      },
-      {
-        "id": "document-p5",
-        "text": "Dosis y horario"
-      },
-      {
-        "id": "document-p6",
-        "text": "Notas"
-      },
-      {
-        "id": "document-p7",
-        "text": "Lisinopril 10 mg"
-      },
-      {
-        "id": "document-p8",
-        "text": "Tómate un comprimido por vía oral cada mañana con agua."
-      },
-      {
-        "id": "document-p9",
-        "text": "Controla la tensión arterial dos veces por semana."
-      },
-      {
-        "id": "document-p10",
-        "text": "Atorvastatina 20 mg"
-      },
-      {
-        "id": "document-p11",
-        "text": "Tómate un comprimido por la noche, con o sin comida."
-      },
-      {
-        "id": "document-p12",
-        "text": "Evita el zumo de pomelo durante el tratamiento."
-      },
-      {
-        "id": "document-p13",
-        "text": "Tu cita de seguimiento con el cardiólogo está programada para dentro de 14 días tras el alta. Trae tu diario de síntomas y la lista actualizada de medicamentos a cada visita a la clínica para que la enfermera del estudio pueda actualizar tu historial electrónico con precisión."
-      },
-      {
-        "id": "document-p14",
-        "text": "Aviso de confidencialidad: Todos los registros del estudio clínico están protegidos por la normativa vigente en materia de privacidad sanitaria y se almacenan en LedgerVault."
-      }
-    ]
+      "segCount": 14,
+      "segments": [
+        {
+          "id": "document-p1",
+          "text": "id-58c1be1e02904556d396493281c232679f135a5f0ac790bf30e81b6f04ad8865"
+        },
+        {
+          "id": "document-p2",
+          "text": "id-39c7fbbd0c86e8d3c1fe2443829caf4a2b79a540a53862ac5ea4fa73c1f68744"
+        },
+        {
+          "id": "document-p3",
+          "text": "id-ff8280d35da2b3e3c77547a87c33711954f8b3708032691f013433e23d472742"
+        },
+        {
+          "id": "document-p4",
+          "text": "id-940f3f694f326f249244925e96901abf29e2956a15c4f7646d1ffd3e7abbc742"
+        },
+        {
+          "id": "document-p5",
+          "text": "id-9ccc1086f0184d2a8cb59752d64a29fb93a733b3ff9397acb3fbc9f9f78a50c2"
+        },
+        {
+          "id": "document-p6",
+          "text": "id-8a6172e21a8758f7768bc353ffdbdb0b4daa4180ee5c82077de9ead26980ee61"
+        },
+        {
+          "id": "document-p7",
+          "text": "id-44ff560cee6db41622c634b43ed05337da672ee2dcb85e80a7e8872f7c6e49dc"
+        },
+        {
+          "id": "document-p8",
+          "text": "id-9ff2a447161ad01a89373132e1ca08ba813d5bb091664a7b06cdc7f1b7d3797c"
+        },
+        {
+          "id": "document-p9",
+          "text": "id-da92e5bad1693543e4dbe0ef789045a4600fae53c3b0e804f174db1ec1fffc6b"
+        },
+        {
+          "id": "document-p10",
+          "text": "id-b4a111c69f0604a443d8ef3bc82c36fcd64f37a96c0517df3c16bb159c264c48"
+        },
+        {
+          "id": "document-p11",
+          "text": "id-0319b989b621ec1c6d2e5a3910b0d3fae766bcc0f13d1664052be79343057b96"
+        },
+        {
+          "id": "document-p12",
+          "text": "id-e2121a99da7fbb89a6c0889844bafb6f86c6543c2e7fd22c1bdc30fb2575b21b"
+        },
+        {
+          "id": "document-p13",
+          "text": "id-4402b121bde5ef9850889450bc1dd530b7dc980d3439120af3cd439983382408"
+        },
+        {
+          "id": "document-p14",
+          "text": "id-08fca0bace688c73675bab072d1e6c856d46c6d4b2472e8a6d5db11ca267eeba"
+        }
+      ]
+    }
+  ],
+  "_provenance": {
+    "sources": [
+      "https://github.com/Colton-Cogg-1999/WraithMCP/tree/900226854ab4f57b63d06c2843869ff930e30a66/eval/docx"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
   }
-]
+}

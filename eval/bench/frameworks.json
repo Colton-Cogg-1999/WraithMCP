@@ -8,7 +8,10 @@
       [
         "text",
         "public/index.html",
-        "Double-click to edit a todo"
+        {
+          "sha256": "7fdba9f69c78d1ec10dccf3911037decb7c23a2e8df09cb6ccef826cccbbf503",
+          "length": 27
+        }
       ],
       [
         "concat",
@@ -29,7 +32,10 @@
       [
         "text",
         "src/components/Login.js",
-        "Email"
+        {
+          "sha256": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+          "length": 5
+        }
       ],
       [
         "noConcat",
@@ -46,12 +52,18 @@
       [
         "text",
         "src/features/counter/Counter.tsx",
-        "Add Amount"
+        {
+          "sha256": "b7ed2bfec7de164d2f26b80462ae904c82432e17a1ece93811c5ee85b0600808",
+          "length": 10
+        }
       ],
       [
         "text",
         "src/features/quotes/Quotes.tsx",
-        "Loading..."
+        {
+          "sha256": "47d2a515ef2f05b87d688656286a61e4f743da4b878684c7654969db17711c40",
+          "length": 10
+        }
       ]
     ]
   },
@@ -64,7 +76,10 @@
       [
         "text",
         "src/logic/operate.js",
-        "Divide by 0 error"
+        {
+          "sha256": "f7d91ccf530b8432575c29c21cf22bdfe0a5f2f2538ee3dfa7068051d843199d",
+          "length": 17
+        }
       ],
       [
         "noConcat",
@@ -81,12 +96,18 @@
       [
         "text",
         "app/form.tsx",
-        "Email Address"
+        {
+          "sha256": "09bf25ef308336338ea33f83d6e4f4a0e5345e5d43d397864a8f5d0e6b9b923c",
+          "length": 13
+        }
       ],
       [
         "text",
         "app/protected/page.tsx",
-        "Sign out"
+        {
+          "sha256": "48f0d3d397d49f135f116d947a805b49f084f637154a8e9913e7233a11dc16a0",
+          "length": 8
+        }
       ]
     ]
   },
@@ -99,7 +120,10 @@
       [
         "text",
         "app/error.tsx",
-        "Try Again"
+        {
+          "sha256": "df0fe9e00d354b01c502bf2d9c755a2b0d8a1ec3719a389d086ad2f8667ef8f4",
+          "length": 9
+        }
       ],
       [
         "concat",
@@ -120,12 +144,18 @@
       [
         "text",
         "index.html",
-        "Double-click to edit a todo"
+        {
+          "sha256": "7fdba9f69c78d1ec10dccf3911037decb7c23a2e8df09cb6ccef826cccbbf503",
+          "length": 27
+        }
       ],
       [
         "text",
         "src/components/TodoFooter.vue",
-        "items"
+        {
+          "sha256": "5f3c4f8580d392e422e7c2f6802674ac27966c98d95c39696e4b2490168e5488",
+          "length": 5
+        }
       ]
     ]
   },
@@ -138,7 +168,10 @@
       [
         "text",
         "src/views/Login.vue",
-        "Sign in"
+        {
+          "sha256": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+          "length": 7
+        }
       ],
       [
         "noConcat",
@@ -155,7 +188,10 @@
       [
         "text",
         "app/components/AppHeader.vue",
-        "Features"
+        {
+          "sha256": "5697d03daef4de9cf8db7cb11755f71358a32b4acca94909a9d449f71040d2dd",
+          "length": 8
+        }
       ]
     ]
   },
@@ -168,12 +204,18 @@
       [
         "text",
         "app/layouts/default.vue",
-        "Opt out"
+        {
+          "sha256": "a647d32b285226ede3adb3da35a91175def4cbca4bcb319f418d1fdd0788ef39",
+          "length": 7
+        }
       ],
       [
         "text",
         "app/composables/useDashboard.ts",
-        "Inbox"
+        {
+          "sha256": "94835ea2fcf775cd77cb9c9cee01b5cbd9bc515467aab1215f48a5ade9ca5274",
+          "length": 5
+        }
       ]
     ]
   },
@@ -186,7 +228,10 @@
       [
         "text",
         "src/routes/profile/@[user]/+layout.svelte",
-        "Follow"
+        {
+          "sha256": "641d1ef657bdfd9fa2064ab5ae3f0e44186e5161dcd36b63839f3a76a79883bc",
+          "length": 6
+        }
       ]
     ]
   },
@@ -199,12 +244,18 @@
       [
         "text",
         "src/lib/ActivityList.svelte",
-        "Latest Activity"
+        {
+          "sha256": "9f8a6824be2da2c8b55e1c31e97cd216f4d157c684a4b2ed4e2a6fafacf3cf8e",
+          "length": 15
+        }
       ],
       [
         "noText",
         "src/lib/Change.svelte",
-        "text-xs"
+        {
+          "sha256": "3992de70b033a8dd83779636377e3786e9dd3c5cbe31ee58ed88eef59ec66409",
+          "length": 7
+        }
       ],
       [
         "noConcat",
@@ -221,22 +272,34 @@
       [
         "text",
         "src/pages/index.astro",
-        "for more info."
+        {
+          "sha256": "10a6c8caf48a57b91ca61236398d79154830cdc77336721ef4fb524356ed9857",
+          "length": 14
+        }
       ],
       [
         "text",
         "src/pages/posts/[...slug]/index.astro",
-        "Copied"
+        {
+          "sha256": "8d525e5f158b9afe05f3122af363ac67763bdc4e1395b46597b320c289766ce3",
+          "length": 6
+        }
       ],
       [
         "noText",
         "src/layouts/PostLayout.astro",
-        "{ pubDatetime && ("
+        {
+          "sha256": "709eb25fd218e3f93e2e422cd4e46180ae8b25285b3d22ce02f8701cbd4b10df",
+          "length": 18
+        }
       ],
       [
         "noText",
         "src/components/Breadcrumb.astro",
-        "&raquo;"
+        {
+          "sha256": "5e2163dbf047578fc5b23a6064f748031d06359a65e2d7773852640e6097f73e",
+          "length": 7
+        }
       ]
     ]
   },
@@ -249,7 +312,10 @@
       [
         "text",
         "src/pages/index.astro",
-        "to get started."
+        {
+          "sha256": "305f69df00e9d42491d67600941295e4fcadb16ef7c759ae772ae1f95fef6e69",
+          "length": 15
+        }
       ]
     ]
   },
@@ -262,7 +328,10 @@
       [
         "text",
         "src/app/features/profile/components/follow-button.component.ts",
-        "Unfollow"
+        {
+          "sha256": "778d568e88192d0fd3b231843465e9e915671af063fa0597183743592bc3cc41",
+          "length": 8
+        }
       ]
     ]
   },
@@ -275,7 +344,10 @@
       [
         "text",
         "src/app/footer/footer.component.html",
-        "items"
+        {
+          "sha256": "5f3c4f8580d392e422e7c2f6802674ac27966c98d95c39696e4b2490168e5488",
+          "length": 5
+        }
       ]
     ]
   },
@@ -288,7 +360,10 @@
       [
         "text",
         "index.html",
-        "We are using Node.js"
+        {
+          "sha256": "fd5a3b751194d0c1c5f8e9217e55ba9c84ee7279194dfb5ee8662b7b42d09c13",
+          "length": 20
+        }
       ]
     ]
   },
@@ -301,7 +376,10 @@
       [
         "text",
         "index.html",
-        "We are using Node.js"
+        {
+          "sha256": "fd5a3b751194d0c1c5f8e9217e55ba9c84ee7279194dfb5ee8662b7b42d09c13",
+          "length": 20
+        }
       ]
     ]
   },
@@ -314,7 +392,10 @@
       [
         "text",
         "lib/cart/view/cart_page.dart",
-        "Cart"
+        {
+          "sha256": "6d2d59aed44f1efab446c09e60a3da7794ed1e652cd88d0a67914e72d1f9eae8",
+          "length": 4
+        }
       ]
     ]
   },
@@ -327,7 +408,10 @@
       [
         "text",
         "lib/pages/markdown_editor.dart",
-        "Type markdown here ..."
+        {
+          "sha256": "cf41b61c11e55412454c941bb1f6daa2c4fc234e7b1f826d13b6aa15aa13155d",
+          "length": 22
+        }
       ]
     ]
   },
@@ -353,7 +437,10 @@
       [
         "text",
         "app/src/main/java/com/google/samples/apps/sunflower/compose/plantdetail/PlantDetailView.kt",
-        "Gallery Icon"
+        {
+          "sha256": "d6743b68c453967bd60affff9b17501f56acb17bb38923cd26c334e703a1c3b3",
+          "length": 12
+        }
       ]
     ]
   },
@@ -392,7 +479,10 @@
       [
         "text",
         "app/views/users/joins/new.html.erb",
-        "Full name"
+        {
+          "sha256": "f13a64ba2fea87ef6360c1f2e9bcd3286cc1551a90cb62a8d9345ebf97fbc29f",
+          "length": 9
+        }
       ]
     ]
   },
@@ -405,12 +495,18 @@
       [
         "text",
         "app/views/layouts/application.html.erb",
-        "Secondary"
+        {
+          "sha256": "62f2ccfffcc5103eabb193172833e6d95db890898849ea1ce84b8d7843997539",
+          "length": 9
+        }
       ],
       [
         "noText",
         "app/views/faqs/show.html.erb",
-        "&amp;"
+        {
+          "sha256": "cc6b69b40bf71fc62e83faa18f2cb716c60f15129aaf013904019e20c2970852",
+          "length": 5
+        }
       ]
     ]
   },
@@ -423,12 +519,18 @@
       [
         "text",
         "djangoproject/templates/includes/footer.html",
-        "Follow Us"
+        {
+          "sha256": "e2514497c7a040e7f9cb7f84ae46de144386e2533a677840e892a38261621817",
+          "length": 9
+        }
       ],
       [
         "noText",
         "dashboard/templates/dashboard/index.html",
-        "&nbsp;"
+        {
+          "sha256": "610c35ce19ab75f358432d6ee59584307ae486c4040d336d1d80c5ce7016e2af",
+          "length": 6
+        }
       ]
     ]
   },
@@ -446,7 +548,10 @@
       [
         "noText",
         "src/oscar/templates/oscar/basket/partials/basket_content.html",
-        "&mdash;"
+        {
+          "sha256": "885be05efba4586a4bf8f50ebf56b53b3781a431d5cb64fed5f149ff9c5318da",
+          "length": 7
+        }
       ]
     ]
   }

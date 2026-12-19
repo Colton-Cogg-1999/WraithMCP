@@ -19,13 +19,13 @@
         },
         "shellCallsCount": 4,
         "estApiUsd": 0.1814,
-        "lastMessage": "Translated all **120 keys** into Mexican Spanish in [locales/es-MX.json](/tmp/wraith-simp-eval-1795812560689/exp1_W_before/locales/es-MX.json) using Wraith MCP.\n\nWraith’s full deterministic check **passed with zero errors**. All keys, placeholders, required plural forms, and glossary terms passed validation. The only warnings were for 110 catalog keys the source scanner found no references to.\n\nSk",
+        "lastMessage": "id-bfd78888af25a3adf3e79ec33baaa3da5c75e56f480a424b155a0c640e07fbf1",
         "errors": []
       },
       "verification": {
         "totalKeys": 120,
         "translatedTopLevelFlatKeys": 120,
-        "checkOutcome": "INCONCLUSIVE",
+        "checkOutcome": "id-0426b57b36412de41c84a2f2361f2d88a22191469dd38c2000b69bf3f60bbf3f",
         "checkErrors": 0,
         "checkWarnings": 0,
         "countsByCode": {
@@ -50,13 +50,13 @@
         },
         "shellCallsCount": 4,
         "estApiUsd": 0.1797,
-        "lastMessage": "Translated all 120 keys into Mexican Spanish in [locales/es-MX.json](/tmp/wraith-simp-eval-1795812560689/exp1_W_after/locales/es-MX.json).\n\nWraith’s deterministic checks **passed** with zero translation errors or warnings. The static source scan flagged 110 keys with no references in the sample app. Pseudo and Playwright layout checks were skipped as requested.",
+        "lastMessage": "id-ba5bdbc2a929513009cd292c83901d4316ef2f9328da911459cb665ae249e524",
         "errors": []
       },
       "verification": {
         "totalKeys": 120,
         "translatedTopLevelFlatKeys": 120,
-        "checkOutcome": "INCONCLUSIVE",
+        "checkOutcome": "id-0426b57b36412de41c84a2f2361f2d88a22191469dd38c2000b69bf3f60bbf3f",
         "checkErrors": 0,
         "checkWarnings": 0,
         "countsByCode": {
@@ -79,7 +79,7 @@
         "mcpCallsByTool": {},
         "shellCallsCount": 15,
         "estApiUsd": 0.1016,
-        "lastMessage": "Localized both components into Mexican Spanish and Arabic. All visible text and the publish tooltip now come from next-intl catalogs. Counts use ICU plurals, “Acme Pulse” stays untranslated, and the “Open” action, “Open” status, and “Post” action have distinct translation keys.\n\nDates and balances use the active locale. I treated the original `$` as USD across all locales. Arabic renders right-to-",
+        "lastMessage": "id-8b7c4e194b30296118dd59c0eef3f1ecf5eac64d39ed3fa5d06d880f4823a1c0",
         "errors": []
       },
       "verification": {
@@ -88,7 +88,7 @@
         "remainingConcatenations": 0,
         "remainingHardcodedFormatting": 0,
         "rtlLayoutRisks": 0,
-        "checkOutcome": "PASS",
+        "checkOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "checkErrors": 0,
         "checkWarnings": 2,
         "countsByCode": {
@@ -116,7 +116,7 @@
         },
         "shellCallsCount": 4,
         "estApiUsd": 0.1229,
-        "lastMessage": "Localized `BillingCard` and `FeedHeader` into Mexican Spanish and Arabic. All 13 messages are translated in both locales, including the publish tooltip. Both counts use ICU plurals, “Acme Pulse” stays unchanged, and the Arabic layout uses RTL direction and logical CSS classes.\n\n**Wraith verification passed** with zero errors. Its two warnings flag the requested distinction between the “Open” butto",
+        "lastMessage": "id-cea9c36be8c352af4d6ea91ec545730f13a85d8f199c24dfebd34bfe3792175d",
         "errors": []
       },
       "verification": {
@@ -125,7 +125,7 @@
         "remainingConcatenations": 0,
         "remainingHardcodedFormatting": 0,
         "rtlLayoutRisks": 0,
-        "checkOutcome": "PASS",
+        "checkOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "checkErrors": 0,
         "checkWarnings": 2,
         "countsByCode": {
@@ -151,7 +151,7 @@
         },
         "shellCallsCount": 9,
         "estApiUsd": 0.1508,
-        "lastMessage": "Localized both components for English, Mexican Spanish, and Arabic. All 13 messages use `useTranslations()`, including the publish tooltip and pluralized counts. “Acme Pulse” stays unchanged. Dates and balances use the active locale, with the original dollar amounts treated as USD. Both components use logical CSS classes and set RTL direction for Arabic.\n\nWraith passed with zero errors. Its only t",
+        "lastMessage": "id-f6996ca3918caedc7d68c6544f6c5d01c775f6acab33af67f6bd9fd79b87eb69",
         "errors": []
       },
       "verification": {
@@ -160,7 +160,7 @@
         "remainingConcatenations": 0,
         "remainingHardcodedFormatting": 0,
         "rtlLayoutRisks": 0,
-        "checkOutcome": "PASS",
+        "checkOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "checkErrors": 0,
         "checkWarnings": 2,
         "countsByCode": {
@@ -182,7 +182,7 @@
         "mcpCallsByTool": {},
         "shellCallsCount": 8,
         "estApiUsd": 0.1207,
-        "lastMessage": "[Download the Mexican Spanish Word document](./docs/scientific-manuscript.es-MX.docx)\n\nI verified that only text content changed. The translation preserves the original formatting, fragmented runs, headers, footers, text boxes, hyperlinks, and XML structure. The source document remains unchanged.",
+        "lastMessage": "id-d63f037df267527be8c7bd7437e8cc0a6c82a3caa2206d59b3cb0a05e7a4e5a1",
         "errors": []
       },
       "verification": {
@@ -194,7 +194,7 @@
         "headerTranslated": true,
         "hasHyperlinks": true,
         "hasTextbox": true,
-        "docVerifyOutcome": "PASS",
+        "docVerifyOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "sourcePages": 2,
         "targetPages": 2,
         "docVerifyFindings": []
@@ -215,7 +215,7 @@
         },
         "shellCallsCount": 9,
         "estApiUsd": 0.2285,
-        "lastMessage": "[Download the Mexican Spanish Word document](</tmp/wraith-simp-eval-1795812560689/exp3_W_before/docs/scientific-manuscript.es-MX.docx>).\n\nI verified that only text content changed. All Word formatting, fragmented runs, headers, footers, text boxes, hyperlinks, and XML structure were preserved. The original document’s checksum is unchanged.",
+        "lastMessage": "id-8506778df2c0997c70030edf97c6ff6e95d57b78677b1b26c781c3c277a1243c",
         "errors": []
       },
       "verification": {
@@ -227,7 +227,7 @@
         "headerTranslated": true,
         "hasHyperlinks": true,
         "hasTextbox": true,
-        "docVerifyOutcome": "PASS",
+        "docVerifyOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "sourcePages": 2,
         "targetPages": 2,
         "docVerifyFindings": []
@@ -248,7 +248,7 @@
         },
         "shellCallsCount": 6,
         "estApiUsd": 0.1591,
-        "lastMessage": "[Download the Mexican Spanish Word document](./docs/scientific-manuscript.es-MX.docx).\n\nI used Wraith’s prepare and apply tools and verified all 24 parts of the Word file. Only text content changed. Formatting, fragmented runs, headers, footers, text boxes, hyperlinks, and XML structure were preserved. The original file’s checksum is unchanged.",
+        "lastMessage": "id-2acfb4b1bdfe3478f5ee5c7df5197b1ac5abaa2f80d3584a0e5930592e8aeb75",
         "errors": []
       },
       "verification": {
@@ -260,7 +260,7 @@
         "headerTranslated": true,
         "hasHyperlinks": true,
         "hasTextbox": true,
-        "docVerifyOutcome": "PASS",
+        "docVerifyOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
         "sourcePages": 2,
         "targetPages": 2,
         "docVerifyFindings": []
@@ -277,25 +277,25 @@
     },
     "tmsRoundTrip": {
       "exportedFiles": [
-        "tms12/source.xlf",
-        "tms12/es-MX.xlf",
-        "tms12/tm.tmx",
-        "tms12/glossary.tbx"
+        "id-e497af1a9a62ef9e0e25cf833e9daad8212d27a98eb1d4bf78bb3325eaf7b975",
+        "id-a27b1480c6e843fd6ce55b6bd0bdd13a79edcb86535e54d296cf7d257be5ec57",
+        "id-c3f3ea2011ed9eca5e65b95997fafb897d0b13832634faeae5ced482a85306e9",
+        "id-763f0987923cd45b0a9b689e1cc5df3d473d5abba7e49d752980c23770fff9e3"
       ],
       "exportedFlaggedUnits": 1,
       "importedApplied": 1,
       "importedHumanVerified": 1,
       "importedTmUpserted": 1,
-      "navSaveAfterImport": "Guardar"
+      "navSaveAfterImport": "id-13e51a210f45ed1b09bd6dfc2f64b834b06ed81424464750ca47a9eceb7da7ea"
     },
     "catalogMaintenanceV2": {
       "totalSourceKeysV2": 12,
       "pendingCountV2": 4,
       "pendingReasons": {
-        "new.export": "missing",
-        "new.import": "missing",
-        "alerts.deleted": "stale_source",
-        "settings.hint": "stale_source"
+        "new.export": "id-ffa63583dfa6706b87d284b86b0d693a161e4840aad2c5cf6b5d27c3b9621f7d",
+        "new.import": "id-ffa63583dfa6706b87d284b86b0d693a161e4840aad2c5cf6b5d27c3b9621f7d",
+        "alerts.deleted": "id-d2f2629ce0d14d205199036c8491c553878f3b0d378328e1a5f181af2b8f1b0c",
+        "settings.hint": "id-d2f2629ce0d14d205199036c8491c553878f3b0d378328e1a5f181af2b8f1b0c"
       },
       "manualEditNotOverwritten": true
     },
@@ -307,7 +307,14 @@
       "v2PendingCount": 1,
       "v2ApplyOk": false,
       "humanEditPreservedDespiteParagraphShift": true,
-      "docVerifyOutcome": "PASS"
+      "docVerifyOutcome": "id-2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8"
     }
+  },
+  "_provenance": {
+    "sources": [
+      "https://github.com/nicbet/toodle/tree/dd3a0bf6a53010ae5cdf3ef8b4222ada941e7cf4",
+      "https://github.com/ShayHill/docx2python/tree/66b1ae3e24ffa7040ed5244490ce2872ac2e86bb"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
   }
 }

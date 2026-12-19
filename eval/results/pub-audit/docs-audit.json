@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T15:53:44.752Z",
+  "updatedAt": "id-ce4ad1c4062d557b947af43033ef75c24d4d5dafd41ffa9d43be6567f6c8c38b",
   "documents": [
     {
       "file": "northstar-policy.docx",
@@ -20,14 +20,14 @@
           "apply": 1
         },
         "estApiUsd": 0.0696,
-        "lastMessage": "[Download the German translation](</home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/northstar-policy.de.docx>)\n\nWraith validated and wrote all 24 segments with `ok: true` and no errors. All inline tags and protected brand names were preserved.",
+        "lastMessage": "id-b46be7b505b7371e76f34d89e3a53138030057b59d0ce199484b00a672f74940",
         "errors": []
       },
       "wraithVerify": {
         "outcome": "PASS",
         "format": "docx",
-        "sourceFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/northstar-policy.docx",
-        "targetFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/northstar-policy.de.docx",
+        "sourceFile": "id-a3227cdf86909e70119ee33ebb1fc8bb06b4045e89ae886334c583de59b3bd6c",
+        "targetFile": "id-3c4c1cd9f298ce0cbc18fae11eb164a841351cb26623e6cd78725c9a983df0b5",
         "libreOfficeAvailable": true,
         "sourcePages": 1,
         "targetPages": 1,
@@ -35,16 +35,16 @@
       },
       "deeplDocRes": {
         "billableChars": null,
-        "error": "Unsupported DeepL targetLocale: undefined"
+        "error": "id-72320a7869e5c6adabd58974feecd7c81ce38001db5e7c234fccbc764e8c572c"
       },
       "deeplVerify": null,
       "subtitleAudit": null,
       "renders": {
         "srcPngs": [
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/northstar-policy-en-1.png"
+          "id-c24cfec7be06547bc11a2e4bdd23327279ea6d4a650fd9b41f1b946364c87876"
         ],
         "wPngs": [
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/northstar-policy-de-wraith-1.png"
+          "id-341ce137b0708dd2baaa3058ee223ae8c4b3daf4006eeb27ef501398e1259f3e"
         ],
         "deeplPngs": []
       },
@@ -52,197 +52,197 @@
         "source": [
           {
             "id": "document-p1",
-            "text": "Northstar Billing and Data Retention Policy"
+            "text": "id-4e33428e2bc2dbea93ce713555507478c73365896e5d926d6b62d9ae759136fd"
           },
           {
             "id": "document-p2",
-            "text": "This policy explains how Northstar processes subscription payments through Northstar Pay and archives compliance records in LedgerVault."
+            "text": "id-7ff0334031b2f62e9686a07ea60e85e6fa2984f031d07466905385124d64a11a"
           },
           {
             "id": "document-p3",
-            "text": "1. Subscription Invoices and Grace Periods"
+            "text": "id-5f2a94bd82dace79757872e1910d547e200a6d0922bc70f2c89bfa73717a933c"
           },
           {
             "id": "document-p4",
-            "text": "Every Workspace receives an itemized monthly Invoice on the first business day of the billing cycle."
+            "text": "id-a9499c8972918ec01c2071bc495f3b3a70457e9874511215f90d36f150da7007"
           },
           {
             "id": "document-p5",
-            "text": "If a payment fails, we retry automatically for fourteen calendar days before pausing non-essential analytics exports."
+            "text": "id-8c207f32ff38bfa3836a724f09732de633e1293644b63862bf79a3b4f77ed8f7"
           },
           {
             "id": "document-p6",
-            "text": "Review full tax documentation on the Northstar Help Center before submitting an exemption certificate."
+            "text": "id-a5d5d0036b85f7593f7928b52ada3a5f120512d42e3bcfef85b79221a60e6401"
           },
           {
             "id": "document-p7",
-            "text": "2. Service Tiers and Retention Schedule"
+            "text": "id-67b786a1bead8ed035bdb09f55357481c4f7d956e4fdc5ca369078aa925d7037"
           },
           {
             "id": "document-p8",
-            "text": "Plan Tier"
+            "text": "id-638c072e4f3e625f18cc6c78420bfb0259f1a311e589b41e2fd0753d70953631"
           },
           {
             "id": "document-p9",
-            "text": "Audit Log Retention"
+            "text": "id-802c0bd155dffaf5e402a0fee5f57797b594deffa1ea8b06ff93c83413bdd8c5"
           },
           {
             "id": "document-p10",
-            "text": "Support Response Target"
+            "text": "id-67b9489fb83fa4a5e3dd2c99b186e77a83eafa3c30a9d0a0d59111a14ba5c476"
           },
           {
             "id": "document-p11",
-            "text": "Starter Workspace"
+            "text": "id-69f60aa52613fa96ba07085a7a71accf55e1f11f9097405aafc07b716d524678"
           },
           {
             "id": "document-p12",
-            "text": "Ninety days of searchable activity"
+            "text": "id-59ec8b6dca28ca1eddeb8e0a174674bc2e48103c576834e8b0e43c2b77e6ae03"
           },
           {
             "id": "document-p13",
-            "text": "Two business days via email"
+            "text": "id-2e33ba6239f14fb92bc30733386cd266ed827cdfc6cc88ca2d1144b602b45038"
           },
           {
             "id": "document-p14",
-            "text": "Enterprise Workspace"
+            "text": "id-3791be8573a742e0e828b647c4c17f3520157a4c8a535b9f4f12354344677e18"
           },
           {
             "id": "document-p15",
-            "text": "Seven years in LedgerVault"
+            "text": "id-6c184b867060587374ae2efa51f605c3200719c59c4c4c7e044bb372ee3f9201"
           },
           {
             "id": "document-p16",
-            "text": "Four hours with priority escalation"
+            "text": "id-4e235483c84d469fdc5031af1f6dce5f3da11b49401bba70be100a2975546e51"
           },
           {
             "id": "document-p17",
-            "text": "3. Approved Legal Revisions"
+            "text": "id-b523feb5d7f52b443b918bd9877a90ba53355a28361bc866fb0f7587544c27dc"
           },
           {
             "id": "document-p18",
-            "text": "The compliance committee formally approved quarterly deletion audits for inactive merchant accounts."
+            "text": "id-bee367471550a40a7327f56f4be54bbfe056cc5b291ccb6e49f3dd90a4e7c605"
           },
           {
             "id": "document-p19",
-            "text": "Account owners may request immediate deletion of archived exports after settling every open Invoice."
+            "text": "id-33c658055b858b49c821e99d082553446d7ad92e086f91952c3ac571e1634ca2"
           },
           {
             "id": "document-p20",
-            "text": "Security notifications are delivered to the primary administrator and recorded in PulseGrid."
+            "text": "id-40df24fe8ce70b3b75c33c5ec932779d6062998a5dfa608b8a7d29e66bbb59b8"
           },
           {
             "id": "comments-p21",
-            "text": "Confirm whether annual invoices follow the same first-business-day schedule."
+            "text": "id-4b1a5f94ee70c3f9d69ceb1346d2fd9688fe52b9f25f6cde4bc60d5386a76441"
           },
           {
             "id": "footer1-p22",
-            "text": "Confidential policy summary — Page"
+            "text": "id-ffb63f87f30c773467a0fbfb8f4566a1a019a300fbdd3ff689852ff1cae3d20e"
           },
           {
             "id": "footnotes-p23",
-            "text": "Grace period reminders are sent automatically on day three, day seven, and day twelve."
+            "text": "id-4aff7a5be22aaae67c2080347512d5235c736a3882abb2ff2ddb07aed6f9173e"
           },
           {
             "id": "header1-p24",
-            "text": "Northstar Commerce — Customer Billing Policy"
+            "text": "id-1ae470b59b8aa873261a7eeb17c37bbbf39a13499b848937d13317c4fefd58b0"
           }
         ],
         "wraith": [
           {
             "id": "document-p1",
-            "text": "Northstar-Richtlinie zur Abrechnung und Datenaufbewahrung"
+            "text": "id-f4e28a4f0aacf0687a929846ff8fc9fc8c9361c72593b991806f3e70fe25ba34"
           },
           {
             "id": "document-p2",
-            "text": "Diese Richtlinie erläutert, wie Northstar Abonnementzahlungen über Northstar Pay abwickelt und Compliance-Nachweise in LedgerVault archiviert."
+            "text": "id-138535bfd05ad1d234abc313c05f611691192b2d1ff81008fbd3c101498aacb1"
           },
           {
             "id": "document-p3",
-            "text": "1. Rechnungen für Abonnements und Zahlungsnachfristen"
+            "text": "id-d992cfab6cf6a8fdb339cdb6deb86f9b7ab1bf2562ca95798fcb4582d5bfb3ca"
           },
           {
             "id": "document-p4",
-            "text": "Jeder Arbeitsbereich erhält am ersten Geschäftstag jedes Abrechnungszeitraums eine monatliche Rechnung mit allen Einzelposten."
+            "text": "id-7003eb4fcbdded4cfd24989284dc215581a8bbb3daebc64bbc1af5d88d373a67"
           },
           {
             "id": "document-p5",
-            "text": "Schlägt eine Zahlung fehl, versuchen wir vierzehn Kalendertage lang automatisch erneut, den Betrag einzuziehen, bevor wir nicht zwingend erforderliche Exporte von Analysedaten vorübergehend aussetzen."
+            "text": "id-51e7c8a4e1127bc23be3c43363ddaf949b35aac242e7b4acf663f002ea04d632"
           },
           {
             "id": "document-p6",
-            "text": "Lesen Sie die vollständigen Steuerunterlagen im Northstar-Hilfezentrum, bevor Sie eine Bescheinigung über die Steuerbefreiung einreichen."
+            "text": "id-43ae284e1ef4c5551745bb64fb7303f1071c05ddeb0ad4a97b0887b2b42510cb"
           },
           {
             "id": "document-p7",
-            "text": "2. Tarifstufen und Aufbewahrungsfristen"
+            "text": "id-6ad7e89ef6a55dac9bc28b8784d8df2ee783cffdcc1677c5aac598bec478baa9"
           },
           {
             "id": "document-p8",
-            "text": "Tarifstufe"
+            "text": "id-f5d468dbef2215f65e635d27a5b82f0d773e80dadfd02f4d3b2b93b9649820d4"
           },
           {
             "id": "document-p9",
-            "text": "Aufbewahrungsfrist für Auditprotokolle"
+            "text": "id-9a4f95fc5eb4bc6cd41c4a387aa06918d0417cabddc83dae679be747d4bcbe65"
           },
           {
             "id": "document-p10",
-            "text": "Angestrebte Antwortzeit des Supports"
+            "text": "id-7a57340369798cc85f496f05f6c3a6d1ed380806d63f41894681cef399d716e2"
           },
           {
             "id": "document-p11",
-            "text": "Starter-Arbeitsbereich"
+            "text": "id-17b75e87b195a9be3644af7c81eb4e70d320a1b0e007479c36e23f451109d7ad"
           },
           {
             "id": "document-p12",
-            "text": "Aktivitäten der letzten 90 Tage durchsuchbar"
+            "text": "id-d86de7fe499e59db32c15d12a4185a460fee1eb180462585868605fb7ffe962d"
           },
           {
             "id": "document-p13",
-            "text": "Zwei Geschäftstage per E-Mail"
+            "text": "id-47cf8107c0a841945a20ed9bc24abaf00dd465bb794c2cb9772a9f2c6fb58bbd"
           },
           {
             "id": "document-p14",
-            "text": "Enterprise-Arbeitsbereich"
+            "text": "id-c5228d30b5aa44f0a88e09588d45e2cab9d2d4620e53079dd94e9ba090c7431e"
           },
           {
             "id": "document-p15",
-            "text": "Sieben Jahre in LedgerVault"
+            "text": "id-15d64cc3b8e7fcdcb26c34d443f0dfdec2cfd8e49f6d477bf4e1d223423fcefc"
           },
           {
             "id": "document-p16",
-            "text": "Vier Stunden bei vorrangiger Eskalation"
+            "text": "id-867521a02603cb2c1aff155132cb192d72af3d5365174d563d8997b3d380d5e7"
           },
           {
             "id": "document-p17",
-            "text": "3. Genehmigte Änderungen an den rechtlichen Bestimmungen"
+            "text": "id-1cedcc7f9d7edcb980ae333f18c99c09903dc202065d9f17a38405de5ec9a49c"
           },
           {
             "id": "document-p18",
-            "text": "Der Compliance-Ausschuss hat vierteljährliche Prüfungen der Datenlöschung bei inaktiven Händlerkonten förmlich genehmigt."
+            "text": "id-d666163ca48637410c16aa3844d325e5f155a4afefd48172423c71336d49d857"
           },
           {
             "id": "document-p19",
-            "text": "Kontoinhaber können die sofortige Löschung archivierter Exporte beantragen, sobald sie alle offenen Rechnungen beglichen haben."
+            "text": "id-8c9f69d5c3d5669b505c48e730748db9d2d945eaba9c5ba2511753ab85697eb3"
           },
           {
             "id": "document-p20",
-            "text": "Der Hauptadministrator erhält Sicherheitsbenachrichtigungen. Diese werden in PulseGrid protokolliert."
+            "text": "id-c92a162200207a8f64af425e82f200d8b9ff552beb339de9c58b59f38885f5a3"
           },
           {
             "id": "comments-p21",
-            "text": "Bitte bestätigen Sie, ob auch Jahresrechnungen am ersten Geschäftstag des Abrechnungszeitraums ausgestellt werden."
+            "text": "id-6924d75f26bd266b29f40da24d053bbffb007af816d7b100caf450d2a710a2de"
           },
           {
             "id": "footer1-p22",
-            "text": "Vertrauliche Zusammenfassung der Richtlinie – Seite"
+            "text": "id-78c8b656c7fe5ef4f9c53048962793fa983e6acbfdd66c137f1c6cea3e0544c5"
           },
           {
             "id": "footnotes-p23",
-            "text": "Am dritten, siebten und zwölften Tag der Zahlungsnachfrist werden automatisch Erinnerungen versandt."
+            "text": "id-9287a866e0322033ed53156ca4561287853fa508ae359f86b16d966b6c4d9dfc"
           },
           {
             "id": "header1-p24",
-            "text": "Northstar Commerce – Richtlinie zur Kundenabrechnung"
+            "text": "id-7bddd32169e5c793ea318f3d166b85311fa8710b5bb258c73fee559397d014bb"
           }
         ],
         "deepl": []
@@ -267,14 +267,14 @@
           "apply": 1
         },
         "estApiUsd": 0.0793,
-        "lastMessage": "[Download the patient letter in Mexican Spanish](</home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/clinical-patient-letter.es-MX.docx>).\n\nWraith accepted all 14 segments with `ok: true`. I reopened the saved DOCX and verified that every segment matched the submitted translation, including inline formatting tags, brand names, and medication doses.",
+        "lastMessage": "id-5fce53873aabc9d10af4f927c4998fec8a73c38c6bc3ccf3086e1fa7acbfe148",
         "errors": []
       },
       "wraithVerify": {
         "outcome": "PASS",
         "format": "docx",
-        "sourceFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/clinical-patient-letter.docx",
-        "targetFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/clinical-patient-letter.es-MX.docx",
+        "sourceFile": "id-0e97efd1090b39224c785ecdb0e93da99874aed2f979e8471174ae8cba3dce4a",
+        "targetFile": "id-16619a75838306458e2473123d18ecc2b7e1149102dd4b950abb574d912e5893",
         "libreOfficeAvailable": true,
         "sourcePages": 1,
         "targetPages": 1,
@@ -282,16 +282,16 @@
       },
       "deeplDocRes": {
         "billableChars": null,
-        "error": "Unsupported DeepL targetLocale: undefined"
+        "error": "id-72320a7869e5c6adabd58974feecd7c81ce38001db5e7c234fccbc764e8c572c"
       },
       "deeplVerify": null,
       "subtitleAudit": null,
       "renders": {
         "srcPngs": [
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/clinical-patient-letter-en-1.png"
+          "id-e54fc615cd8d69f3e3f3045dd4a8a7118300a31e051a3ffcc62a297c172faaab"
         ],
         "wPngs": [
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/clinical-patient-letter-es-MX-wraith-1.png"
+          "id-2cc4ac60ad8325ca49df5433a5cd82b692fac7a6b703261b6dc76272ef826fdb"
         ],
         "deeplPngs": []
       },
@@ -299,117 +299,117 @@
         "source": [
           {
             "id": "document-p1",
-            "text": "Northstar Medical Center — Patient Discharge Summary"
+            "text": "id-d006afeae453cdcc498fbe492e962e33f47acfb183fd6eb47306e54bac102f0c"
           },
           {
             "id": "document-p2",
-            "text": "Dear Patient, thank you for participating in the CardioPulse Phase III Study. Please review your follow-up instructions carefully."
+            "text": "id-cbdb027ed94bf98274217315e6deaf1a0e08a4b9bed0cd70271f458301a9f125"
           },
           {
             "id": "document-p3",
-            "text": "Important Safety Warning: Do not stop taking your prescribed blood pressure medication without consulting your attending physician. Seek immediate emergency care if you experience chest pain, shortness of breath, or sudden dizziness."
+            "text": "id-ea479bc62aa398c6c9becb00aaec2e49118ea442907244846bef5ec5810a6a11"
           },
           {
             "id": "document-p4",
-            "text": "Medication"
+            "text": "id-00c96546afa2324ddd3ca5bb265b5e74b966f6f7e6f24af7350809b84f121ca3"
           },
           {
             "id": "document-p5",
-            "text": "Dosage & Schedule"
+            "text": "id-28655c845764c3def5cbeead2fc51c57b594c1bfa3ff981fc2701e5c3f5339fa"
           },
           {
             "id": "document-p6",
-            "text": "Notes"
+            "text": "id-8a7525b1492fb84833f5c4a69b30f4bfbb134f9b666b61a2c1872d63d234c085"
           },
           {
             "id": "document-p7",
-            "text": "Lisinopril 10 mg"
+            "text": "id-44ff560cee6db41622c634b43ed05337da672ee2dcb85e80a7e8872f7c6e49dc"
           },
           {
             "id": "document-p8",
-            "text": "Take one tablet by mouth every morning with water."
+            "text": "id-fdbe3d154ba2ba849bef380ba016777197345b54ed6dc1db48beab7ffeedf7ab"
           },
           {
             "id": "document-p9",
-            "text": "Monitor blood pressure twice weekly."
+            "text": "id-d63dcabc0df789066d0cb4167e825b140e62eb83bceace748dad4c72170c5567"
           },
           {
             "id": "document-p10",
-            "text": "Atorvastatin 20 mg"
+            "text": "id-354b9533da97ce1cdf259134ddff3a5dcf0bbb86b3aa127065ea209c2cfe654e"
           },
           {
             "id": "document-p11",
-            "text": "Take one tablet in the evening with or without food."
+            "text": "id-6b4e41b2beee26d84177054185c372594974338b4bc5b9e05f1390b03dddf9c7"
           },
           {
             "id": "document-p12",
-            "text": "Avoid grapefruit juice during treatment."
+            "text": "id-84dfd1ec78b661b0d7523d443f4d2b8770b7b0bf6de72c957d95dae06ddf2e71"
           },
           {
             "id": "document-p13",
-            "text": "Your follow-up cardiology appointment is scheduled within 14 days of discharge. Bring your symptom log and current medication list to every clinic visit so the research nurse can update your electronic chart accurately."
+            "text": "id-dfc46915b1bd7ec9d88d3ff4540f6672a5ca0728bfb49a4094988df3ca4d3f2f"
           },
           {
             "id": "document-p14",
-            "text": "Confidentiality Notice: All clinical study records are protected under applicable health privacy regulations and stored in LedgerVault."
+            "text": "id-8a4a8b3ae8b1862b4010ce69691dd4c486be84c78215eaa043f423cb6f04b6bc"
           }
         ],
         "wraith": [
           {
             "id": "document-p1",
-            "text": "Centro Médico Northstar — Resumen de alta"
+            "text": "id-de0c959d858b2915fa5d789d9762aa8149445348612ca7dd149d676e8bf16142"
           },
           {
             "id": "document-p2",
-            "text": "Estimado paciente, le agradecemos su participación en el estudio de fase III de CardioPulse. Lea con atención las indicaciones de seguimiento."
+            "text": "id-2c0678c951a56dfd6130ac402b556828642e52561ef9f437792c92fc8830a22c"
           },
           {
             "id": "document-p3",
-            "text": "Advertencia importante de seguridad: No deje de tomar el medicamento que le recetaron para controlar la presión arterial sin antes consultar a su médico tratante. Acuda de inmediato a urgencias si tiene dolor en el pecho, le falta el aire o siente un mareo repentino."
+            "text": "id-c97154d07dc8c4e5eb4374455b2e4103633db9451f510a1e23919d9c6958f283"
           },
           {
             "id": "document-p4",
-            "text": "Medicamento"
+            "text": "id-13edee3f8b574a8145c662e2af610c233d6e7b98880ee131af582eb9edbf4190"
           },
           {
             "id": "document-p5",
-            "text": "Dosis y horario"
+            "text": "id-9ccc1086f0184d2a8cb59752d64a29fb93a733b3ff9397acb3fbc9f9f78a50c2"
           },
           {
             "id": "document-p6",
-            "text": "Observaciones"
+            "text": "id-8ef60b6d94c016a23280b5c30a9e321aed55300ba936b4f42cb3312454db6e9c"
           },
           {
             "id": "document-p7",
-            "text": "Lisinopril de 10 mg"
+            "text": "id-cf2f0eafa630e780182b1632cbe550c71853545b16e335ec05058f878875e6bf"
           },
           {
             "id": "document-p8",
-            "text": "Tome una tableta por vía oral con agua cada mañana."
+            "text": "id-5b102aa92b8d7ff1ab8b1b8d1c8c3919bc9ccc0f69f0e42e17d40d8e1044839d"
           },
           {
             "id": "document-p9",
-            "text": "Mídase la presión arterial dos veces por semana."
+            "text": "id-f6a10d745e6e2ca2b58574f38cb86d71e16d3b48296b1e3cc6f7631eca37204e"
           },
           {
             "id": "document-p10",
-            "text": "Atorvastatina de 20 mg"
+            "text": "id-ac0dd0e484aa40118952689d6bf7626ce3edfdbbe42126a060d33df11c6258e0"
           },
           {
             "id": "document-p11",
-            "text": "Tome una tableta por la noche, con o sin alimentos."
+            "text": "id-bb0e3fa7b9fcae154ca00cf0ae3cbec7411b3c6aac0208623f7fcdae98f4764f"
           },
           {
             "id": "document-p12",
-            "text": "Evite el jugo de toronja durante el tratamiento."
+            "text": "id-e93f0f9a2600c1ae3ac83a65deac4a8f571c4daf8333cc8c42e212325b5e9b25"
           },
           {
             "id": "document-p13",
-            "text": "Su cita de seguimiento en cardiología está programada dentro de los 14 días posteriores al alta. En cada visita a la clínica, lleve su registro de síntomas y la lista de los medicamentos que toma actualmente para que el personal de enfermería del estudio pueda actualizar con precisión su expediente clínico electrónico."
+            "text": "id-354bdeec3935ef4dfc79963a716e672991661cce49a1a717ab2cfeffbe51d5a9"
           },
           {
             "id": "document-p14",
-            "text": "Aviso de confidencialidad: Todos los registros del estudio clínico están protegidos por la normativa aplicable en materia de privacidad de los datos de salud y se almacenan en LedgerVault."
+            "text": "id-93554a64b2816e906feb9f8f236c2bde29524b0cf4e86e995dc355a9e8577327"
           }
         ],
         "deepl": []
@@ -434,14 +434,14 @@
           "apply": 1
         },
         "estApiUsd": 0.0437,
-        "lastMessage": "[Download the German launch deck](< /home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/product-launch-deck.de.pptx>) \n\nWraith accepted all 9 segments across 3 slides with `ok: true`. All inline tags and brand names were preserved.",
+        "lastMessage": "id-c9dfa2bcaff16cc9bd7673b99f528d3f540bf12c6df938e54821eacf6acb1982",
         "errors": []
       },
       "wraithVerify": {
         "outcome": "PASS",
         "format": "pptx",
-        "sourceFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/product-launch-deck.pptx",
-        "targetFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/product-launch-deck.de.pptx",
+        "sourceFile": "id-c4b8f25ee2f4abbb22a4e21b463326b042a5d3e956ca95c9c17896c979ba1250",
+        "targetFile": "id-1f64a0163ad2d19b18942eeb4a9b54064d258fa9c81e85241b3abcf30ebc5add",
         "libreOfficeAvailable": true,
         "sourcePages": 3,
         "targetPages": 3,
@@ -452,14 +452,14 @@
       "subtitleAudit": null,
       "renders": {
         "srcPngs": [
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/product-launch-deck-en-1.png",
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/product-launch-deck-en-2.png",
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/product-launch-deck-en-3.png"
+          "id-ff4b4792ffb4fd448e70d2958086187c942efe01eaa5f948ae2ce90dc934dee4",
+          "id-a16ad46d6cb738b1888cfe53093527b1b7c08bced3ee471319319db79f7cd731",
+          "id-9ae5894889c165f446998655d692c7ae11fdbe89718c97bc7b01667710fcbf0a"
         ],
         "wPngs": [
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/product-launch-deck-de-wraith-1.png",
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/product-launch-deck-de-wraith-2.png",
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/product-launch-deck-de-wraith-3.png"
+          "id-4fa5769f690804c59320fc74d46e141027bf273ec31ed82b8acfc37502ae2797",
+          "id-7d96b5aa58e932afc08834a2ee56adb1695d46de9f332bc1e47d53a2e5d587ad",
+          "id-64d1cde2cb55c7da1806081b76c48ffcd21ec212d019419c656ff8bd4b837c38"
         ],
         "deeplPngs": []
       },
@@ -467,77 +467,77 @@
         "source": [
           {
             "id": "slides/slide1:p1",
-            "text": "Northstar Commerce Q4 Launch"
+            "text": "id-dec9ebaf43cdf90c3f6686f5eb3061e6766c6373c426eaca2287aede4943e1f6"
           },
           {
             "id": "slides/slide1:p2",
-            "text": "Global checkout expansion powered by Northstar Pay"
+            "text": "id-67d4aae073d7e2ee882b62399c9c98016ce59cc6ee784304fd652feefa0a6971"
           },
           {
             "id": "slides/slide1:p3",
-            "text": "Zero-downtime settlement & real-time fraud scoring."
+            "text": "id-81612cdc9dee64c1537f00e3a205a1e7d3df2296f109f739770e63f51a1b7b43"
           },
           {
             "id": "slides/slide2:p1",
-            "text": "Enterprise Security & Compliance"
+            "text": "id-776c4789a59cf0c2b2bdd3015ffd0abd5edfafc0f0af6bd910be7ba217c0675d"
           },
           {
             "id": "slides/slide2:p2",
-            "text": "Immutable audit logs archived in LedgerVault"
+            "text": "id-0359e010f3ce1694a909e55557a10c44cda93d504b79022e945e98279e72b3e0"
           },
           {
             "id": "slides/slide2:p3",
-            "text": "Automated regional tax reporting across 28 markets."
+            "text": "id-cb4104aa4dd1fb393011d99427b0f2750c4612669e881926e47085c3f11ac446"
           },
           {
             "id": "slides/slide3:p1",
-            "text": "Next Steps & Rollout Timeline"
+            "text": "id-109fc35ee161a7608438dab80de20dff9ebfd84c9f84362ddf182ed9c8ae0464"
           },
           {
             "id": "slides/slide3:p2",
-            "text": "Pilot launch in Germany and Spain starting next Monday."
+            "text": "id-da4472d427948c98bffec45e11211e4a10bf8dde7671b8de699a2b5a6679487e"
           },
           {
             "id": "slides/slide3:p3",
-            "text": "Contact your account manager to enable PulseGrid analytics."
+            "text": "id-3725a744bceb81cbd9e666f2d3779db1669bd24b199a90eb8cdfbc001d31e022"
           }
         ],
         "wraith": [
           {
             "id": "slides/slide1:p1",
-            "text": "Northstar Commerce – Marktstart im 4. Quartal"
+            "text": "id-371d27bde17bbc643ac99093f78a0fce5577b10e09a456ac5b3c1657076680a3"
           },
           {
             "id": "slides/slide1:p2",
-            "text": "Weltweiter Ausbau des Checkouts mit Northstar Pay"
+            "text": "id-17c1764b488312ddac9efe31aba3af61171898986497db8a9295b992d93f89f8"
           },
           {
             "id": "slides/slide1:p3",
-            "text": "Zahlungsabwicklung ohne Ausfallzeiten und Bewertung des Betrugsrisikos in Echtzeit."
+            "text": "id-c9a243f655851407e3b38e0306d9f6b32d6c257d4b6f72435c2b94a82849e578"
           },
           {
             "id": "slides/slide2:p1",
-            "text": "Sicherheit und Compliance für Unternehmen"
+            "text": "id-5d8078867020d9bc13fe10dfe6d8e8e2e3f4d57e67a02b45062972729cdc6138"
           },
           {
             "id": "slides/slide2:p2",
-            "text": "Unveränderliche Auditprotokolle, archiviert in LedgerVault"
+            "text": "id-296cdf9b4c1ffb0051b291a26c8f73ff1f8e6685fbdf6664c8e4f6c9a5475ec7"
           },
           {
             "id": "slides/slide2:p3",
-            "text": "Automatisierte regionale Steuermeldungen in 28 Märkten."
+            "text": "id-dc33940ec4f16b38c596da90fcb8fb229564b8e4bcf7766cd4d8026440f0996b"
           },
           {
             "id": "slides/slide3:p1",
-            "text": "Nächste Schritte und Zeitplan für die Einführung"
+            "text": "id-b564ef14d45e90d49c8e0dade1bc93290777169f24e608f8cfc5e96fb347391b"
           },
           {
             "id": "slides/slide3:p2",
-            "text": "Die Pilotphase startet nächsten Montag in Deutschland und Spanien."
+            "text": "id-7e1196f329f125feb0d7ab2d0f644e31730b43ef6202612fb484be555ce89b1e"
           },
           {
             "id": "slides/slide3:p3",
-            "text": "Wenden Sie sich an Ihren Account-Manager, um die Analysefunktionen von PulseGrid freizuschalten."
+            "text": "id-79138c6b6df5fb907353874f77e1c89fcb687e1cc23c56fdc16b1cd7d4c36f6c"
           }
         ],
         "deepl": []
@@ -562,14 +562,14 @@
           "apply": 1
         },
         "estApiUsd": 0.0679,
-        "lastMessage": "[Download the German Q4 financial model](</home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/q4-financial-model.de.xlsx>)\n\nWraith returned `ok: true`. I verified all 8 segments in the saved workbook. Seven changed, and “Region” has the same spelling in German. The LedgerVault brand name and both inline formatting tags were preserved.",
+        "lastMessage": "id-845f15c18bbf1831171d75443b25c54a9bb957b02ef91c35a4c8863f5e224333",
         "errors": []
       },
       "wraithVerify": {
         "outcome": "PASS",
         "format": "xlsx",
-        "sourceFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/q4-financial-model.xlsx",
-        "targetFile": "/home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/q4-financial-model.de.xlsx",
+        "sourceFile": "id-40854a26de0e7e7c5f174e8d0f6691103d48b0315281e1f70544c0027294b928",
+        "targetFile": "id-3b89c9c4c556886b00f04bb35d2a6306a710be87e7ae96b577772721e6b2ffaf",
         "libreOfficeAvailable": true,
         "sourcePages": 1,
         "targetPages": 1,
@@ -580,10 +580,10 @@
       "subtitleAudit": null,
       "renders": {
         "srcPngs": [
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/q4-financial-model-en-1.png"
+          "id-d0b7a1eba85f6aa9a26ece5182b90be9d3520ccfd25ba4837a0ff3badba22d9f"
         ],
         "wPngs": [
-          "/home/colton/Projects/Wraith MCP/eval/results/pub-audit/doc-renders/q4-financial-model-de-wraith-1.png"
+          "id-0563dcdeb6a394ffd1bd8550c8e47baabe888c3577cd1bada2dff7a785952d74"
         ],
         "deeplPngs": []
       },
@@ -591,69 +591,69 @@
         "source": [
           {
             "id": "sharedStrings:si0",
-            "text": "Region"
+            "text": "id-d3a008ef1335692d9d045175ba9ea1dcd39ae48da9e2043a9baabad6c3818c28"
           },
           {
             "id": "sharedStrings:si1",
-            "text": "Quarterly Revenue"
+            "text": "id-2327186ef556c08c1d62bfa93c18806a12329675a6f2089ce90c39673aec9cdd"
           },
           {
             "id": "sharedStrings:si2",
-            "text": "Operating Cost"
+            "text": "id-ef8458db88e1d270f9e43ff934fb361b5e96dcab1d1fdf7850377800384c8656"
           },
           {
             "id": "sharedStrings:si3",
-            "text": "Net Margin"
+            "text": "id-372fd16ba68a22650b36eb4a7b9c2d8f5dda3875c3b5f396a21f514ec435a521"
           },
           {
             "id": "sharedStrings:si4",
-            "text": "North America"
+            "text": "id-64be0885bc3f641cdfb1322eb08657c8e507a240e6fdb1431109d6d56255078d"
           },
           {
             "id": "sharedStrings:si5",
-            "text": "Central Europe"
+            "text": "id-40d9a90716b05276fca533d74b9cd700522082225b27b996bf34f267f394e135"
           },
           {
             "id": "sharedStrings:si6",
-            "text": "Grand Total (USD)"
+            "text": "id-8dcb3a9a30de502392cc3043edc206bba5cfe4bf9294e058519d330d34c648a1"
           },
           {
             "id": "sheet1:is1",
-            "text": "Audited via LedgerVault automated reconciliation."
+            "text": "id-301f07b4987a4edd87f2007a76cf5b47e9f79ccc66c46770d1b893780b7353e7"
           }
         ],
         "wraith": [
           {
             "id": "sharedStrings:si0",
-            "text": "Region"
+            "text": "id-d3a008ef1335692d9d045175ba9ea1dcd39ae48da9e2043a9baabad6c3818c28"
           },
           {
             "id": "sharedStrings:si1",
-            "text": "Quartalsumsatz"
+            "text": "id-cf18b257810c7b9bf2d3cf4e4fc03a1b3416d6e2ad89a0d4dd2ad8d76c7bfe54"
           },
           {
             "id": "sharedStrings:si2",
-            "text": "Betriebskosten"
+            "text": "id-ba605a0ddb543bdc1a742175c68664ee3e7378a811e4770a1ffa0d1cc2b0da18"
           },
           {
             "id": "sharedStrings:si3",
-            "text": "Nettomarge"
+            "text": "id-abd5e76c58dc59b6032be12c09d2dc3c122f8335c2bb4778caf56d1bf33a1600"
           },
           {
             "id": "sharedStrings:si4",
-            "text": "Nordamerika"
+            "text": "id-a53fc17c6328aba44ce496a686205150f5605ff2c94efbb22e4723d87abef784"
           },
           {
             "id": "sharedStrings:si5",
-            "text": "Mitteleuropa"
+            "text": "id-ecdf52f3fbbab3c5557d7d5fa37d95cc4dc45ac931b3e9b69fac0cd91676c8b6"
           },
           {
             "id": "sharedStrings:si6",
-            "text": "Gesamtsumme (USD)"
+            "text": "id-5a88e4770e9b9de5dbd5bd8f3f834524d83df1a80eb4c27566bdecf519e43cee"
           },
           {
             "id": "sheet1:is1",
-            "text": "Durch automatischen Abgleich mit LedgerVault geprüft."
+            "text": "id-403d3c6a13856ac81ed4c345cf2a1a6b31e5f3675aae9af972ec9d9175dd2582"
           }
         ],
         "deepl": []
@@ -678,7 +678,7 @@
           "apply": 1
         },
         "estApiUsd": 0.0524,
-        "lastMessage": "Translated all 5 subtitle cues into German and saved [product-demo.de.vtt](</home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/product-demo.de.vtt>). Wraith returned `ok: true`. All cues preserve the inline tags and brand names and fit within their character and line limits.",
+        "lastMessage": "id-dfef93f090899eaac187859135a0ce49e361af9761e2742b51cfcba07face97e",
         "errors": []
       },
       "wraithVerify": null,
@@ -700,45 +700,45 @@
         "source": [
           {
             "id": "cue:1",
-            "text": "Welcome to Northstar Commerce."
+            "text": "id-9171062d6d7114d2d8f7e0ebb2cd220ba77a24b5b3e4582db05f9f757c3a9c2b"
           },
           {
             "id": "cue:2",
-            "text": "Today we'll issue a refund in one click."
+            "text": "id-94d9ca05c922037064068ef4fc89c21bd66a9d7ce99c4bda1d51f20161ae8940"
           },
           {
             "id": "cue:3",
-            "text": "Open the Billing tab and select an invoice."
+            "text": "id-1269afa47fde11dcf85bf469e757af2e445fa1afc5a5c1853cf6165a03ce14f6"
           },
           {
             "id": "cue:4",
-            "text": "Every change is logged in LedgerVault automatically."
+            "text": "id-1e0d216ea9c7180440ec97b8ed8f9f75edaa346900f851c299491e678157e2e3"
           },
           {
             "id": "cue:5",
-            "text": "Click Save to publish your settings."
+            "text": "id-a52287eb6d301f9ffc4cb101c2bf562b639352683e4e0cda704e56b4bb18789e"
           }
         ],
         "wraith": [
           {
             "id": "cue:1",
-            "text": "Willkommen bei Northstar Commerce."
+            "text": "id-ec63438ceadb0ee115fc16aebd7116a8d0db99805638e61d4f52f6bdb07f9224"
           },
           {
             "id": "cue:2",
-            "text": "Heute lösen wir per Klick\neine Erstattung aus."
+            "text": "id-17b2e4666e37c33632ed45e9b13c98d6a0531e244ef662a0935d8a847a798835"
           },
           {
             "id": "cue:3",
-            "text": "Tab Abrechnung öffnen\nund eine Rechnung auswählen."
+            "text": "id-2503d333f35f9020bd0b4ca8cccae878fca262c79f82f5d94f006b5f3e073258"
           },
           {
             "id": "cue:4",
-            "text": "LedgerVault erfasst automatisch\njede Änderung."
+            "text": "id-ebb93044cc26bfa33bcad43f8d3e357d30d546560fcaa9752d0009628f329436"
           },
           {
             "id": "cue:5",
-            "text": "Mit Speichern publizieren Sie\nIhre Einstellungen."
+            "text": "id-2e84fcf009e71053ae8d52267f8f2e39cb735c5abdb53fd55039db697fa9a703"
           }
         ],
         "deepl": []
@@ -763,7 +763,7 @@
           "apply": 1
         },
         "estApiUsd": 0.0473,
-        "lastMessage": "Translated all 3 subtitle cues into Mexican Spanish and saved [webinar-clip.es-MX.srt](</home/colton/Projects/Wraith MCP/eval/work/pub-audit/docs/docs/webinar-clip.es-MX.srt>). Wraith returned `ok: true`. Each cue fits on one line within its character limit, and PulseGrid retains its spelling and italics.",
+        "lastMessage": "id-42fd924fb3f3bae2459e8242a3a4ecb534702cc80ddf0210c853f422bdbc3552",
         "errors": []
       },
       "wraithVerify": null,
@@ -785,33 +785,39 @@
         "source": [
           {
             "id": "cue:1",
-            "text": "Good morning everyone."
+            "text": "id-eb2f43006e7e696d8b47139a9f8760fc6ae4d08afb8849849d9a82be833f01d2"
           },
           {
             "id": "cue:2",
-            "text": "PulseGrid tracks conversion without cookies."
+            "text": "id-d97d23303c70e149153672e07654e24fcea7f9c68fba03fe2f999c6125c53dda"
           },
           {
             "id": "cue:3",
-            "text": "Questions? Drop them in the chat below."
+            "text": "id-8ea61262d387ab238ba49c01b364490df6b1b678b87fba3e7da43818be39665b"
           }
         ],
         "wraith": [
           {
             "id": "cue:1",
-            "text": "Buenos días a todos."
+            "text": "id-094eb54da854c9e6dfced2be17d6fbc882c19591bae2c722fe4b968cb0b46168"
           },
           {
             "id": "cue:2",
-            "text": "PulseGrid mide conversiones sin cookies."
+            "text": "id-e34522f1e9372c43af32498f25e02c5325d324a2bb5bf12c83c357bc3dc0670b"
           },
           {
             "id": "cue:3",
-            "text": "¿Preguntas? Déjenlas en el chat de abajo."
+            "text": "id-e96c87e396a8eba00436639ba297e33b319b7e24a8f2bd9574a42aa77d877a97"
           }
         ],
         "deepl": []
       }
     }
-  ]
+  ],
+  "_provenance": {
+    "sources": [
+      "https://github.com/Colton-Cogg-1999/WraithMCP/tree/900226854ab4f57b63d06c2843869ff930e30a66/eval/docx"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
+  }
 }

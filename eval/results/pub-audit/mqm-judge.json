@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-11-27T16:36:07.699Z",
+  "updatedAt": "id-24afe4b9f45b0eff5ff3c24602182c8a5e709d10e2882e3ba72365526b25a632",
   "judgedRuns": {
     "nextjs-commerce::de": {
       "appId": "nextjs-commerce",
       "locale": "de",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.8509,
       "summaryByArm": {
         "NMT": {
@@ -66,9 +66,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'Öffnen' is the verb 'to open'. The badge needs the adjective state 'Geöffnet' (store is open)."
+                "note": "id-de1eabac3b045681984b6e92b2a0721c4c0ad1dbf27b52e48936035d274049c0"
               }
             ]
           },
@@ -180,9 +180,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'Beitrag' is the noun 'a post'. The button needs an imperative verb such as 'Senden' or 'Veröffentlichen'."
+                "note": "id-9c208d10306843652080c04497f0bdcc33e0876a1a156943dfa5dd28ea58c9c2"
               }
             ]
           },
@@ -238,9 +238,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'Bestellung' means a purchase order. The context is sort order, which is 'Sortierung' or 'Reihenfolge'."
+                "note": "id-4e66d5038088d1b77302484476042dfa8d6a02b0d8c06c726a59dde30a142e1e"
               }
             ]
           },
@@ -326,9 +326,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'Schließen' is the verb 'to close'. The badge means geographically nearby, so it should be 'In der Nähe'."
+                "note": "id-fbbf070473ef7ee20677df3b3cff47b661b08c398b26f3c39359882bfc3f7533"
               }
             ]
           },
@@ -378,9 +378,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "major",
-                "note": "Adds the unit 'GB', which is not in the source. If the UI already renders the amount, the unit will appear twice."
+                "note": "id-015f1a187e608b4424807af1837b26473e93a375b8b71950b7e775523d02c6c7"
               }
             ]
           },
@@ -390,9 +390,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'Kostenlos' means free of charge. Available storage space should be 'frei'."
+                "note": "id-67b873b4c6374a8d1239773d4f8e7ee684b4d1d293d698c93757189accfaa787"
               }
             ]
           },
@@ -408,9 +408,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "capitalization",
+                "type": "id-27ff39766121a56e0a44b99cdc7adb09a0dfd22a052123e152d8306d3aed91f9",
                 "severity": "minor",
-                "note": "Lowercase 'frei' is inconsistent with standalone tag casing."
+                "note": "id-117fcf44000b5f2d2dc71e138f34d0cf4fad77084cffcbc398379e03c97613bd"
               }
             ]
           },
@@ -420,9 +420,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "major",
-                "note": "Adds the unit 'GB', which is not in the source. If the UI already renders the amount, the unit will appear twice."
+                "note": "id-015f1a187e608b4424807af1837b26473e93a375b8b71950b7e775523d02c6c7"
               }
             ]
           }
@@ -432,7 +432,7 @@
     "nextjs-commerce::zh-Hans": {
       "appId": "nextjs-commerce",
       "locale": "zh-Hans",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.799,
       "summaryByArm": {
         "NMT": {
@@ -494,9 +494,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'打开' is the verb 'to open'. The context needs the store-status adjective, which is '营业中'."
+                "note": "id-318351929c9224b08109918b20a9cfe331942f6a187cec62a7138f247756942a"
               }
             ]
           },
@@ -608,9 +608,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'帖子' is the noun 'a post'. The button needs the imperative verb '发布'."
+                "note": "id-a9d68bef5d5e9646028e8e5efe00dcbe1888a5dd26be9686dc6587bd7055b8e7"
               }
             ]
           },
@@ -666,9 +666,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'订单' means a purchase order. The sort toolbar needs the sort-sequence sense, '排序'."
+                "note": "id-556a015dba1bc93113a87f7404207a2082f424b3e06117dc99a88cb276115c11"
               }
             ]
           },
@@ -754,9 +754,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'关闭' is the verb 'to close'. The context needs the proximity adjective, '附近'."
+                "note": "id-3e1bab16f7546d6edc6e3daea7b4da605c7f890854b1ab2c25aa6308daedd655"
               }
             ]
           },
@@ -806,9 +806,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "major",
-                "note": "Adds the unit 'GB', which is not in the source string. If the component already renders the amount and unit, the UI will show a duplicate or wrong unit."
+                "note": "id-c7eab8f14f794a0a0778616950a9c715ffd145109b278a9b760e0e27bb85e136"
               }
             ]
           },
@@ -818,9 +818,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'免费' means free of charge. The storage context needs available space, '可用'."
+                "note": "id-eece49d24756b7e17dbb341090ee83e018b0bc2a13ac0e842245529bebc79054"
               }
             ]
           },
@@ -836,9 +836,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "major",
-                "note": "Adds the unit 'GB', which is not in the source string. If the component already renders the amount and unit, the UI will show a duplicate or wrong unit."
+                "note": "id-c7eab8f14f794a0a0778616950a9c715ffd145109b278a9b760e0e27bb85e136"
               }
             ]
           },
@@ -848,9 +848,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "major",
-                "note": "Adds the unit 'GB', which is not in the source string. If the component already renders the amount and unit, the UI will show a duplicate or wrong unit."
+                "note": "id-c7eab8f14f794a0a0778616950a9c715ffd145109b278a9b760e0e27bb85e136"
               }
             ]
           }
@@ -860,7 +860,7 @@
     "nextjs-commerce::es-MX": {
       "appId": "nextjs-commerce",
       "locale": "es-MX",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.8416,
       "summaryByArm": {
         "NMT": {
@@ -922,9 +922,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "critical",
-                "note": "'Abrir' is the verb (to open a file). The badge needs the adjective meaning the store is open for business."
+                "note": "id-a9c412a2e1fe0562a51d93e2a1247e74a8f482d871085f676eb8d197077508e0"
               }
             ]
           },
@@ -1036,9 +1036,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "critical",
-                "note": "'Publicación' is the noun. The submit button needs the verb 'Publicar'."
+                "note": "id-84ba1db33f842cc1a3395aa1ba91066de28a71b85110d988e380333fb3c8d9f3"
               }
             ]
           },
@@ -1094,9 +1094,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "critical",
-                "note": "'Pedido' means a purchase order. A sort toolbar needs 'Orden' (sort sequence)."
+                "note": "id-efdb89b458cd8735d416396db4799712592319e2e26a92c861ac8a87537e0511"
               }
             ]
           },
@@ -1182,9 +1182,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "critical",
-                "note": "'Cerrar' is the verb 'to close'. The badge means nearby, so it needs 'Cerca'."
+                "note": "id-49daac3f5629fab4fc1ee7e86245341313f08740feac3e5c6097d67a4f72bbbb"
               }
             ]
           },
@@ -1234,9 +1234,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "major",
-                "note": "Adds the unit 'GB', which is not in the source. The UI may show the unit twice if it already renders the value (e.g. '12 GB GB sin usar')."
+                "note": "id-3f9e7a0e1e12065b2aa3d4bde56dc9ddc7d21cac801e4e49f48f950dd49be9c5"
               }
             ]
           },
@@ -1246,9 +1246,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "critical",
-                "note": "'Gratis' means free of charge. The context is unused or available storage."
+                "note": "id-90dc988a3fc5bc764c212343644378cd149d8138cdb1df87252094e7d95a98e0"
               }
             ]
           },
@@ -1264,9 +1264,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "major",
-                "note": "Adds the unit 'GB', which is not in the source. The unit may be duplicated or wrong if the quota is shown in another unit."
+                "note": "id-7096fba92ddbf7678f1f93df7ac9ab000a94da6c5429b716dafcc23e46b9a6e6"
               }
             ]
           },
@@ -1276,9 +1276,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "major",
-                "note": "Adds the unit 'GB', which is not in the source. The unit may be duplicated in the rendered UI."
+                "note": "id-97d99a79b633acc1a81a90b435dd844df55a1731eebf25f92a1b80d23bffc927"
               }
             ]
           }
@@ -1288,7 +1288,7 @@
     "nextjs-commerce::ar": {
       "appId": "nextjs-commerce",
       "locale": "ar",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.8979,
       "summaryByArm": {
         "NMT": {
@@ -1350,9 +1350,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'فتح' is the verbal noun 'opening/to open'; the badge needs the adjective 'مفتوح' (store is open)."
+                "note": "id-167a4c2c47c5e5d49a5a2cd1aa8eab2964bfe343086ed155554c7a7fe5e96979"
               }
             ]
           },
@@ -1464,9 +1464,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'منشور' is the noun 'a post'; the button needs the action 'نشر' (publish)."
+                "note": "id-99e86f15aa40fe67ad490a8d5415595d7ab5e4212c65b542740743088055694e"
               }
             ]
           },
@@ -1522,9 +1522,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "mistranslation",
+                "type": "id-29a584c9dd5c29759f9759f91ee82652f2eb38c3b64d2c847341dd57068d753b",
                 "severity": "critical",
-                "note": "'الطلب' means a purchase order; the sort toolbar needs 'الترتيب' (sort order)."
+                "note": "id-626784bd658a066b0926600875e6e3f14a8875b62d0264b1303e3eb1a5a5cf20"
               }
             ]
           },
@@ -1610,9 +1610,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "mistranslation",
+                "type": "id-29a584c9dd5c29759f9759f91ee82652f2eb38c3b64d2c847341dd57068d753b",
                 "severity": "critical",
-                "note": "'إغلاق' means 'closing/close (action)'; the badge means geographically nearby ('قريب')."
+                "note": "id-bca954aac115767f5dfedb5dfefc15b51010b024ff33895e5d401b8d874133d5"
               }
             ]
           },
@@ -1662,9 +1662,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "major",
-                "note": "Adds 'GB of space' not in the source; likely duplicates the unit the UI renders separately."
+                "note": "id-955891c02ba2e54dcd49ffcaf72edfd21ac959d3109855391dcfb5979911b880"
               }
             ]
           },
@@ -1674,9 +1674,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "mistranslation",
+                "type": "id-29a584c9dd5c29759f9759f91ee82652f2eb38c3b64d2c847341dd57068d753b",
                 "severity": "critical",
-                "note": "'مجاني' means free of charge; the context is available storage space."
+                "note": "id-3ec26b7ed35d35d7a9e6fe8fb7c9a19d3ab4c9e294ddfc5dfde1aeb9f38c22bc"
               }
             ]
           },
@@ -1686,9 +1686,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "minor",
-                "note": "Adds 'space' (مساحة); acceptable, but longer than the source tag."
+                "note": "id-6f24d94b5f7b2757f7b52fefaa244c864da416cedac358511e9b8691415461fd"
               }
             ]
           },
@@ -1698,9 +1698,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "addition",
+                "type": "id-77f930e4b1a527037bb9daf4dd0546e592166c78f229211635ec5387afe52d8c",
                 "severity": "major",
-                "note": "Adds the 'GB' unit not in the source; risks duplicating the unit the UI renders."
+                "note": "id-478c9d3fdd78ace29150ee4df86f232c5a562f370bdf4b2c663ab301955650b0"
               }
             ]
           },
@@ -1716,7 +1716,7 @@
     "oss-android-fossify::de": {
       "appId": "oss-android-fossify",
       "locale": "de",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.1826,
       "summaryByArm": {
         "NMT": {
@@ -1778,9 +1778,9 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "terminology",
+                "type": "id-349b7b80691002472a10ac1bc7ac3db1607a04f563cf2333f4a8546b0a82dc94",
                 "severity": "minor",
-                "note": "'Ereignis' is less idiomatic than 'Termin' for calendar events in German calendar apps"
+                "note": "id-9ae369aaa20fe9b72ac288a24f2618294e314bb339251b9fbc1fb7b2837051ac"
               }
             ]
           },
@@ -1802,9 +1802,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "punctuation",
+                "type": "id-03ebc3b2e4b397f2eaa531f048878a47f714e04ae811185d71a0ae947279f68d",
                 "severity": "minor",
-                "note": "Adds a trailing period that the source does not have"
+                "note": "id-14ecb0662dd28ca58028679a0274882c0fda79c136f895fd653a7816dc74cbac"
               }
             ]
           },
@@ -1814,9 +1814,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "punctuation",
+                "type": "id-03ebc3b2e4b397f2eaa531f048878a47f714e04ae811185d71a0ae947279f68d",
                 "severity": "minor",
-                "note": "Adds a trailing period that the source does not have"
+                "note": "id-14ecb0662dd28ca58028679a0274882c0fda79c136f895fd653a7816dc74cbac"
               }
             ]
           }
@@ -1930,9 +1930,9 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "consistency",
+                "type": "id-0d00a53b5550a5f409891471880956f3a4b060c31b7a73c15149e051e5c24ce5",
                 "severity": "minor",
-                "note": "'Wochenübersicht' (overview) is inconsistent with the sibling '-ansicht' view names (Tages-/Monats-/Jahresansicht)"
+                "note": "id-4a16bd9cc50624712d1e17f2b65e7539bec4a21a1099f814769096a225f450ed"
               }
             ]
           },
@@ -2018,9 +2018,9 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "consistency",
+                "type": "id-0d00a53b5550a5f409891471880956f3a4b060c31b7a73c15149e051e5c24ce5",
                 "severity": "minor",
-                "note": "'Jahresübersicht' (overview) is inconsistent with the sibling '-ansicht' view names"
+                "note": "id-85d3455623428f03906b7e0c60e7dd800aa55a2758acbaf1293ba3cce8a744df"
               }
             ]
           }
@@ -2076,9 +2076,9 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'Veranstaltung' means a public event or function; a calendar entry is a 'Termin'"
+                "note": "id-73c76c37c6cb54bfcb8a87a323ca934daf2ba861cc3599b9d59746211e97b7c6"
               }
             ]
           },
@@ -2108,14 +2108,14 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "mistranslation",
+                "type": "id-29a584c9dd5c29759f9759f91ee82652f2eb38c3b64d2c847341dd57068d753b",
                 "severity": "major",
-                "note": "'finden derzeit ... statt' (currently taking place) changes the meaning from 'upcoming' to 'happening now'"
+                "note": "id-06d5c41258730312f4aec9c20ab8d8e8e349ab4ba2bb9d83994521685beb36aa"
               },
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "'Veranstaltungen' (public events) is the wrong sense; a calendar entry is a 'Termin'"
+                "note": "id-a72346ca610afa5b9ae2366763b849598dc6444fa00862092aa0de5f371b9541"
               }
             ]
           },
@@ -2143,7 +2143,7 @@
     "oss-android-fossify::zh-Hans": {
       "appId": "oss-android-fossify",
       "locale": "zh-Hans",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.1851,
       "summaryByArm": {
         "NMT": {
@@ -2205,9 +2205,9 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "terminology",
+                "type": "id-349b7b80691002472a10ac1bc7ac3db1607a04f563cf2333f4a8546b0a82dc94",
                 "severity": "minor",
-                "note": "'事件' is a literal rendering; Chinese calendar UIs normally use '日程' (or '活动') for a calendar event"
+                "note": "id-b3ff0db2777f9436cd16ea7b564224978a67fd50ed290a4f28dbc47128d90199"
               }
             ]
           },
@@ -2319,9 +2319,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "style",
+                "type": "id-cb86eb2d914d37df6857c3cfe4827b5f770b01a86578120618b0b21572160be8",
                 "severity": "minor",
-                "note": "'每日视图' is less idiomatic than the standard '日视图'; doesn't match the 周视图/月视图/年视图 series"
+                "note": "id-4dadc539f53d58abf9b71c0c7ede6d3098d36c36e3b66ea05c895b4ae5295feb"
               }
             ]
           },
@@ -2377,9 +2377,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "style",
+                "type": "id-cb86eb2d914d37df6857c3cfe4827b5f770b01a86578120618b0b21572160be8",
                 "severity": "minor",
-                "note": "'按月视图' is awkward; standard calendar term is '月视图', consistent with sibling view labels"
+                "note": "id-eb80bb4a32c571a8f7053368cb10c1017e6afff9b17a4a967db1b1be7fa8c539"
               }
             ]
           },
@@ -2439,9 +2439,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "consistency",
+                "type": "id-0d00a53b5550a5f409891471880956f3a4b060c31b7a73c15149e051e5c24ce5",
                 "severity": "minor",
-                "note": "'年度视图' breaks the 日/周/月/年视图 naming series; '年度' leans toward fiscal/annual-report sense"
+                "note": "id-3fa47cd88b2f4b1de3ef52ea956ae6d6a1c55643f7a8f93e477750f331ccfd73"
               }
             ]
           }
@@ -2497,14 +2497,14 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "terminology",
+                "type": "id-349b7b80691002472a10ac1bc7ac3db1607a04f563cf2333f4a8546b0a82dc94",
                 "severity": "minor",
-                "note": "'事件' rather than calendar-standard '日程'; inconsistent with other strings"
+                "note": "id-2699d3395b328a498cdccd06d15cf44a7f74a9c9d1b29ecf0eaf93631d3adf49"
               },
               {
-                "type": "style",
+                "type": "id-cb86eb2d914d37df6857c3cfe4827b5f770b01a86578120618b0b21572160be8",
                 "severity": "minor",
-                "note": "'简单的…' with 的 is wordy for a view-option label"
+                "note": "id-8b19231d0fdf190e2afbb654d8db949aaf9d4171df21c6fd98c648edce5c50d8"
               }
             ]
           },
@@ -2534,9 +2534,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "minor",
-                "note": "'即将举行的活动' reads as hosted gatherings/activities rather than personal calendar entries ('日程')"
+                "note": "id-8c89406fdf736b565af5d4327a23d016c893390cdf9f41db0de9ee90ca35a4f2"
               }
             ]
           },
@@ -2564,7 +2564,7 @@
     "oss-android-fossify::es-MX": {
       "appId": "oss-android-fossify",
       "locale": "es-MX",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.1697,
       "summaryByArm": {
         "NMT": {
@@ -2626,9 +2626,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "locale_convention",
+                "type": "id-47bc8f4ee3a830e504678adf7a6cdc1ae6fdf692fcbf118539e6d99d8cc14c4d",
                 "severity": "minor",
-                "note": "'Se ha producido' sounds more like Spain Spanish; es-MX more commonly uses 'Se produjo' / 'Ocurrió', and the phrasing is wordier than needed for a short error message"
+                "note": "id-7fea74319f69c12a813c57bac1730f085f38ed575f80c8c4fd7912d77d3c01da"
               }
             ]
           },
@@ -2950,7 +2950,7 @@
     "oss-android-fossify::ar": {
       "appId": "oss-android-fossify",
       "locale": "ar",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.1835,
       "summaryByArm": {
         "NMT": {
@@ -3012,9 +3012,9 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "Uses 'العنصر' (item) for 'event'. This is a calendar app, so it should be 'الحدث'."
+                "note": "id-476faad3f8164ddea58a343ef04628075e6a1fc632af70227922bccabc195042"
               }
             ]
           },
@@ -3152,9 +3152,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "consistency",
+                "type": "id-0d00a53b5550a5f409891471880956f3a4b060c31b7a73c15149e051e5c24ce5",
                 "severity": "minor",
-                "note": "Uses the indefinite 'عرض أسبوعي', but the sibling view labels use the definite form 'العرض ...'."
+                "note": "id-0c52568ad399adb0e1658cb4e8a7008002f9d2e6cb281929fabe2ffbb1aa6288"
               }
             ]
           },
@@ -3240,9 +3240,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "consistency",
+                "type": "id-0d00a53b5550a5f409891471880956f3a4b060c31b7a73c15149e051e5c24ce5",
                 "severity": "minor",
-                "note": "Uses the indefinite 'عرض سنوي', but the sibling view labels use the definite form 'العرض ...'."
+                "note": "id-64f607da88df0d0c3ad21952b4ff439b47e3c364c1b0d88142a22f0ac2468ed3"
               }
             ]
           }
@@ -3260,9 +3260,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "accuracy",
+                "type": "id-5879092f86c5e019a15c84f6e0fbaec3d7d92c18976c93646ae0b010de1146f3",
                 "severity": "minor",
-                "note": "'عرض الشهر وتفاصيل اليوم' adds 'details' and moves away from the parallel 'Monthly and daily view' label. It is still understandable."
+                "note": "id-24136be534a9dbf3919f4c15365e829d76e215f2da7a6caa52b71d7fe0ad05aa"
               }
             ]
           },
@@ -3272,9 +3272,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "accuracy",
+                "type": "id-5879092f86c5e019a15c84f6e0fbaec3d7d92c18976c93646ae0b010de1146f3",
                 "severity": "minor",
-                "note": "'عرض الشهر وتفاصيل اليوم' adds 'details' and moves away from the parallel 'Monthly and daily view' label. It is still understandable."
+                "note": "id-24136be534a9dbf3919f4c15365e829d76e215f2da7a6caa52b71d7fe0ad05aa"
               }
             ]
           },
@@ -3336,9 +3336,9 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "terminology",
+                "type": "id-349b7b80691002472a10ac1bc7ac3db1607a04f563cf2333f4a8546b0a82dc94",
                 "severity": "minor",
-                "note": "'فعاليات' means public events or happenings. The app uses 'أحداث' for calendar entries everywhere else."
+                "note": "id-a8bd4581c74a9a854d2da35a723194fde1625ff377b8e9d301d09119cb0b2047"
               }
             ]
           },
@@ -3366,7 +3366,7 @@
     "oss-ios-icecubes::de": {
       "appId": "oss-ios-icecubes",
       "locale": "de",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.2363,
       "summaryByArm": {
         "NMT": {
@@ -3421,16 +3421,16 @@
         }
       },
       "rawUnblindedSample": {
-        "#%@": {
+        "id-fb2265b8c90f86327ef8b2c83c09714ab78b32df009f05ec8096cffc1daf5e73": {
           "NMT": {
             "score": 95,
             "contextMissed": true,
             "terminologyError": false,
             "errors": [
               {
-                "type": "format_string",
+                "type": "id-f11dd515a9ab99de1d27f4b15386019e3b816149639f096fe1583540121f5d44",
                 "severity": "major",
-                "note": "Inserted a space between '#' and the placeholder. The hashtag now renders as '# tag' instead of '#tag'."
+                "note": "id-730b0a003d28bb6dc94ea8a92f221171835b0e80606d27b784e76f0b5fe4826f"
               }
             ]
           },
@@ -3459,7 +3459,7 @@
             "errors": []
           }
         },
-        "%@": {
+        "id-ee17b0047b7589b9069938d8417376f794a6d345a5f001b3b6fd12eea53343b6": {
           "B0": {
             "score": 100,
             "contextMissed": false,
@@ -3491,7 +3491,7 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.tags.field.warning.search-results.already-selected": {
+        "id-b4b68bb6b164bb7bdb58a3201aa02cedebf678c939e5b6acf38ab47e8e5fbb03": {
           "A0": {
             "score": 100,
             "contextMissed": false,
@@ -3523,7 +3523,7 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.title.field.warning.already-exists": {
+        "id-e4fc9939d88a787bbf55c68c8270998e9b5341797b737150866af5687b08add6": {
           "W-pre": {
             "score": 100,
             "contextMissed": false,
@@ -3555,7 +3555,7 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.title.field.warning.invalid-sfsymbol-name": {
+        "id-a20014a99a360e0877a72337c88374f3a31914ec9b78fce6c76fec28f0fc2b4c": {
           "W-post": {
             "score": 100,
             "contextMissed": false,
@@ -3568,9 +3568,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "style",
+                "type": "id-cb86eb2d914d37df6857c3cfe4827b5f770b01a86578120618b0b21572160be8",
                 "severity": "minor",
-                "note": "Word-for-word phrasing, and 'SFSymbol' should be written as Apple's 'SF Symbol'."
+                "note": "id-f33c4998bc810cfed7f59e19abcf8147bd0b8f43c1800ecb01c8547f223d076d"
               }
             ]
           },
@@ -3593,16 +3593,16 @@
             "errors": []
           }
         },
-        "%@ was posted on Mastodon": {
+        "id-6910b045404b43f9af6c457bcb2d29f567bac61fc6a79437b37e61188409dc34": {
           "NMT": {
             "score": 99,
             "contextMissed": false,
             "terminologyError": false,
             "errors": [
               {
-                "type": "register",
+                "type": "id-87780fa5de684e87cb92b279f0bc07b14f572851e73b8943a097c1770a5f38e6",
                 "severity": "minor",
-                "note": "'gepostet' is a colloquial anglicism. 'veröffentlicht' is the more standard choice."
+                "note": "id-a30cb5e2c7ec02aedd5e13384267d2c5ec967e3164507e7e60f16c7165ab382b"
               }
             ]
           },
@@ -3624,9 +3624,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "punctuation",
+                "type": "id-03ebc3b2e4b397f2eaa531f048878a47f714e04ae811185d71a0ae947279f68d",
                 "severity": "minor",
-                "note": "Adds a final period that is not in the source."
+                "note": "id-7cc5730f85985fdbcbb11c054ad6ae8188770816a2b42ce9a515e9ff735cc63b"
               }
             ]
           },
@@ -3636,46 +3636,20 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "punctuation",
+                "type": "id-03ebc3b2e4b397f2eaa531f048878a47f714e04ae811185d71a0ae947279f68d",
                 "severity": "minor",
-                "note": "Adds a final period that is not in the source."
+                "note": "id-7cc5730f85985fdbcbb11c054ad6ae8188770816a2b42ce9a515e9ff735cc63b"
               }
             ]
           }
         },
-        "%@© 2024 Thomas Ricouard": {
+        "id-d851ab02c824036374cd67950ab972fe08b87d8ced673e481bc1cc55482c58ed": {
           "B0": {
             "score": 100,
             "contextMissed": false,
             "terminologyError": false,
             "errors": []
           },
-          "A0": {
-            "score": 100,
-            "contextMissed": false,
-            "terminologyError": false,
-            "errors": []
-          },
-          "W-pre": {
-            "score": 100,
-            "contextMissed": false,
-            "terminologyError": false,
-            "errors": []
-          },
-          "W-post": {
-            "score": 100,
-            "contextMissed": false,
-            "terminologyError": false,
-            "errors": []
-          },
-          "NMT": {
-            "score": 100,
-            "contextMissed": false,
-            "terminologyError": false,
-            "errors": []
-          }
-        },
-        "%lld. ": {
           "A0": {
             "score": 100,
             "contextMissed": false,
@@ -3699,6 +3673,32 @@
             "contextMissed": false,
             "terminologyError": false,
             "errors": []
+          }
+        },
+        "id-b81e5b82a076b48ee329a669132e28b63b8ce292dd6c9e11242d5e479d63c8b2": {
+          "A0": {
+            "score": 100,
+            "contextMissed": false,
+            "terminologyError": false,
+            "errors": []
+          },
+          "W-pre": {
+            "score": 100,
+            "contextMissed": false,
+            "terminologyError": false,
+            "errors": []
+          },
+          "W-post": {
+            "score": 100,
+            "contextMissed": false,
+            "terminologyError": false,
+            "errors": []
+          },
+          "NMT": {
+            "score": 100,
+            "contextMissed": false,
+            "terminologyError": false,
+            "errors": []
           },
           "B0": {
             "score": 100,
@@ -3707,7 +3707,7 @@
             "errors": []
           }
         },
-        "  ⸱  ": {
+        "id-ec74f2d73524d4064930fd48a1f3ac826759c2d8a5126d5d95626a38ebdfe4b0": {
           "W-pre": {
             "score": 100,
             "contextMissed": false,
@@ -3776,7 +3776,7 @@
     "oss-ios-icecubes::zh-Hans": {
       "appId": "oss-ios-icecubes",
       "locale": "zh-Hans",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.2411,
       "summaryByArm": {
         "NMT": {
@@ -3831,7 +3831,7 @@
         }
       },
       "rawUnblindedSample": {
-        "#%@": {
+        "id-fb2265b8c90f86327ef8b2c83c09714ab78b32df009f05ec8096cffc1daf5e73": {
           "NMT": {
             "score": 100,
             "contextMissed": false,
@@ -3863,7 +3863,7 @@
             "errors": []
           }
         },
-        "%@": {
+        "id-ee17b0047b7589b9069938d8417376f794a6d345a5f001b3b6fd12eea53343b6": {
           "B0": {
             "score": 100,
             "contextMissed": false,
@@ -3895,7 +3895,7 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.tags.field.warning.search-results.already-selected": {
+        "id-b4b68bb6b164bb7bdb58a3201aa02cedebf678c939e5b6acf38ab47e8e5fbb03": {
           "A0": {
             "score": 100,
             "contextMissed": false,
@@ -3908,9 +3908,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "Adds '图标' (icon), but %@ here is a tag from the tag search results, not an icon."
+                "note": "id-b8e10ceb50d9c0d2b2fffc16a538d5904d2a9af4d7110663287c355b9252cd75"
               }
             ]
           },
@@ -3920,9 +3920,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "Adds '图标' (icon), but %@ here is a tag from the tag search results, not an icon."
+                "note": "id-b8e10ceb50d9c0d2b2fffc16a538d5904d2a9af4d7110663287c355b9252cd75"
               }
             ]
           },
@@ -3939,7 +3939,7 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.title.field.warning.already-exists": {
+        "id-e4fc9939d88a787bbf55c68c8270998e9b5341797b737150866af5687b08add6": {
           "W-pre": {
             "score": 100,
             "contextMissed": false,
@@ -3971,7 +3971,7 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.title.field.warning.invalid-sfsymbol-name": {
+        "id-a20014a99a360e0877a72337c88374f3a31914ec9b78fce6c76fec28f0fc2b4c": {
           "W-post": {
             "score": 100,
             "contextMissed": false,
@@ -3984,9 +3984,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "fluency",
+                "type": "id-129df964b701d0b8e72fe7224cc71643cf8e000d122e72f742747708f5e3bb62",
                 "severity": "minor",
-                "note": "'是一个无效的' is a word-for-word rendering; '不是有效的' reads more naturally."
+                "note": "id-ff5c8f103967986155cf009b4fc807f6c579b8880d8abfd4c5f833162df03fa2"
               }
             ]
           },
@@ -4009,7 +4009,7 @@
             "errors": []
           }
         },
-        "%@ was posted on Mastodon": {
+        "id-6910b045404b43f9af6c457bcb2d29f567bac61fc6a79437b37e61188409dc34": {
           "NMT": {
             "score": 100,
             "contextMissed": false,
@@ -4034,9 +4034,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "accuracy",
+                "type": "id-5879092f86c5e019a15c84f6e0fbaec3d7d92c18976c93646ae0b010de1146f3",
                 "severity": "minor",
-                "note": "Changes the passive '%@ was posted' to an active form with an implied subject ('[someone] posted %@'), which shifts who did the posting."
+                "note": "id-32de84dbfcfa1fc26b20d91e0598d10c53b8b44e146d9d3c2a53c9236f1ae993"
               }
             ]
           },
@@ -4046,14 +4046,14 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "accuracy",
+                "type": "id-5879092f86c5e019a15c84f6e0fbaec3d7d92c18976c93646ae0b010de1146f3",
                 "severity": "minor",
-                "note": "Changes the passive '%@ was posted' to an active form with an implied subject ('[someone] posted %@'), which shifts who did the posting."
+                "note": "id-32de84dbfcfa1fc26b20d91e0598d10c53b8b44e146d9d3c2a53c9236f1ae993"
               }
             ]
           }
         },
-        "%@© 2024 Thomas Ricouard": {
+        "id-d851ab02c824036374cd67950ab972fe08b87d8ced673e481bc1cc55482c58ed": {
           "B0": {
             "score": 100,
             "contextMissed": false,
@@ -4084,14 +4084,14 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "mistranslation",
+                "type": "id-29a584c9dd5c29759f9759f91ee82652f2eb38c3b64d2c847341dd57068d753b",
                 "severity": "major",
-                "note": "Transliterates the copyright holder's name. Personal names in copyright notices should stay unchanged."
+                "note": "id-a2ec7efdbf081f15ae72e37eff34b2f70f705f9139e35c38f606eb96e31cb7c2"
               }
             ]
           }
         },
-        "%lld. ": {
+        "id-b81e5b82a076b48ee329a669132e28b63b8ce292dd6c9e11242d5e479d63c8b2": {
           "A0": {
             "score": 100,
             "contextMissed": false,
@@ -4104,9 +4104,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "formatting",
+                "type": "id-6c7aa935c55c672456d9cb69d2f308d6b3524681beb3f3c86065cf7371531827",
                 "severity": "minor",
-                "note": "Replaces '. ' with '、' and drops the trailing space. This is acceptable in Chinese but changes the list format the UI expects."
+                "note": "id-3b174e5e448ea45e0b4d676f1fa39707e1628fd53198e3da626bb8b20960ee67"
               }
             ]
           },
@@ -4116,9 +4116,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "formatting",
+                "type": "id-6c7aa935c55c672456d9cb69d2f308d6b3524681beb3f3c86065cf7371531827",
                 "severity": "minor",
-                "note": "Replaces '. ' with '、' and drops the trailing space. This is acceptable in Chinese but changes the list format the UI expects."
+                "note": "id-3b174e5e448ea45e0b4d676f1fa39707e1628fd53198e3da626bb8b20960ee67"
               }
             ]
           },
@@ -4135,7 +4135,7 @@
             "errors": []
           }
         },
-        "  ⸱  ": {
+        "id-ec74f2d73524d4064930fd48a1f3ac826759c2d8a5126d5d95626a38ebdfe4b0": {
           "W-pre": {
             "score": 100,
             "contextMissed": false,
@@ -4204,7 +4204,7 @@
     "oss-ios-icecubes::es-MX": {
       "appId": "oss-ios-icecubes",
       "locale": "es-MX",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.2299,
       "summaryByArm": {
         "NMT": {
@@ -4259,7 +4259,7 @@
         }
       },
       "rawUnblindedSample": {
-        "#%@": {
+        "id-fb2265b8c90f86327ef8b2c83c09714ab78b32df009f05ec8096cffc1daf5e73": {
           "NMT": {
             "score": 100,
             "contextMissed": false,
@@ -4291,7 +4291,7 @@
             "errors": []
           }
         },
-        "%@": {
+        "id-ee17b0047b7589b9069938d8417376f794a6d345a5f001b3b6fd12eea53343b6": {
           "B0": {
             "score": 100,
             "contextMissed": false,
@@ -4323,16 +4323,16 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.tags.field.warning.search-results.already-selected": {
+        "id-b4b68bb6b164bb7bdb58a3201aa02cedebf678c939e5b6acf38ab47e8e5fbb03": {
           "A0": {
             "score": 99,
             "contextMissed": false,
             "terminologyError": false,
             "errors": [
               {
-                "type": "register",
+                "type": "id-87780fa5de684e87cb92b279f0bc07b14f572851e73b8943a097c1770a5f38e6",
                 "severity": "minor",
-                "note": "Turns a neutral status message into one about the user ('Ya seleccionaste'). Still correct, but less neutral than the source."
+                "note": "id-21ccc2487d4e2bcaa49d0db08fe0097d4e523b86052c5eb3eac8a091e61259c7"
               }
             ]
           },
@@ -4342,9 +4342,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "%@ here is a hashtag in the tag-group tags field, not a symbol. 'El símbolo' gets the context wrong."
+                "note": "id-10c13fb6aa8c421a2a089d0be6499e8dd93d9b5788498d4c4ad8cb64fbcf5614"
               }
             ]
           },
@@ -4354,9 +4354,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "%@ here is a hashtag in the tag-group tags field, not a symbol. 'El símbolo' gets the context wrong."
+                "note": "id-10c13fb6aa8c421a2a089d0be6499e8dd93d9b5788498d4c4ad8cb64fbcf5614"
               }
             ]
           },
@@ -4372,14 +4372,14 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "register",
+                "type": "id-87780fa5de684e87cb92b279f0bc07b14f572851e73b8943a097c1770a5f38e6",
                 "severity": "minor",
-                "note": "Turns a neutral status message into one about the user ('Ya seleccionaste'). Still correct, but less neutral than the source."
+                "note": "id-21ccc2487d4e2bcaa49d0db08fe0097d4e523b86052c5eb3eac8a091e61259c7"
               }
             ]
           }
         },
-        "%@ add-tag-groups.edit.title.field.warning.already-exists": {
+        "id-e4fc9939d88a787bbf55c68c8270998e9b5341797b737150866af5687b08add6": {
           "W-pre": {
             "score": 100,
             "contextMissed": false,
@@ -4411,7 +4411,7 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.title.field.warning.invalid-sfsymbol-name": {
+        "id-a20014a99a360e0877a72337c88374f3a31914ec9b78fce6c76fec28f0fc2b4c": {
           "W-post": {
             "score": 100,
             "contextMissed": false,
@@ -4443,7 +4443,7 @@
             "errors": []
           }
         },
-        "%@ was posted on Mastodon": {
+        "id-6910b045404b43f9af6c457bcb2d29f567bac61fc6a79437b37e61188409dc34": {
           "NMT": {
             "score": 100,
             "contextMissed": false,
@@ -4475,7 +4475,7 @@
             "errors": []
           }
         },
-        "%@© 2024 Thomas Ricouard": {
+        "id-d851ab02c824036374cd67950ab972fe08b87d8ced673e481bc1cc55482c58ed": {
           "B0": {
             "score": 100,
             "contextMissed": false,
@@ -4507,7 +4507,7 @@
             "errors": []
           }
         },
-        "%lld. ": {
+        "id-b81e5b82a076b48ee329a669132e28b63b8ce292dd6c9e11242d5e479d63c8b2": {
           "A0": {
             "score": 100,
             "contextMissed": false,
@@ -4539,7 +4539,7 @@
             "errors": []
           }
         },
-        "  ⸱  ": {
+        "id-ec74f2d73524d4064930fd48a1f3ac826759c2d8a5126d5d95626a38ebdfe4b0": {
           "W-pre": {
             "score": 100,
             "contextMissed": false,
@@ -4608,7 +4608,7 @@
     "oss-ios-icecubes::ar": {
       "appId": "oss-ios-icecubes",
       "locale": "ar",
-      "judgeModel": "opus",
+      "judgeModel": "id-e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
       "judgeCostUsd": 0.249,
       "summaryByArm": {
         "NMT": {
@@ -4663,7 +4663,7 @@
         }
       },
       "rawUnblindedSample": {
-        "#%@": {
+        "id-fb2265b8c90f86327ef8b2c83c09714ab78b32df009f05ec8096cffc1daf5e73": {
           "NMT": {
             "score": 100,
             "contextMissed": false,
@@ -4695,7 +4695,7 @@
             "errors": []
           }
         },
-        "%@": {
+        "id-ee17b0047b7589b9069938d8417376f794a6d345a5f001b3b6fd12eea53343b6": {
           "B0": {
             "score": 100,
             "contextMissed": false,
@@ -4727,16 +4727,16 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.tags.field.warning.search-results.already-selected": {
+        "id-b4b68bb6b164bb7bdb58a3201aa02cedebf678c939e5b6acf38ab47e8e5fbb03": {
           "A0": {
             "score": 95,
             "contextMissed": true,
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "Adds 'الرمز' (symbol/code), but %@ is a hashtag in the tag-group search results. It should be 'الوسم' or left out."
+                "note": "id-5004ca6d1e50b24305a3fd37cb90d45c1101decb69b7df088b3cc48b465c2b53"
               }
             ]
           },
@@ -4746,9 +4746,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "Adds 'الرمز' (symbol), but %@ is a hashtag. It should be 'الوسم' or left out."
+                "note": "id-e4a6d7fa0c930859352b9e7571de9959ccd0516f3127d822da78e47a4143c8fd"
               }
             ]
           },
@@ -4758,9 +4758,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "wrong_sense",
+                "type": "id-2a47d46799177af5be7ec55c5452e71d4a2f800d1c725f087ad7d0e9a2349781",
                 "severity": "major",
-                "note": "Adds 'الرمز' (symbol), but %@ is a hashtag. It should be 'الوسم' or left out."
+                "note": "id-e4a6d7fa0c930859352b9e7571de9959ccd0516f3127d822da78e47a4143c8fd"
               }
             ]
           },
@@ -4777,7 +4777,7 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.title.field.warning.already-exists": {
+        "id-e4fc9939d88a787bbf55c68c8270998e9b5341797b737150866af5687b08add6": {
           "W-pre": {
             "score": 100,
             "contextMissed": false,
@@ -4809,7 +4809,7 @@
             "errors": []
           }
         },
-        "%@ add-tag-groups.edit.title.field.warning.invalid-sfsymbol-name": {
+        "id-a20014a99a360e0877a72337c88374f3a31914ec9b78fce6c76fec28f0fc2b4c": {
           "W-post": {
             "score": 100,
             "contextMissed": false,
@@ -4822,9 +4822,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "awkward_phrasing",
+                "type": "id-8953b1ae58f9890e71726f486316723c87da85733625757e71e60386b0267466",
                 "severity": "minor",
-                "note": "Word-for-word copy of the English 'is an invalid SFSymbol name', and the placeholder is not bidi-isolated."
+                "note": "id-30fffca83fea93c327cc2b6297895cfb0a5763fe2db9c9f3cf8c1805b85ced86"
               }
             ]
           },
@@ -4834,9 +4834,9 @@
             "terminologyError": false,
             "errors": [
               {
-                "type": "terminology",
+                "type": "id-349b7b80691002472a10ac1bc7ac3db1607a04f563cf2333f4a8546b0a82dc94",
                 "severity": "minor",
-                "note": "Shortens the product name 'SF Symbols' to 'رموز SF'."
+                "note": "id-607131d6bf15b4355116d7baddf26279ea177a91366ab37442664ccd8f2f707d"
               }
             ]
           },
@@ -4853,7 +4853,7 @@
             "errors": []
           }
         },
-        "%@ was posted on Mastodon": {
+        "id-6910b045404b43f9af6c457bcb2d29f567bac61fc6a79437b37e61188409dc34": {
           "NMT": {
             "score": 100,
             "contextMissed": false,
@@ -4866,9 +4866,9 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "dnt_violation",
+                "type": "id-e9e622d4af08a5a91f54f4c7c245e6d822843edf1496917d774553486a4928f6",
                 "severity": "critical",
-                "note": "The DNT brand 'Mastodon' is transliterated as 'ماستودون'."
+                "note": "id-6b91b62db6dbe700fae8486bde4bbac8ceb07a034df7cd71b0d03d399cadd04b"
               }
             ]
           },
@@ -4878,9 +4878,9 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "dnt_violation",
+                "type": "id-e9e622d4af08a5a91f54f4c7c245e6d822843edf1496917d774553486a4928f6",
                 "severity": "critical",
-                "note": "The DNT brand 'Mastodon' is transliterated as 'ماستودون'."
+                "note": "id-6b91b62db6dbe700fae8486bde4bbac8ceb07a034df7cd71b0d03d399cadd04b"
               }
             ]
           },
@@ -4897,7 +4897,7 @@
             "errors": []
           }
         },
-        "%@© 2024 Thomas Ricouard": {
+        "id-d851ab02c824036374cd67950ab972fe08b87d8ced673e481bc1cc55482c58ed": {
           "B0": {
             "score": 100,
             "contextMissed": false,
@@ -4928,14 +4928,14 @@
             "terminologyError": true,
             "errors": [
               {
-                "type": "proper_name_altered",
+                "type": "id-c10b2ee0c5edb3bc7c7bbdbfb17877387bc0e189a23d64a210dcac39af8fd3fe",
                 "severity": "major",
-                "note": "Transliterates the copyright holder's legal name. It should stay in Latin script."
+                "note": "id-79db8852b9828fe60def7e4018a9e5fef5a5fe48819d8e6c4cb3b3715798b9b4"
               }
             ]
           }
         },
-        "%lld. ": {
+        "id-b81e5b82a076b48ee329a669132e28b63b8ce292dd6c9e11242d5e479d63c8b2": {
           "A0": {
             "score": 100,
             "contextMissed": false,
@@ -4967,7 +4967,7 @@
             "errors": []
           }
         },
-        "  ⸱  ": {
+        "id-ec74f2d73524d4064930fd48a1f3ac826759c2d8a5126d5d95626a38ebdfe4b0": {
           "W-pre": {
             "score": 100,
             "contextMissed": false,
@@ -5033,5 +5033,12 @@
         }
       }
     }
+  },
+  "_provenance": {
+    "sources": [
+      "https://github.com/FossifyOrg/Calendar/tree/7f1e9b10f0ccf74c67d9093aa679b2449f6d9aca",
+      "https://github.com/Dimillian/IceCubesApp/tree/98098b9c4b5928f89f338203193c2bf40ab7f38c"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
   }
 }

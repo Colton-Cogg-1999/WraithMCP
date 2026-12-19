@@ -1,25 +1,25 @@
 {
   "id": "scientific-manuscript",
-  "title": "Journal of Integrated Science & Technology — Manuscript Template",
+  "title": "id-1a1dcd9e64d1645035c044958e498750075f281c20b7ff0c422a51398a23a67e",
   "targetLocale": "es-MX",
-  "sourceFile": "/home/colton/Projects/Wraith MCP/eval/corpora/real-docs/scientific-manuscript.docx",
-  "outputFile": "/home/colton/Projects/Wraith MCP/eval/results/real-world-v2/docs/translated/scientific-manuscript.wraith.es-MX.docx",
+  "sourceFile": "id-7f02f612715c1c274f4fb4bbda823e7e82e8ed9f43965a08933e6f55883eeda9",
+  "outputFile": "id-360c9188c20de9c04b10f253dfa4114b232b7cfd4bda2ff693e2641d55cc9f16",
   "segmentsTotal": 41,
   "segmentsUpdated": 37,
   "wordCount": 1334,
   "parts": [
-    "word/document.xml",
-    "word/endnotes.xml",
-    "word/footer1.xml",
-    "word/footnotes.xml",
-    "word/header1.xml"
+    "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+    "id-a617d75dc30d3616d995cf828d754d1368465049255ca9dc78e99393f2203a56",
+    "id-566625a66eec77e45914edf4c212c906367d33e9747c69faf72362efbca34c02",
+    "id-40a18bc22ea26f63f9b051ce9f4bf1a70fc99d7d58e3bcd2e0d4ec694308237b",
+    "id-206e60e7b1af3d3c3138c5da530590915ce89c3ebc92ad3d1a849e7c9c1799c3"
   ],
   "unsupportedParts": [],
   "verify": {
     "outcome": "PASS",
     "format": "docx",
-    "sourceFile": "/home/colton/Projects/Wraith MCP/eval/corpora/real-docs/scientific-manuscript.docx",
-    "targetFile": "/home/colton/Projects/Wraith MCP/eval/results/real-world-v2/docs/translated/scientific-manuscript.wraith.es-MX.docx",
+    "sourceFile": "id-7f02f612715c1c274f4fb4bbda823e7e82e8ed9f43965a08933e6f55883eeda9",
+    "targetFile": "id-360c9188c20de9c04b10f253dfa4114b232b7cfd4bda2ff693e2641d55cc9f16",
     "libreOfficeAvailable": true,
     "sourcePages": 2,
     "targetPages": 2,
@@ -28,12 +28,12 @@
   "originalPages": 2,
   "translatedPages": 2,
   "originalPngs": [
-    "scientific-manuscript-en-1.png",
-    "scientific-manuscript-en-2.png"
+    "id-dfd22b5f605017de8b3e0647e1244acaeb5654aa89442e558ab88de8039a90cb",
+    "id-ebf304ed1fa0b48ad06bf09367aae47cb335d632d6e9db90646b03cb1bb579b7"
   ],
   "translatedPngs": [
-    "scientific-manuscript-wraith-es-MX-1.png",
-    "scientific-manuscript-wraith-es-MX-2.png"
+    "id-bceef94386befe1e884ac432e5079766f3ff341404fec41469294204b7fe1891",
+    "id-50dfee86a74aa947455e8d630882f40f88c882c554c248590d72550510549970"
   ],
   "usage": {
     "modelTurns": 1,
@@ -47,249 +47,255 @@
   "segments": [
     {
       "id": "document-p1",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">J. Int. Sci. Technol. 2017, 5(1), xx-xx</g><g id=\"2\" type=\"format\">                                             </g><g id=\"3\" type=\"format\">                       </g><g id=\"4\" type=\"format\">.</g><g id=\"5\" type=\"format\">   </g><g id=\"6\" type=\"format\">Article </g><g id=\"7\" type=\"format\">.</g>",
-      "translated": "<g id=\"1\" type=\"format\">J. Int. Sci. Technol. 2017, 5(1), xx-xx</g><g id=\"2\" type=\"format\">                                             </g><g id=\"3\" type=\"format\">                       </g><g id=\"4\" type=\"format\">.</g><g id=\"5\" type=\"format\">   </g><g id=\"6\" type=\"format\">Artículo </g><g id=\"7\" type=\"format\">.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-1e86a9032c5f5d4c31c51c4946aa8f11c686540645d211292c59cfade3f6bb94",
+      "translated": "id-b9d7582d2133eac5c0824ac677a246b40d6081c4909e665d5491531bd96c3339"
     },
     {
       "id": "document-p2",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">J</g><g id=\"2\" type=\"format\">ournal of Integrated</g><x id=\"3\" type=\"break\"/><g id=\"4\" type=\"format\">Science</g><g id=\"5\" type=\"format\"> & Technology</g>",
-      "translated": "<g id=\"1\" type=\"format\">J</g><g id=\"2\" type=\"format\">ournal of Integrated</g><x id=\"3\" type=\"break\"/><g id=\"4\" type=\"format\">Science</g><g id=\"5\" type=\"format\"> & Technology</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-1bc68534676d6298be03fe89bba8b65f41f4835952a8e581f0b7dc32a8feb869",
+      "translated": "id-1bc68534676d6298be03fe89bba8b65f41f4835952a8e581f0b7dc32a8feb869"
     },
     {
       "id": "document-p3",
-      "part": "word/document.xml",
-      "source": "Title – type your manuscript title here, capitalize first alphabet and proper nouns only",
-      "translated": "Título: escriba aquí el título de su manuscrito. Use mayúscula inicial solo en la primera palabra y en los nombres propios."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-63f015cb3e2e186a4e5a59ae82700de914d8d6a99d2ee5a49b76d7211a4a740b",
+      "translated": "id-e47e21d05fec05d5687583f05026fd71d08ffe60358de4fa117efd27fe44115f"
     },
     {
       "id": "document-p4",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Author Name,</g><g id=\"2\" type=\"format\">1</g><g id=\"3\" type=\"format\"> Author Name,</g><g id=\"4\" type=\"format\">2</g><g id=\"5\" type=\"format\"> Author Name</g><g id=\"6\" type=\"format\">3*</g>",
-      "translated": "<g id=\"1\" type=\"format\">Nombre del autor,</g><g id=\"2\" type=\"format\">1</g><g id=\"3\" type=\"format\"> Nombre del autor,</g><g id=\"4\" type=\"format\">2</g><g id=\"5\" type=\"format\"> Nombre del autor</g><g id=\"6\" type=\"format\">3*</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ec17cfb34addcd673b6807e43a8c587684ad9b774632e53b41ad25fcbb07235f",
+      "translated": "id-998d776a817fd87de344265aafe695865687e709ba0547e5af6bc2f52a4ecaa5"
     },
     {
       "id": "document-p5",
-      "part": "word/document.xml",
-      "source": "Author Affiliation/Address",
-      "translated": "Adscripción institucional y dirección del autor"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-76c8aac62627aa12aedf62db78ab87df51c1faa8c2974cad5e690d73f5732cca",
+      "translated": "id-aa95e3f0fb3599899d8825c67381adb9dfdacc33036644771ec3e21de763e2ba"
     },
     {
       "id": "document-p6",
-      "part": "word/document.xml",
-      "source": "Insert your graphic for abstract in this space. To insert abstract graphic, delete this text and paste artwork/object inside the frame (do not delete the paragraph sign). Keep the size of the artwork within the size of this box. Use limited Text to the label artwork and diagrams. You can  resize the artwork to fit in this box.",
-      "translated": "Inserte aquí el resumen gráfico. Para ello, elimine este texto y pegue la ilustración o el objeto dentro del marco. Conserve la marca de párrafo. Ajuste el tamaño de la ilustración para que quepa en el recuadro. Use poco texto en los rótulos de las ilustraciones y los diagramas."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-cad963dd73cb4a192f7488ba53d8c5c72a989fd9be9af5d91c112d29a5168bb3",
+      "translated": "id-c368b56115496b31e67a3209feee95d83020add9e087eb635ebdb2c1457d58cb"
     },
     {
       "id": "document-p7",
-      "part": "word/document.xml",
-      "source": "<x id=\"1\" type=\"drawing\"/><g id=\"2\" type=\"format\">Received on: (add date of submission in DD-Month-YYYY format), Accepted and Published on:</g>",
-      "translated": "<x id=\"1\" type=\"drawing\"/><g id=\"2\" type=\"format\">Fecha de recepción: (indique la fecha de envío en formato DD-mes-AAAA). Fecha de aceptación y publicación:</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-976175e088bfcb8bd0b793e76cf359864b0300690ed3a9cfae29affab763dd66",
+      "translated": "id-dbd3c5b6aaac8acb1b3c31dca95c638fde3ea47691c3b72649fb93d7cf4f5cc2"
     },
     {
       "id": "document-p8",
-      "part": "word/document.xml",
-      "source": "ABSTRACT",
-      "translated": "RESUMEN"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-3d1626989d3e923485561f1e5bdeaa583842a399edaf8cb6df59dbc6f17848f8",
+      "translated": "id-c06d3a82731baebc97502df24b44f8604c8efcc6dc00a2a7662962b1088b082d"
     },
     {
       "id": "document-p9",
-      "part": "word/document.xml",
-      "source": "All manuscripts must be accompanied by an abstract containing no more than 100 words. The abstract should briefly state the reason for the work, the significant results, and the conclusions. A graphical artwork representing the content of paper must be provided for manuscript. ",
-      "translated": "Todo manuscrito debe acompañarse de un resumen de hasta 100 palabras. El resumen debe exponer brevemente la justificación del trabajo, los principales resultados y las conclusiones. También debe incluirse un resumen gráfico que represente el contenido del artículo. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ae39cbf56cb76f671414f46356c34460f4d9cad923776ee4108811a1f418a299",
+      "translated": "id-8094e2dc87e9b6c7a235cce4d5bfa5bc1099d8ca7a75da64aa2faf68d0412ba9"
     },
     {
       "id": "document-p10",
-      "part": "word/document.xml",
-      "source": "Keywords: Keyword_1, Keyword_2, Keyword_3, Keyword_4, Keyword_5",
-      "translated": "Palabras clave: Palabra_clave_1, Palabra_clave_2, Palabra_clave_3, Palabra_clave_4, Palabra_clave_5"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f47f84de0e1fdcde116e108e508470b88ce87bc92f44c4f4ac194857b15b7af8",
+      "translated": "id-634dec8ea935d6c245b3e3ee93990c1904e97653680139716f59238ec08efdc5"
     },
     {
       "id": "document-p11",
-      "part": "word/document.xml",
-      "source": "Introduction",
-      "translated": "Introducción"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b605350bc00209520b7cd8f546322663356ba630708f71bbf30aead6b3dd608e",
+      "translated": "id-f3d1e46c328b1b644063fa3788e6bffe9730a1b7a96347aedf1609fc49164852"
     },
     {
       "id": "document-p12",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Corresponding Author name, address</g><g id=\"2\" type=\"format\">Tel</g><x id=\"3\" type=\"break\"/><g id=\"4\" type=\"format\">: </g><g id=\"5\" type=\"format\">Email:</g><x id=\"6\" type=\"break\"/>",
-      "translated": "<g id=\"1\" type=\"format\">Nombre y dirección del autor de correspondencia. </g><g id=\"2\" type=\"format\">Tel.</g><x id=\"3\" type=\"break\"/><g id=\"4\" type=\"format\">: </g><g id=\"5\" type=\"format\">Correo electrónico:</g><x id=\"6\" type=\"break\"/>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-be12c5ed3218ceccefdc9a50bbe92ba6f5773f9dae5dffb92ea208838bac5958",
+      "translated": "id-4d61ce63b94905f74ce766823d2751e6884f1b5830fbecfdd4e97ccf2f5cba9e"
     },
     {
       "id": "document-p13",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Cite as: </g><g id=\"2\" type=\"format\">J. Int. Sci. Technol., 2017, 5(1), xx-xx.</g>",
-      "translated": "<g id=\"1\" type=\"format\">Cítese como: </g><g id=\"2\" type=\"format\">J. Int. Sci. Technol., 2017, 5(1), xx-xx.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-45dfc51b118e48753e737faac30d187de3ebc0368a94acb359df57d6c7d608d2",
+      "translated": "id-7535c25582e475932789d8f248bf1e458f92845eb34884cbc9d76e01e379d2e7"
     },
     {
       "id": "document-p14",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">©IS Publications      </g><g id=\"2\" type=\"format\">ISSN: 2321-4635</g><g id=\"3\" type=\"format\">             http://pubs.iscience.in/jist </g>",
-      "translated": "<g id=\"1\" type=\"format\">©IS Publications      </g><g id=\"2\" type=\"format\">ISSN: 2321-4635</g><g id=\"3\" type=\"format\">             http://pubs.iscience.in/jist </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-1f1faee6feb6a4244cdae314312ded543370fb1f7f1307c6bbc8e47fdd94c13b",
+      "translated": "id-1f1faee6feb6a4244cdae314312ded543370fb1f7f1307c6bbc8e47fdd94c13b"
     },
     {
       "id": "document-p15",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Text</g><g id=\"2\" type=\"format\">. Please read these instructions carefully. When you use this template, a new document containing the instruction text will be created, which you can save in your hard disk for reference. Use the styles, fonts and point sizes as defined in this template, but do not change or redefine them in any way as this will lead to unpredictable results. This template should direct you step by step guidelines to write manuscript efficiently. It should follow you in how you want to write your paper, not force you to fill in bits and pieces of text. It should allow you to type any text, copy from previous versions, or load an already existing plain text to be formatted. You will therefore find no fill-in screens; you will not need to remember shortcut keys, to use lists of styles, bother about alignment, indents, fonts and point sizes. Just a mouse-click at one of the menu options will give you the style that you want. However, it should be emphasized that the final appearance of your paper may vary to some extent from the presentation achieved in this Word® document. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Texto</g><g id=\"2\" type=\"format\">. Lea atentamente estas instrucciones. Al usar esta plantilla, se creará un documento nuevo con las instrucciones. Puede guardarlo en el disco duro para consultarlo más adelante. Use los estilos, las fuentes y los tamaños en puntos definidos en la plantilla. Modificarlos o redefinirlos puede producir resultados impredecibles. La plantilla le guía paso a paso en la redacción del manuscrito. Puede redactar el artículo en el orden que prefiera, sin tener que completar fragmentos de texto por separado. Puede escribir directamente, copiar texto de versiones anteriores o abrir un archivo de texto sin formato para darle formato. No hay formularios que llenar. Tampoco necesita memorizar métodos abreviados de teclado, consultar listas de estilos ni ajustar la alineación, las sangrías, las fuentes o los tamaños en puntos. Basta con hacer clic en la opción del menú que corresponda al estilo deseado. La presentación final del artículo puede diferir ligeramente de la que se observa en este documento de Word®. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ef0fdbf4d311fb7afca98bb5d4bf9d01afdb43391806f6d6d6a8ce82258d629d",
+      "translated": "id-9bb6e62ae43b01b9bba11a90505e16ebd7425e14d57941b6adf47c1e94fbea78"
     },
     {
       "id": "document-p16",
-      "part": "word/document.xml",
-      "source": "A template (with its file name ending on .dot, rather than on .doc) in Word® is a “mold” that formats documents based on it. If you click ‘New’ on the ‘File’ menu, what you see and open are in fact templates. To use the template you should first save it with the other templates. To do this, click on ‘New’ on the ‘File’ menu, choose the ‘General’ tab and paste the template there. To create a new document, select the template, choose the Create New Document option, and double-click on the template icon. Save the document. OR simply click to open the downloaded template and write your text at designated places in this document and save it as new document. You can use the styles for different sections as that will appear in the style area of word. ",
-      "translated": "En Word®, una plantilla es un «molde» que da formato a los documentos creados a partir de ella. Su archivo tiene la extensión .dot en lugar de .doc. Al hacer clic en «Nuevo» en el menú «Archivo», los elementos que se muestran y que puede abrir son plantillas. Para usar esta plantilla, guárdela primero con las demás. Para ello, haga clic en «Nuevo» en el menú «Archivo», seleccione la pestaña «General» y pegue allí la plantilla. Para crear un documento, seleccione la plantilla, elija la opción «Crear nuevo documento» y haga doble clic en el icono de la plantilla. Guarde el documento. También puede abrir la plantilla descargada, escribir el texto en los lugares indicados y guardar el archivo como un documento nuevo. En la galería de estilos de Word encontrará los estilos correspondientes a las distintas secciones. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ee44f6548ccd2ef3e7d1a2a6179ae5350dcda1b29b6039e6e2412b9dca317125",
+      "translated": "id-483dea233987aec113a4392a4dac06f1dc5f45e93fceffe2255a789da94df8de"
     },
     {
       "id": "document-p17",
-      "part": "word/document.xml",
-      "source": "The template formats your text by using a Word feature called ‘Styles’. Styles define the format (or appearance) of the text of the paragraph regarding letter size, indentation, line spacing, etc. Just check the Style column in MS-word program above (Home > Styles ), clicking on respective style formats the text of selection. If you’re not familiar with using styles, do not worry; the template arranges everything for you in a user-friendly way. Just copy paste your text in this paragraph and delete this text. And use the same font size as depicted in template.",
-      "translated": "La plantilla da formato al texto mediante la función «Estilos» de Word. Los estilos definen el aspecto de cada párrafo, incluido el tamaño de la fuente, la sangría y el interlineado. En la pestaña «Inicio», ubique el grupo «Estilos» y haga clic en el estilo que desee aplicar al texto seleccionado. Si es la primera vez que usa estilos, la plantilla facilita su aplicación. Copie su texto, péguelo en este párrafo y elimine estas instrucciones. Use el tamaño de fuente que se muestra en la plantilla."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2c84a95876dfd2b3c626908a4440a023cf42a52342621e80fefa82b9ac623b07",
+      "translated": "id-288453f701aa7e775f19d3b339f6b67d3a15f31cba6fb70df0fe4a9764c29a76"
     },
     {
       "id": "document-p18",
-      "part": "word/document.xml",
-      "source": "This is the body of the manuscript. Section headings such as \"Introduction\" “Results and Discussion” “Experimental Protocols” etc can be used for full length articles. Experimental details should be kept in experimental section (Separate file for Supporting Information having graphics, data supporting the experiments may also be included in pdf format with submission). Short communications should not have such headings. ",
-      "translated": "Este es el cuerpo del manuscrito. En los artículos extensos se pueden usar encabezados de sección como «Introducción», «Resultados y discusión» y «Protocolos experimentales». Describa los detalles de los experimentos en la sección experimental. Al enviar el manuscrito, también puede adjuntar un archivo PDF independiente con información de apoyo, como material gráfico y datos que sustenten los experimentos. Omita estos encabezados en las comunicaciones breves. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-6eec763952c4eca72d2fddfa59c47665152138e7a571950ac3ef65dcfe05b258",
+      "translated": "id-264f5c88eff39f37fe5f6e80629956fd754e3018eeb80fe48dae1be263523f43"
     },
     {
       "id": "document-p19",
-      "part": "word/document.xml",
-      "source": "Table and graphics should be inserted at appropriate places and the font size and spacing should be same as text (Times New Roman, 9.5, single spaced). You can insert double column table/graphics by inserting box (use textbox option of word (Insert > textbox)). The table should be having only horizontal lines/borders (vertical lines for column should be removed). Tables should be provided with table caption with table number above the table.",
-      "translated": "Inserte las tablas y los gráficos donde corresponda. Use la misma fuente, el mismo tamaño y el mismo interlineado que en el texto (Times New Roman, 9.5 puntos, interlineado sencillo). Para insertar una tabla o un gráfico que abarque dos columnas, use un cuadro de texto de Word (Insertar > Cuadro de texto). Conserve únicamente las líneas horizontales de la tabla y elimine los bordes verticales entre columnas. Coloque el número y el título de cada tabla encima de ella."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-64dc4ae6ef42d93c6caaee2e6ada18f79724636a1c4d1d88e6222b3d5a25e0db",
+      "translated": "id-9f27bb4b966b4004c0c7d0d7d4850f5cd2ee29939e0e5954eb7f37181af975ba"
     },
     {
       "id": "document-p20",
-      "part": "word/document.xml",
-      "source": "To insert a single column graphics/image/figure, use the ‘Normal’ style. For the insertion of graphics, place the cursor where you want to insert the graphics, insert a line break (simply press ‘Enter’), select the ‘Normal’ style for the line and then copy and insert your graphics/image/figure.",
-      "translated": "Para insertar un gráfico, una imagen o una figura del ancho de una columna, use el estilo «Normal». Coloque el cursor en el lugar deseado y presione la tecla Intro para pasar a la línea siguiente. Aplique el estilo «Normal» a esa línea y, a continuación, copie y pegue el gráfico, la imagen o la figura."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-fe535b0a75ea17a9f6437ba8b6536022d67362787388a1939b3011d1d53ebd94",
+      "translated": "id-3525bd96d5cc7c09abd45fd6e4fcabb2b82a9c8570b8cbbcff4c5fb11a80581d"
     },
     {
       "id": "document-p21",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Figure 1</g><g id=\"2\" type=\"format\">. figure caption here. Times new roman, font size: 9, normal, single line space.</g>",
-      "translated": "<g id=\"1\" type=\"format\">Figura 1</g><g id=\"2\" type=\"format\">. Escriba aquí el pie de figura. Use Times New Roman de 9 puntos, estilo normal e interlineado sencillo.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-eb257477d21397ebc2e2c141093babc33c47dcae067c3866447ccd9378d54141",
+      "translated": "id-1d47162719c11d48fcbb0ca6b548917d1a4ba69ae96388082d1a189ddaa053b2"
     },
     {
       "id": "document-p22",
-      "part": "word/document.xml",
-      "source": " For two column wide graphics/image, use the box of word (Insert > text box).",
-      "translated": " Para los gráficos o las imágenes que abarquen dos columnas, use un cuadro de texto de Word (Insertar > Cuadro de texto)."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ceb83db95d42fd94e7a9542eca0dddad49a2587787d3c0f141269de21e4e6861",
+      "translated": "id-50faa21969cad0b16a160cfb2ace036ca0da07da8c9c110dea28e63f9b9c2299"
     },
     {
       "id": "document-p23",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">A detailed step wise instruction is provided for insertion of graphics/figure/graphs/table online at this link </g><g id=\"2\" type=\"hyperlink\">http://pubs.iscience.in/insert-figure</g><g id=\"3\" type=\"format\"> </g>",
-      "translated": "<g id=\"1\" type=\"format\">En el siguiente enlace encontrará instrucciones paso a paso para insertar ilustraciones, figuras, gráficas y tablas: </g><g id=\"2\" type=\"hyperlink\">http://pubs.iscience.in/insert-figure</g><g id=\"3\" type=\"format\"> </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-3367d563dec221ce999f7a3f9cc76c47f030164697eea54e3268504ab3cc5e5e",
+      "translated": "id-da0b1fc58ab43a9a0f371092599e7415c5935a0fc2456a17e87e5482b2a04929"
     },
     {
       "id": "document-p24",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Displayed equations</g><g id=\"2\" type=\"format\"> should be assigned “Normal Text”, font size 9, times new roman. Displayed equations should be one column wide. If artwork needs to be two columns wide, it must be relabeled as a Figure or Scheme. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Las ecuaciones en renglón aparte</g><g id=\"2\" type=\"format\"> deben llevar el estilo «Texto normal», con fuente Times New Roman de 9 puntos. Deben ajustarse al ancho de una columna. Si el elemento gráfico requiere el ancho de dos columnas, cambie su rótulo a «Figura» o «Esquema». </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-25f3ffc87ced4e27a6e014e353b68da0aa750df04c8f534bf9f3d5fd58183725",
+      "translated": "id-063a199df5f58b8c6a1fd949c7f2285c54ebdf4e0b3c187dfb72240847196a70"
     },
     {
       "id": "document-p25",
-      "part": "word/document.xml",
-      "source": "Results and discussion section should be one and combined. The experimental section should be kept before the results and discussion section. A conclusion section should be after result and discussion section.",
-      "translated": "Presente los resultados y la discusión en una sola sección. Coloque la sección experimental antes de «Resultados y discusión» y la sección de conclusiones después."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-db4c5803a1575f03c99dd630e444464f8c67924dae0ab3b6decd07177be5b19a",
+      "translated": "id-03d22dc4537858506c4c62bff0979f485c3f4238016c7d2bee1215eeda1d3dfe"
     },
     {
       "id": "document-p26",
-      "part": "word/document.xml",
-      "source": "Bibliography",
-      "translated": "Bibliografía"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-9f28dfaff8c0e4e60d975d62562227238644ba9b8029b916f1d13c54a07e6cec",
+      "translated": "id-d319d17b93689b4b3081e646f84c1db9b15069303e51532e6bf23d391c8f9f99"
     },
     {
       "id": "document-p27",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">References and notes in the text should be </g><g id=\"2\" type=\"format\">indicated by superscript Arabic numerals that run consecutively through the paper and appear after any punctuation</g><g id=\"3\" type=\"format\"> (i.e. sequential superscript numbers placed after the punctuations, no brackets). Authors should ensure that all references are cited in the text and vice versa. Authors are expected to check the original source reference for accuracy. Journal titles should be abbreviated according to example provided in references section below. Include the page number for references. See examples for journal articles,</g><g id=\"4\" type=\"format\">1</g><g id=\"5\" type=\"format\"> theses,</g><g id=\"6\" type=\"format\">2</g><g id=\"7\" type=\"format\"> books,</g><g id=\"8\" type=\"format\">3,4</g><g id=\"9\" type=\"format\"> and patents,</g><g id=\"10\" type=\"format\">5</g><g id=\"11\" type=\"format\"> shown in the References section. Authors are highly encouraged to use citation manager and if you use citation manager program such as EndNote, Mendelay, Paper 2, or Zotero then you can download respectie style file which is provided on Authors guidelines section of journal site.</g>",
-      "translated": "<g id=\"1\" type=\"format\">Las referencias y las notas en el texto deben </g><g id=\"2\" type=\"format\">indicarse con números arábigos en superíndice, numerados de forma consecutiva a lo largo del artículo y colocados después de los signos de puntuación</g><g id=\"3\" type=\"format\"> (es decir, números consecutivos en superíndice después de la puntuación, sin corchetes). Verifique que todas las referencias se citen en el texto y que cada cita tenga su referencia. Coteje los datos de cada referencia con la fuente original. Abrevie los títulos de las revistas según el ejemplo que aparece más adelante en la sección de referencias. Incluya el número de página en las referencias. Consulte los ejemplos de artículos de revista,</g><g id=\"4\" type=\"format\">1</g><g id=\"5\" type=\"format\"> tesis,</g><g id=\"6\" type=\"format\">2</g><g id=\"7\" type=\"format\"> libros,</g><g id=\"8\" type=\"format\">3,4</g><g id=\"9\" type=\"format\"> y patentes,</g><g id=\"10\" type=\"format\">5</g><g id=\"11\" type=\"format\"> que figuran en la sección de referencias. Se recomienda ampliamente el uso de un gestor de referencias bibliográficas. Si utiliza EndNote, Mendeley, Paper 2 o Zotero, puede descargar el archivo de estilo correspondiente en la sección de directrices para autores del sitio web de la revista.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-479bc83762997a16461a853494721e6164c04d6f5dc1dafcb28d8c3aa8f42e9d",
+      "translated": "id-270131de501b476aea6190295857de0a53436b92358364bd437da7abef3a3b83"
     },
     {
       "id": "document-p28",
-      "part": "word/document.xml",
-      "source": "Acknowledgments",
-      "translated": "Agradecimientos"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4be0f860ee3560910d50596233fe802eeecf0972c7a9de427a76ae9a622e2ea1",
+      "translated": "id-cf291ffa3322ec41805cf1b5175f92c9163a0c46f5943630d1df9175833e15f7"
     },
     {
       "id": "document-p29",
-      "part": "word/document.xml",
-      "source": "Acknowledgments should be inserted at the end of the paper, before the references, not as a footnote to the title. Use the unnumbered style for the Acknowledgments heading.",
-      "translated": "Coloque los agradecimientos al final del artículo, antes de las referencias. Evite incluirlos en una nota al pie vinculada al título. Use el estilo sin numeración para el encabezado «Agradecimientos»."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a38aeeafd6bed9350547f6757b8cd3294670ec402addd8a0560c2bb39c228144",
+      "translated": "id-b42cafb972eaf4155eab6c814bf09efb585ddc5c4c4aa1673974de657b273c59"
     },
     {
       "id": "document-p30",
-      "part": "word/document.xml",
-      "source": "References and notes",
-      "translated": "Referencias y notas"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-03de728c1c438601a6d2abb8ed6467592a18fbc8ed413062b583526d5caa1a33",
+      "translated": "id-93d112904a133894eb881763d78fcf602bce32cd7238611b03d1e72a29d89f19"
     },
     {
       "id": "document-p31",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">1. R. Ping, M. Laura, P.S. Mario. Title of the journal article should be included here. </g><g id=\"2\" type=\"format\">Int. Lett.Org. Chem</g><g id=\"3\" type=\"format\">. </g><g id=\"4\" type=\"format\">1996</g><g id=\"5\" type=\"format\">, 61, 4439–4449. </g>",
-      "translated": "<g id=\"1\" type=\"format\">1. R. Ping, M. Laura, P.S. Mario. Incluya aquí el título del artículo de revista. </g><g id=\"2\" type=\"format\">Int. Lett.Org. Chem</g><g id=\"3\" type=\"format\">. </g><g id=\"4\" type=\"format\">1996</g><g id=\"5\" type=\"format\">, 61, 4439–4449. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ad692e1769bfe89a9a56779f8c95165491c13f5170bc78f2b7fc67cdf7997833",
+      "translated": "id-b34b1427c528d5fa9ecda60f4a45b0f3a9ec587a5d80156c8f270ea85d00aa53"
     },
     {
       "id": "document-p32",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">2. B.K. Sharma. Ph.D. Dissertation, Thesis Title, Cornell University, </g><g id=\"2\" type=\"format\">1995</g><g id=\"3\" type=\"format\">.</g>",
-      "translated": "<g id=\"1\" type=\"format\">2. B.K. Sharma. Tesis de doctorado, título de la tesis, Universidad de Cornell, </g><g id=\"2\" type=\"format\">1995</g><g id=\"3\" type=\"format\">.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-980c6576c11f4f3c94da254bdee55d4275bf0e80defb6932a84fdd8a60ee1be8",
+      "translated": "id-2775411710a0c699d0193aabd1987fc261214baa58cceb247d96ec05aceedb44"
     },
     {
       "id": "document-p33",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">3. R. Hussain, D. Shinkoi. Title of book like Synthesis and application of ionic liquid, John Wiley & Sons: New York, </g><g id=\"2\" type=\"format\">2010</g><g id=\"3\" type=\"format\">.</g>",
-      "translated": "<g id=\"1\" type=\"format\">3. R. Hussain, D. Shinkoi. Título del libro, por ejemplo, Síntesis y aplicación de un líquido iónico, John Wiley & Sons: Nueva York, </g><g id=\"2\" type=\"format\">2010</g><g id=\"3\" type=\"format\">.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ae53ff9c993802b81fba0cf7e13fd225788b676fbfa78d57b8ef3a7002fd3275",
+      "translated": "id-d23459c288c787298264e79de9ac76225f3ee8865dafe356477025ae4984beed"
     },
     {
       "id": "document-p34",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">4. R.S. Buchanod, D.K. Reddy. In Selective Organic Transformations; T.R. Thyagarajan, Ed.; Integrated science: New York, </g><g id=\"2\" type=\"format\">2002</g><g id=\"3\" type=\"format\">; Vol. 2, pp 1–95.</g>",
-      "translated": "<g id=\"1\" type=\"format\">4. R.S. Buchanod, D.K. Reddy. En Selective Organic Transformations; T.R. Thyagarajan, ed.; Integrated science: Nueva York, </g><g id=\"2\" type=\"format\">2002</g><g id=\"3\" type=\"format\">; vol. 2, pp. 1–95.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d71e63f788047c8fa8bb723fca23fe084fb8ef5622fdd4ed749eff31a5abfaf6",
+      "translated": "id-381b3019a1146eba35da3eb1c877fad5f805c67cf223d4ae9f29b576385d5734"
     },
     {
       "id": "document-p35",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">5. G.L. Loyale, U.S. Patent 5 934 456, </g><g id=\"2\" type=\"format\">1998</g><g id=\"3\" type=\"format\">; Chem. Abstr. </g><g id=\"4\" type=\"format\">1998</g><g id=\"5\" type=\"format\">, 65, 2870.</g>",
-      "translated": "<g id=\"1\" type=\"format\">5. G.L. Loyale, patente de EE. UU. 5 934 456, </g><g id=\"2\" type=\"format\">1998</g><g id=\"3\" type=\"format\">; Chem. Abstr. </g><g id=\"4\" type=\"format\">1998</g><g id=\"5\" type=\"format\">, 65, 2870.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-22083f95bd7f687ceeb69642620578219e3c396aad174b6c3f105b3aec1331e9",
+      "translated": "id-3122866ae758e7e1abc80bd4f732a51f467dd4617a5e7607a3349fc3e4cfcf48"
     },
     {
       "id": "document-p36",
-      "part": "word/document.xml",
-      "source": "Supplementary Material",
-      "translated": "Material complementario"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-22cc6d0df9a69eb13d715b61beb4910de020395191ae55ea84b59ec76cbd571e",
+      "translated": "id-f7c28289f07e64aafd9fed8554897712e2fed094880347604fcede49bca992cd"
     },
     {
       "id": "document-p37",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Authors are required to prepare and submit a graphical abstract. The graphical abstract details are available at </g><g id=\"2\" type=\"hyperlink\">http://pubs.iscience.in/graphical-abstract</g><g id=\"3\" type=\"format\"> . Supplementary material that may be helpful in the review process should be prepared and provided as a separate electronic file. That file can then be transformed into PDF format and submitted along with the manuscript and graphic files to the appropriate editorial office.</g>",
-      "translated": "<g id=\"1\" type=\"format\">Los autores deben preparar y enviar un resumen gráfico. Las indicaciones para elaborarlo se encuentran en </g><g id=\"2\" type=\"hyperlink\">http://pubs.iscience.in/graphical-abstract</g><g id=\"3\" type=\"format\">. Prepare y entregue en un archivo electrónico independiente el material complementario que pueda facilitar la revisión. Puede convertir ese archivo a PDF y enviarlo a la oficina editorial correspondiente junto con el manuscrito y los archivos gráficos.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-7ebab75514b1f377068e0a0c85d7a80c495cf2032f48675c52f9193996c3bc44",
+      "translated": "id-b0709f530044ec317d6a1df943fee21406328897c12ec42426425f4b5686df68"
     },
     {
       "id": "document-p38",
-      "part": "word/document.xml",
-      "source": "To insert a two column wide Figure, Artwork, Chemical Equation or Two column wide Table, use this box template. Copy the box and paste where you want to insert figure or table and then copy/paste your text/figure inside the box. You can resize box depending upon figure/table size. If you don’t need this two column figure/table box (or when you are done with copy/paste of this box) then delete this box. For table text, use Times Font, 9 text size, single space. If you find problem in using this box, then you can use textbox feature of word to insert the graphics (Insert > Text Box in word main menu)",
-      "translated": "Use este cuadro como plantilla para insertar una figura, una ilustración, una ecuación química o una tabla que abarque dos columnas. Copie el cuadro y péguelo donde desee colocar el elemento. Después, copie el texto o la figura y péguelo dentro del cuadro. Puede ajustar el tamaño del cuadro al de la figura o la tabla. Elimine el cuadro original si no lo necesita o cuando termine de copiarlo y pegarlo. Para el texto de las tablas, use la fuente Times de 9 puntos con interlineado sencillo. Si tiene dificultades para usar el cuadro, puede insertar el material gráfico con la opción «Cuadro de texto» del menú principal de Word (Insertar > Cuadro de texto)."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-702f1954c589619c0a879d979570c97f44d1d9e42e5b79944b87e23a21680a82",
+      "translated": "id-69ceab280bc1646afe47c941e21d9746469269dc1c992a562c760c487be9a956"
     },
     {
       "id": "footer1-p39",
-      "part": "word/footer1.xml",
-      "source": "<x id=\"1\" type=\"drawing\"/><g id=\"2\" type=\"format\">Journal of Integrated Science and Technology</g>",
-      "translated": "<x id=\"1\" type=\"drawing\"/><g id=\"2\" type=\"format\">Journal of Integrated Science and Technology</g>"
+      "part": "id-566625a66eec77e45914edf4c212c906367d33e9747c69faf72362efbca34c02",
+      "source": "id-522462e605dd76a47384d6a24f6b2d65e6390958302d1b4ab0324e021deb62e8",
+      "translated": "id-522462e605dd76a47384d6a24f6b2d65e6390958302d1b4ab0324e021deb62e8"
     },
     {
       "id": "footer1-p40",
-      "part": "word/footer1.xml",
-      "source": "<g id=\"1\" type=\"format\">J. Int. Sci. Technol., 2017, 5(1), xx-xx</g><g id=\"2\" type=\"format\">                </g><x id=\"3\" type=\"field\"/>",
-      "translated": "<g id=\"1\" type=\"format\">J. Int. Sci. Technol., 2017, 5(1), xx-xx</g><g id=\"2\" type=\"format\">                </g><x id=\"3\" type=\"field\"/>"
+      "part": "id-566625a66eec77e45914edf4c212c906367d33e9747c69faf72362efbca34c02",
+      "source": "id-b49c689b6d249de27a8a1289054417a3ec8c48e2814638cba447da379a794580",
+      "translated": "id-b49c689b6d249de27a8a1289054417a3ec8c48e2814638cba447da379a794580"
     },
     {
       "id": "header1-p41",
-      "part": "word/header1.xml",
-      "source": "First author et. al.",
-      "translated": "Primer autor et al."
+      "part": "id-206e60e7b1af3d3c3138c5da530590915ce89c3ebc92ad3d1a849e7c9c1799c3",
+      "source": "id-126ee65fbef8779f2d950838f0bd8104f0adb1cf8a5e618076de1b4a3a3c99f5",
+      "translated": "id-978ea376b0d1b334ea1fd4102c9469b518ce13e2f3e6176d08d01f82b0fe3b1b"
     }
-  ]
+  ],
+  "_provenance": {
+    "sources": [
+      "https://github.com/apache/poi/blob/f63b77bb7497d950073969f9d418f2270dd87edd/test-data/integration/stress014.docx"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
+  }
 }

@@ -1,5 +1,6 @@
 import { checkCatalog } from "./framework-catalog.mjs";
 // Scans only. Never install dependencies or execute code in the example repos.
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -30,13 +31,21 @@ function checkout({ repo, commit, app }) {
 
 function matches(result, [kind, file, value]) {
   const relevant = item => file.endsWith("/") ? item.file.startsWith(file) : item.file === file;
+  // The target substring is fingerprinted so the probe keeps its exact semantics without shipping copy.
+  const exact = text => createHash("sha256").update(text).digest("hex") === value.sha256;
+  function contains(text) {
+    for (let i = 0; i <= text.length - value.length; i++) {
+      if (exact(text.slice(i, i + value.length))) return true;
+    }
+    return false;
+  }
   switch (kind) {
-    case "text": return result.hardcodedStrings.some(i => relevant(i) && i.text === value);
-    case "contains": return result.hardcodedStrings.some(i => relevant(i) && i.text.includes(value));
-    case "noText": return !result.hardcodedStrings.some(i => relevant(i) && i.text.includes(value));
+    case "text": return result.hardcodedStrings.some(i => relevant(i) && exact(i.text));
+    case "contains": return result.hardcodedStrings.some(i => relevant(i) && contains(i.text));
+    case "noText": return !result.hardcodedStrings.some(i => relevant(i) && contains(i.text));
     case "key": return !!result.usageByKey[value]?.some(relevant);
     case "concat": return result.concatenations.some(relevant);
-    case "noConcat": return !result.concatenations.some(i => relevant(i) && (!value || i.expression.includes(value)));
+    case "noConcat": return !result.concatenations.some(i => relevant(i) && (!value || contains(i.expression)));
     default: throw new Error("Unknown probe " + kind);
   }
 }

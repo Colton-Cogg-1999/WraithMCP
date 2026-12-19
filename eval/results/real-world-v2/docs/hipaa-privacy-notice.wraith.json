@@ -1,26 +1,26 @@
 {
   "id": "hipaa-privacy-notice",
-  "title": "HIPAA Notice of Privacy Practices",
+  "title": "id-92f86def58316cd986570a6a0594580471790d658cd4a729444b24cd9b525869",
   "targetLocale": "es-MX",
-  "sourceFile": "/home/colton/Projects/Wraith MCP/eval/corpora/real-docs/hipaa-privacy-notice.docx",
-  "outputFile": "/home/colton/Projects/Wraith MCP/eval/results/real-world-v2/docs/translated/hipaa-privacy-notice.wraith.es-MX.docx",
+  "sourceFile": "id-12719d1afab6113175d0de1881ba7effda065525895889cc735ba39645040237",
+  "outputFile": "id-61250aafdf88542fb3cb38ab84da83bda5100cf0de55101c9b4c1eff3e94bd63",
   "segmentsTotal": 91,
   "segmentsUpdated": 91,
   "wordCount": 3001,
   "parts": [
-    "word/document.xml",
-    "word/endnotes.xml",
-    "word/footer1.xml",
-    "word/footer2.xml",
-    "word/footnotes.xml",
-    "word/header1.xml"
+    "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+    "id-a617d75dc30d3616d995cf828d754d1368465049255ca9dc78e99393f2203a56",
+    "id-566625a66eec77e45914edf4c212c906367d33e9747c69faf72362efbca34c02",
+    "id-a76ea26673fe3f18aaa2edfc24d7c2a0c378f94fb46a030af559b84e4037f92a",
+    "id-40a18bc22ea26f63f9b051ce9f4bf1a70fc99d7d58e3bcd2e0d4ec694308237b",
+    "id-206e60e7b1af3d3c3138c5da530590915ce89c3ebc92ad3d1a849e7c9c1799c3"
   ],
   "unsupportedParts": [],
   "verify": {
     "outcome": "PASS",
     "format": "docx",
-    "sourceFile": "/home/colton/Projects/Wraith MCP/eval/corpora/real-docs/hipaa-privacy-notice.docx",
-    "targetFile": "/home/colton/Projects/Wraith MCP/eval/results/real-world-v2/docs/translated/hipaa-privacy-notice.wraith.es-MX.docx",
+    "sourceFile": "id-12719d1afab6113175d0de1881ba7effda065525895889cc735ba39645040237",
+    "targetFile": "id-61250aafdf88542fb3cb38ab84da83bda5100cf0de55101c9b4c1eff3e94bd63",
     "libreOfficeAvailable": true,
     "sourcePages": 5,
     "targetPages": 6,
@@ -28,26 +28,26 @@
       {
         "code": "doc_reflow_info",
         "severity": "info",
-        "message": "Translated DOCX reflowed cleanly from 5 to 6 page(s) with intact formatting (informational; set maxPages only for fixed-page layouts)."
+        "message": "id-ffee0fba5d3ca5e6e52f169a76431c8000a6b4346e6096f565df39ac801df5b5"
       }
     ]
   },
   "originalPages": 5,
   "translatedPages": 6,
   "originalPngs": [
-    "hipaa-privacy-notice-en-1.png",
-    "hipaa-privacy-notice-en-2.png",
-    "hipaa-privacy-notice-en-3.png",
-    "hipaa-privacy-notice-en-4.png",
-    "hipaa-privacy-notice-en-5.png"
+    "id-eef47a9a6ef8b075dbe229f2ad4c29060136046d9a7edf3c299a89be435f4c30",
+    "id-0dc8c4a9702862c2d11b4e25e66510b87af86e8ffbb0a2a070c12c8787a8fcb6",
+    "id-cfa6ae7bd1ce23932cde1e846a19d983663177a9379db2bc4534fa1a739407c5",
+    "id-6577d4f8484b3867b653491f821682c92bc48cdd346b29c5dea3183370db0f7d",
+    "id-4a58d6aaa1d3372938ba66516dce84b15d4184104e0a5084b13a07744aa69970"
   ],
   "translatedPngs": [
-    "hipaa-privacy-notice-wraith-es-MX-1.png",
-    "hipaa-privacy-notice-wraith-es-MX-2.png",
-    "hipaa-privacy-notice-wraith-es-MX-3.png",
-    "hipaa-privacy-notice-wraith-es-MX-4.png",
-    "hipaa-privacy-notice-wraith-es-MX-5.png",
-    "hipaa-privacy-notice-wraith-es-MX-6.png"
+    "id-8adf3116288ee4ba251244b5457b14bc1a8f9785c6c2c914afae76a351b39978",
+    "id-7a817f20277e420655968c9b6924ca22abb07e04e03f1f800f6a062930a3d6c9",
+    "id-b1efe96152e84dba2f632385313014048c2650782aa3679b69175502c69420e2",
+    "id-d1ec15b67b95fdb52f77957b12600985ba6f2b5cee7ea1f7924b9ca02f8e9875",
+    "id-1582edd526a92953311b668a1218650ed0a70872a01a88678f7a3ee44a753c21",
+    "id-26e65c5ae7c7564ee55e645c0b9929452d9a070d21d067a83530759073cc89a5"
   ],
   "usage": {
     "modelTurns": 3,
@@ -61,549 +61,555 @@
   "segments": [
     {
       "id": "document-p1",
-      "part": "word/document.xml",
-      "source": "This notice describes how medical information about you may be used and disclosed and how you can get access to this information. Please review it carefully. ",
-      "translated": "Este aviso describe cómo se puede usar y divulgar su información médica y cómo puede usted acceder a ella. Le pedimos que lo lea detenidamente. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-c1499bfcf931bc951a43c90ba23cf3c5df32312bea298ddbd3e92cff57a5461d",
+      "translated": "id-c4494c856be2aa8712b36b27cd83f310ffcab79de64638171ec8f8b1078f3107"
     },
     {
       "id": "document-p2",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\"> </g><g id=\"2\" type=\"format\">Performance Rehab Associates at Lake Norman, in accordance with the Health Insurance Portability and Accountability Act (HIPAA) Privacy Rule, (the “Privacy Rule”) and applicable state law, is committed to protecting the privacy of your protected health information (“PHI”). PHI includes information about your health condition and the care and treatment you receive from the Practice. The Practice understands that information about your health is personal. This Notice explains how your PHI may be used and disclosed to third parties. This Notice also details your rights regarding your PHI. The Practice is required by law to maintain the privacy of your PHI and to provide you with this Privacy Notice detailing the Practice’s legal duties and practices with respect to your PHI. Performance Rehab Associates at Lake Norman is also required by law to abide by the terms of this Notice.</g>",
-      "translated": "<g id=\"1\" type=\"format\"> </g><g id=\"2\" type=\"format\">Performance Rehab Associates at Lake Norman (el consultorio), de conformidad con la Norma de Privacidad de la Ley de Portabilidad y Responsabilidad de los Seguros Médicos (HIPAA, por sus siglas en inglés) y con la legislación estatal aplicable, se compromete a proteger la privacidad de su información médica protegida (PHI, por sus siglas en inglés). La PHI incluye información sobre su estado de salud y sobre la atención y el tratamiento que recibe en el consultorio. El consultorio reconoce que la información sobre su salud es personal. En este aviso se explica cómo se puede usar su PHI y en qué circunstancias se puede divulgar a terceros. También se detallan sus derechos con respecto a su PHI. La ley exige que el consultorio proteja la privacidad de su PHI y le entregue este aviso de privacidad, en el que se detallan las obligaciones legales y las prácticas del consultorio con respecto a su PHI. La ley también exige que Performance Rehab Associates at Lake Norman cumpla los términos de este aviso.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-9e18a337cfc38f61557b22452e6effcf6771d28993d23243d24edb16cbcc01ed",
+      "translated": "id-6a58f0e79662906ea2eb0589183eba5191105642dbab364b38e1dae927c5cdcc"
     },
     {
       "id": "document-p3",
-      "part": "word/document.xml",
-      "source": "Examples of uses and disclosures of protected health information for treatment, payment and health care operations: ",
-      "translated": "Ejemplos de usos y divulgaciones de información médica protegida para fines de tratamiento, pago y operaciones de atención médica: "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-44f2aee256ea7a210611526aeb783096c0653c108ec3cbd82bd530ac59655c72",
+      "translated": "id-dd8259da3da26485d88809a351755ab1bb0452a2744cd724e315cd8b5d3af4fd"
     },
     {
       "id": "document-p4",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">For treatment: </g><g id=\"2\" type=\"format\">Information obtained by a physician, massage therapist, or other member of our health care team will be recorded in your medical record and used to help decide what care may be right for you. We may also provide information to others providing you care. This will help them stay informed about your care. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Para el tratamiento: </g><g id=\"2\" type=\"format\">La información que obtenga un médico, un terapeuta de masaje u otro integrante de nuestro equipo de atención médica se registrará en su expediente clínico y se utilizará para determinar qué atención podría ser adecuada para usted. También podemos proporcionar información a otras personas que lo atienden. Esto les ayudará a mantenerse al tanto de la atención que usted recibe. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4d4427b2d88a0032bbaaa4c081f0dc921ea3f8f6b891e095e06b85a4139a05d3",
+      "translated": "id-5510c21741e47cbdaf0b84bdbe83b554440ae36dd10aaadd7d12815be850f8ed"
     },
     {
       "id": "document-p5",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">For payment: </g><g id=\"2\" type=\"format\">We request payment from your health insurance plan. Health plans need information from us about your medical care. Information provided to health plans may include your diagnosis, procedures performed or recommended care. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Para el pago: </g><g id=\"2\" type=\"format\">Solicitamos el pago a su plan de seguro médico. Los planes de salud necesitan que les proporcionemos información sobre la atención médica que usted recibe. Esta información puede incluir su diagnóstico, los procedimientos realizados o la atención recomendada. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a25bb0963e05119ce20965f1e51f8d4a1de1326a1f4ecec3b1376a8806fadd7a",
+      "translated": "id-4abd6aec1ba489543d91309fb67548133a6a6478e8ef811f1c7320b33fbc6b23"
     },
     {
       "id": "document-p6",
-      "part": "word/document.xml",
-      "source": "For health care operations: ",
-      "translated": "Para las operaciones de atención médica: "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2cf3dfd160eeab8d662e052d154e36ec96db662194bf436c429756e60ca58a4e",
+      "translated": "id-0614680d1796acde0a23c25e11abd79c5a0e339172d8769e52f70e7b713f2955"
     },
     {
       "id": "document-p7",
-      "part": "word/document.xml",
-      "source": "We may use your medical records to assess quality and improve services. ",
-      "translated": "Podemos usar su expediente clínico para evaluar la calidad de la atención y mejorar los servicios. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b289c5d544287a9d478c8c80afce0b8c809245a62bde0540f3c4f1c6c07557b9",
+      "translated": "id-8ef460d010ed4462dc2d24809c37cf518d8c0c5039797deacec40cbc2607af56"
     },
     {
       "id": "document-p8",
-      "part": "word/document.xml",
-      "source": "We may use and disclose medical records to review the qualifications and performance of our health care providers and to train our staff. ",
-      "translated": "Podemos usar y divulgar expedientes clínicos para revisar las cualificaciones profesionales y el desempeño de nuestros prestadores de servicios de salud y para capacitar a nuestro personal. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f6d0be068f68b3ab6d252026c31e905e506155a87eeb8cceca1701a77ce686d0",
+      "translated": "id-524d63b6b7e83e62a1cf5291da6d58a417ad1e17f48a2475fa5e896fa45a563c"
     },
     {
       "id": "document-p9",
-      "part": "word/document.xml",
-      "source": "We may contact you to remind you about appointments and give you information about treatment alternatives or other health-related benefits and services. ",
-      "translated": "Podemos comunicarnos con usted para recordarle sus citas y proporcionarle información sobre alternativas de tratamiento u otros beneficios y servicios relacionados con su salud. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-fe2bee1f962971bc825bedf64b12e51342127c6764161c2fe53cb6bf8d98756e",
+      "translated": "id-2ef5b91d5eee543a998345e4e660d155a5418aa56f1b6debbc54cf9e93a106a6"
     },
     {
       "id": "document-p10",
-      "part": "word/document.xml",
-      "source": "We may use and disclose your information to conduct or arrange for services including: Medical quality review by your health plan; accounting, legal, risk management and insurance services; and audit functions, including fraud and abuse detection and compliance programs. ",
-      "translated": "Podemos usar y divulgar su información para prestar o coordinar servicios como la revisión de la calidad de la atención médica por parte de su plan de salud, los servicios contables, jurídicos, de gestión de riesgos y de seguros, y las actividades de auditoría, incluidos la detección de fraudes y abusos y los programas de cumplimiento normativo. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ab00270d06a259abf5c52bce566dd6e68b14a5f985d0430a2282cb952eb42bb4",
+      "translated": "id-12af99ff5fb9044f735730e18092aff4ca58d9440b3b8594041e5b981db4a077"
     },
     {
       "id": "document-p11",
-      "part": "word/document.xml",
-      "source": "OTHER USE & DISCLOSURES THAT ARE REQUIRED OR PERMITTED BY LAW ",
-      "translated": "OTROS USOS Y DIVULGACIONES QUE LA LEY EXIGE O PERMITE "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-26d578c803a33a0c9e80edeb71239828be85c724a8e4ec39f286ac0d11b64b71",
+      "translated": "id-cde0aeb061ff120783a651e816e55034c8b2a3ca2bd64be102f6ad6c706b549e"
     },
     {
       "id": "document-p12",
-      "part": "word/document.xml",
-      "source": "Performance Rehab Associates at Lake Norman may also use and disclose your PHI without your consent or authorization in the following instances: ",
-      "translated": "Performance Rehab Associates at Lake Norman también puede usar y divulgar su PHI sin su consentimiento ni autorización en los siguientes casos: "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-81fea2fc1824cff7fb8ba1d686d001139b8194e68961e7c939454059231d2f8e",
+      "translated": "id-dfae71849d2bf9f9c6982b1180a28865ca7054f37ba0418d1f910c18ee98f334"
     },
     {
       "id": "document-p13",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Appointment Reminders </g><g id=\"2\" type=\"format\">-We may use and disclose your PHI to remind you by telephone, text, email or mail about appointments you have with us, annual exams, or to follow up on missed or cancelled appointments. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Recordatorios de citas </g><g id=\"2\" type=\"format\">– Podemos usar y divulgar su PHI para recordarle por teléfono, mensaje de texto, correo electrónico o correo postal las citas que tenga con nosotros y sus exámenes anuales, o para dar seguimiento a citas a las que no haya asistido o que se hayan cancelado. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d4bd8163ae0226bf93b6abc85830635efd24d30152cee78aa31539cfcf2089f7",
+      "translated": "id-2911e5f69a4791c2cca0cb902a3ae292d90acad019d052a91884e56cf3b5b187"
     },
     {
       "id": "document-p14",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Individuals Involved in Your Care or Payment for Your Care </g><g id=\"2\" type=\"format\">– We may disclose to a family member, other relative, a close friend, or any other person identified by you. Certain limited PHI that is directly related to that person’s involvement with your care or payment for your care. We may use or disclose your PHI to notify those persons of your location or general condition. This includes in the event of your death unless you have specifically instructed us otherwise. If you are unable to specifically agree or object, we may use our best judgment when communicating with your family and others. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Personas que participan en su atención o en el pago de esta </g><g id=\"2\" type=\"format\">– Podemos divulgar a un miembro de su familia, a otro pariente, a una amistad cercana o a cualquier otra persona que usted indique una parte limitada de su PHI que se relacione directamente con la participación de esa persona en su atención o en el pago de esta. Podemos usar o divulgar su PHI para informar a esas personas dónde se encuentra usted o cuál es su estado general de salud. Esto también se aplica en caso de que usted fallezca, salvo que nos haya indicado expresamente lo contrario. Si usted no puede manifestar expresamente su conformidad u oposición, podemos actuar según nuestro mejor criterio al comunicarnos con su familia y otras personas. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e972509bf2650f02d002f147b65c643b7c35d82acfa5995ecb7f5da985ef7d1c",
+      "translated": "id-12d7d8cd6b962a996681b8725a979b878c087e086619b210827414e21bb0f96e"
     },
     {
       "id": "document-p15",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Disaster Relief - </g><g id=\"2\" type=\"format\">We also may use or disclose your PHI to an authorized public or private entity to assist in disaster relief efforts. This will be done to coordinate information with those organizations in notifying a family member, other relative, close friend or other individual of your location and general condition. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Asistencia en caso de desastre – </g><g id=\"2\" type=\"format\">También podemos usar su PHI o divulgarla a una entidad pública o privada autorizada para colaborar en las labores de asistencia en caso de desastre. Lo haremos para coordinar con esas organizaciones la información que se proporcione a un miembro de su familia, a otro pariente, a una amistad cercana o a otra persona sobre dónde se encuentra usted y cuál es su estado general de salud. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-5aa3a3f210ffb52f55b89a89ed498c3cbdbc71188667ad97237dc8b08d1a3394",
+      "translated": "id-a1583928157a6b50e44a6e0f3e14a32179f102e0e6f1be3f612b480841bdd0c3"
     },
     {
       "id": "document-p16",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">De-identified Information </g><g id=\"2\" type=\"format\">– Performance Rehab Associates at Lake Norman may use and disclose health information that may be related to your care but does not identify you and cannot be used to identify you. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Información desidentificada </g><g id=\"2\" type=\"format\">– Performance Rehab Associates at Lake Norman puede usar y divulgar información médica que podría estar relacionada con su atención, pero que no revela su identidad ni puede utilizarse para identificarle. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b670e9e3425f44a2b0ebea36b39f70b3dcc0d861a81a9807e694e170f6d98453",
+      "translated": "id-55b46c5ec7ba169f40e813a8593c2f226eb88be56409d3f450c140a4170e163c"
     },
     {
       "id": "document-p17",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Business Associate </g><g id=\"2\" type=\"format\">– Performance Rehab Associates at Lake Norman may use and disclose PHI to one or more of its business associates if the Practice obtains satisfactory written assurance, in accordance with applicable law, that the business associate will appropriately safeguard your PHI. A business associate is an entity that assists Performance Rehab Associates at Lake Norman in undertaking some essential function, such as a billing company that assists the office in submitting claims for payment to insurance companies, our IT-TECH Team, or a third-party hired to perform routine maintenance on our software programs. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Socio comercial </g><g id=\"2\" type=\"format\">– Performance Rehab Associates at Lake Norman puede usar la PHI y divulgarla a uno o más de sus socios comerciales si el consultorio obtiene, de conformidad con la legislación aplicable, garantías satisfactorias por escrito de que el socio comercial protegerá debidamente su PHI. Un socio comercial es una entidad que ayuda a Performance Rehab Associates at Lake Norman a realizar alguna función esencial. Algunos ejemplos son una empresa de facturación que ayuda al consultorio a presentar solicitudes de pago a las aseguradoras, nuestro equipo de soporte informático o un tercero contratado para dar mantenimiento de rutina a nuestros programas informáticos. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-5685c35ad9767bcdeccbbc17e1c8f59edc252cd1e3115e6d008ce322887f6fb5",
+      "translated": "id-4c25653ce4562e04277916fa87dc769834b27cb3b554335a48c1588342aac657"
     },
     {
       "id": "document-p18",
-      "part": "word/document.xml",
-      "source": "Electronic transfer of patient information and HITECH ACT Guidelines - ",
-      "translated": "Transferencia electrónica de información de los pacientes y directrices de la Ley HITECH – "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-cbe3aed83ebc389f0d4d3ce097de7616b4f28b0f243a53aa77fedaafbcc6a063",
+      "translated": "id-45b6c7070f49b69a194b94a4fe209fc0f5691dbd997297213924e4ed441ed266"
     },
     {
       "id": "document-p19",
-      "part": "word/document.xml",
-      "source": "You must understand that our electronic sharing of patient information is through a non-secured connection. This includes email and faxes that we may send to you upon your request. ",
-      "translated": "Es importante que usted comprenda que utilizamos una conexión no segura para compartir información de los pacientes por medios electrónicos. Esto incluye los correos electrónicos y los faxes que podamos enviarle a petición suya. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-9262230409ddc3d817701b44f5b75944c19fc36f66296969f34f6d90b640705b",
+      "translated": "id-7f560f0686b0bae62d25ad89d0841162626ece5f8f4f0314e5e3b68e370170de"
     },
     {
       "id": "document-p20",
-      "part": "word/document.xml",
-      "source": "We will not transmit patient information electronically without your request. In example: You write an email to us requesting a Credit Card receipt from a past appointment, or you request a “Superbill” so that you can provide that information to your HSA Account at the place of your employment. ",
-      "translated": "Solo transmitiremos información de los pacientes por medios electrónicos si usted lo solicita. Por ejemplo, usted podría enviarnos un correo electrónico para solicitar el recibo de un pago que hizo con tarjeta de crédito en una cita anterior, o pedirnos una factura detallada («superbill») para presentar esa información en su lugar de trabajo en relación con su cuenta de ahorros para gastos médicos (HSA, por sus siglas en inglés). "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-be04f923e067658978b2bbe558c16bf744241fbba691b732e1ec3c6538f1468a",
+      "translated": "id-c89892ee66f110015f1ae019a2d5383c2f88479d09d3caffc71e082d033ae8ba"
     },
     {
       "id": "document-p21",
-      "part": "word/document.xml",
-      "source": "By signing the acknowledgement form, you understand that when we respond to an email or fax sent by you, we are responding through a non-secured source. ",
-      "translated": "Al firmar el formulario de acuse de recibo, usted reconoce que, cuando respondemos a un correo electrónico o a un fax que usted nos envió, lo hacemos por un medio no seguro. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e71bd2b2d315bf79b8c6ce46bcace9af84d4fab8a8304e2f4415c2c57ca56bdd",
+      "translated": "id-0ca7c8b82387850dbdf132402d80076b5fa85a6d12de8af2440b9d3088f84b53"
     },
     {
       "id": "document-p22",
-      "part": "word/document.xml",
-      "source": "By signing the acknowledgement form, you understand that should we send you an email or a fax with an attachment, this is through a non-secured source. ",
-      "translated": "Al firmar el formulario de acuse de recibo, usted reconoce que, si le enviamos un correo electrónico o un fax con un documento adjunto, lo hacemos por un medio no seguro. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-452d3d16f9b739bfb865dc1faf75a434ddf7b6a352bc8f091c7be4440c8a57d3",
+      "translated": "id-d2206243c0f4a09551a5bb403be990627c730d3ec24ea6ad804b3a1218ab1e73"
     },
     {
       "id": "document-p23",
-      "part": "word/document.xml",
-      "source": " The HITECH ACT requires us by law to have a Business Associates Agreement and a Subcontractors of Business Associates Agreement to protect your privacy. This agreement states that if a Business Associate experiences a breach of security, the Business Associate will report this breach to our entity and is responsible for filling out the necessary information and documentation to report the breach in security. The Subcontractors of Business Associates are responsible for reporting security incidents, including breaches, to its respective Business Associate. Examples of a Business Associate or a Subcontractor of Business Associates are our IT Tech Team, Chirotouch employees, and anyone logging on through our entities server. These are all third party associates who access our server for technical support, who will be required to submit in writing any breaches of security. By signing the acknowledgement form, you understand that these third party associates have access to your patient information when logging in through our entities server. ",
-      "translated": " La Ley HITECH nos exige contar con un acuerdo con los socios comerciales y otro con los subcontratistas de los socios comerciales para proteger su privacidad. El acuerdo establece que, si un socio comercial sufre una vulneración de la seguridad, deberá comunicarla a nuestra entidad y será responsable de proporcionar la información y completar la documentación necesarias para notificarla. Los subcontratistas de los socios comerciales son responsables de notificar a su respectivo socio comercial los incidentes de seguridad, incluidas las vulneraciones. Entre los ejemplos de socios comerciales o de sus subcontratistas se encuentran nuestro equipo de soporte informático, el personal de Chirotouch y cualquier persona que inicie sesión a través del servidor de nuestra entidad. Todos estos terceros acceden a nuestro servidor para brindar soporte técnico y deberán informar por escrito de cualquier vulneración de la seguridad. Al firmar el formulario de acuse de recibo, usted reconoce que estos terceros tienen acceso a su información como paciente cuando inician sesión a través del servidor de nuestra entidad. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-be4b8aa3558c1c2bc24a5455046941f6c99aa4800889eb771d5efbe2abab1d7d",
+      "translated": "id-93d06168d0cb30b63d1488a886d3989aeadd077df2234ad17d0ea0166c04d54c"
     },
     {
       "id": "document-p24",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Personal Representative </g><g id=\"2\" type=\"format\">– Performance Rehab Associates at Lake Norman may use and disclose PHI to a person who, under applicable law, has the authority to represent you in making decisions related to your health care. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Representante personal </g><g id=\"2\" type=\"format\">– Performance Rehab Associates at Lake Norman puede usar la PHI y divulgarla a una persona que, conforme a la legislación aplicable, esté facultada para representarle en la toma de decisiones sobre su atención médica. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-907065940f7c1adfc49b174ef9a3a6d9e95d14d5d10a1b1dd8ebc618eea0f0d1",
+      "translated": "id-07bc8ffcd466b02304f25af472e3a28e79906ef97a6af2f86c210c20d45d7c0b"
     },
     {
       "id": "document-p25",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Emergency Situations </g><g id=\"2\" type=\"format\">– Performance Rehab Associates at Lake Norman may use and disclose PHI for the purpose of obtaining or rendering emergency treatment to you provided that the Practice attempts to obtain your Consent as soon as possible: The Practice may also use and disclose PHI to a public or private entity authorized by law or by its charter to assist in disaster relief efforts, for the purpose of coordinating your care with such entities in an emergency situation. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Situaciones de emergencia </g><g id=\"2\" type=\"format\">– Performance Rehab Associates at Lake Norman puede usar y divulgar la PHI para conseguir o proporcionarle tratamiento de emergencia, siempre que el consultorio intente obtener su consentimiento lo antes posible. El consultorio también puede usar la PHI y divulgarla a una entidad pública o privada que esté autorizada por la ley o por sus estatutos para colaborar en las labores de asistencia en caso de desastre, con el fin de coordinar su atención con dicha entidad en una emergencia. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-170d31df6658b44477c18e567fb0ece66696a6d0b1ebdcd999657a7eb5a74156",
+      "translated": "id-4ad5a241fd854eada72d2212f30c4b06cf1a7e22de36ac0c4a8efb832d186594"
     },
     {
       "id": "document-p26",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Public Health and Safety Activities </g><g id=\"2\" type=\"format\">– Performance Rehab Associates at Lake Norman may disclose your PHI about you for public health activities and purposes. This includes reporting information to a public health authority that is authorized by law to collect or receive the information. These activities generally include: </g>",
-      "translated": "<g id=\"1\" type=\"format\">Actividades de salud y seguridad públicas </g><g id=\"2\" type=\"format\">– Performance Rehab Associates at Lake Norman puede divulgar su PHI para actividades y fines de salud pública. Esto incluye proporcionar información a una autoridad de salud pública facultada por ley para recopilarla o recibirla. Por lo general, estas actividades tienen los siguientes fines: </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2bf30e09e1f5a70e675db121c035de04a4918c9528d2eed0ee3d05b0b33eb366",
+      "translated": "id-007ce19dd5e603703fe98f50cb6c7d1265a1ccd172c4c17bba951d7674587150"
     },
     {
       "id": "document-p27",
-      "part": "word/document.xml",
-      "source": "To prevent or control disease, injury or disability ",
-      "translated": "Prevenir o controlar enfermedades, lesiones o discapacidades "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2ed467b73e7b1d66d1558483de70f7bd9de3a7e94536abdcbccb41e59e24ff97",
+      "translated": "id-01002038c611ca99189b30ea1884bb76181fac5a49965a796f1cb45d8aa5c595"
     },
     {
       "id": "document-p28",
-      "part": "word/document.xml",
-      "source": "To report births or deaths ",
-      "translated": "Notificar nacimientos o defunciones "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d336141b29706c2719c93e3ed206e326f1f0a9d11b966dd08e5b75f5541e1e07",
+      "translated": "id-2b2e3b79a36919624c39d10cddbe58f86015773b760234e8513f697044158ad6"
     },
     {
       "id": "document-p29",
-      "part": "word/document.xml",
-      "source": "To report child, elder, or dependent adult abuse or neglect ",
-      "translated": "Notificar casos de maltrato o negligencia que afecten a menores de edad, personas adultas mayores o personas adultas dependientes "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-92a92748e7d13d0a9b7893cfab595407041f61198f87fd80f34f01e7c0a54bfc",
+      "translated": "id-6fe51a7f2bfbda83de0d6883c2c6f5871d855aed1080d6c65972955c9309d250"
     },
     {
       "id": "document-p30",
-      "part": "word/document.xml",
-      "source": "To report reactions to medications or problems with products ",
-      "translated": "Notificar reacciones a medicamentos o problemas con productos "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-8d305c19d56964ec236ebaf32c107d6b582bd37db87a2eb1466357bd3ddfa0fc",
+      "translated": "id-32ad86b26bc2dd453d4520e5b1ccf564f7d79b9406414c7039a82f0ce67e3cb5"
     },
     {
       "id": "document-p31",
-      "part": "word/document.xml",
-      "source": "To notify people of recalls of products they may be using ",
-      "translated": "Avisar a las personas sobre el retiro del mercado de productos que puedan estar utilizando "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f01b720ff226dcc6150c61c48208c6e48533ee87c8c8407412b2715635d1d628",
+      "translated": "id-d6febbda33d47ab609c8a4249939313b8f49c8f284a9ee49f735b6dcd101aaee"
     },
     {
       "id": "document-p32",
-      "part": "word/document.xml",
-      "source": "To notify a person who may have been exposed to a disease or may be at risk for contracting or spreading a disease or condition. ",
-      "translated": "Avisar a una persona que podría haber estado expuesta a una enfermedad o que podría correr el riesgo de contraer o transmitir una enfermedad o afección. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4f2483ab18161b04e0fd925101e93de15308d7f9e01e1ca4c69fa0ad57f7fecc",
+      "translated": "id-93f933fef471653f026f0953404656418c87f5e88668a4bea0805e7d7cc24cd5"
     },
     {
       "id": "document-p33",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Victims of Abuse, Neglect or Domestic Violence </g><g id=\"2\" type=\"format\">– We may disclose your PHI to a government authority authorized by law to receive reports of abuse, neglect, or domestic violence, if we believe an adult or child is a victim of abuse, neglect, or domestic violence. This will occur to the extent the disclosure is (a) required by law, (b) agreed to by you, (c) authorized by law and we believe the disclosure is necessary to prevent serious harm, or, (d) if you are incapacitated and certain other conditions are met, a law enforcement or other public official represents that immediate enforcement activity depends on the disclosure. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Víctimas de maltrato, negligencia o violencia doméstica </g><g id=\"2\" type=\"format\">– Si creemos que una persona adulta o menor de edad es víctima de maltrato, negligencia o violencia doméstica, podemos divulgar su PHI a una autoridad gubernamental facultada por ley para recibir denuncias de estos hechos. La divulgación se hará en la medida en que se cumpla alguna de las siguientes condiciones: (a) la ley la exige, (b) usted da su conformidad, (c) la ley la autoriza y creemos que es necesaria para evitar un daño grave, o (d) si usted se encuentra en estado de incapacidad y se cumplen ciertas condiciones adicionales, un agente del orden público u otro funcionario público declara que, para actuar de inmediato y hacer cumplir la ley, necesita que se divulgue la información. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-3047753432fa765f1ade1c856f9f2c4886be6024bcd13709a0edeef93fde5cfa",
+      "translated": "id-9f4c1fdf224769ae24aba24bc8a11015b9bcd1b54204a2faca33993630f34fe9"
     },
     {
       "id": "document-p34",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Health Oversight Activities </g><g id=\"2\" type=\"format\">– We may disclose your PHI to a health oversight agency for activities authorized by law, including audits, investigations, inspections, licensure or disciplinary actions. These and similar types of activities are necessary for appropriate oversight agencies to monitor the nation’s health care system, government benefit programs, and for the enforcement of civil rights laws. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Actividades de supervisión del sistema de salud </g><g id=\"2\" type=\"format\">– Podemos divulgar su PHI a un organismo de supervisión del sistema de salud para que lleve a cabo actividades autorizadas por ley, como auditorías, investigaciones, inspecciones, otorgamiento de licencias o medidas disciplinarias. Estas y otras actividades similares son necesarias para que los organismos de supervisión competentes vigilen el sistema de salud del país y los programas gubernamentales de beneficios, y hagan cumplir las leyes de derechos civiles. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-0d45b5c44d57fdd9095e4589477807e9ea1d55bdbde513754e46ad3e23cccdc5",
+      "translated": "id-bb6a9635ed623b0c2fb72343bbd8800e6a9585d47ceb29d4728a245f921f8b67"
     },
     {
       "id": "document-p35",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Judicial and Administrative Proceedings </g><g id=\"2\" type=\"format\">– We may disclose your PHI in response to a court or administrative order. We also may disclose information about you in response to a subpoena, discovery request, or other legal process but only if efforts have been made to tell you about the request or to obtain an order protecting the information to be disclosed. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Procedimientos judiciales y administrativos </g><g id=\"2\" type=\"format\">– Podemos divulgar su PHI en respuesta a una orden judicial o administrativa. También podemos divulgar información sobre usted en respuesta a un citatorio, una solicitud de presentación de pruebas u otro trámite legal, pero solo si se han hecho gestiones para informarle de la solicitud o para obtener una orden que proteja la información que se divulgará. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-be1f26c3c2472448bd6d57db728cbb197a15f70a94c93698edd88466e614bde2",
+      "translated": "id-12ca9d4d1bf601ab0689233b80057ff8851dfd0d06848fd249d437bb8f7d748f"
     },
     {
       "id": "document-p36",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Disclosures for Law Enforcement Purposes </g><g id=\"2\" type=\"format\">– We may disclose your PHI to law enforcement officials for these purposes: </g>",
-      "translated": "<g id=\"1\" type=\"format\">Divulgaciones para fines de aplicación de la ley </g><g id=\"2\" type=\"format\">– Podemos divulgar su PHI a las autoridades encargadas de hacer cumplir la ley para los siguientes fines: </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-68655ef0ac61ec81e8485fd3552e12c391ae5c0a38bb07325ade3124fd26c16b",
+      "translated": "id-9c356fff65a467dd0d437a0afeccba16dfbb3901b4f9013c0302677a791df6ce"
     },
     {
       "id": "document-p37",
-      "part": "word/document.xml",
-      "source": "As required by law ",
-      "translated": "Cuando la ley lo exija "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-7f01364e2c5a8f0a7de7a0f0077db72b4c983d95ba53c7a1b811f4857bc16f43",
+      "translated": "id-ac9149ea75f14dd23c9f19b096fb57cab821f9f716a98f98cbe75131e0d38fae"
     },
     {
       "id": "document-p38",
-      "part": "word/document.xml",
-      "source": "In response to a court, grand jury or administrative order, warrant or subpoena ",
-      "translated": "En respuesta a una orden de un tribunal, de un gran jurado o de una autoridad administrativa, a un mandamiento judicial o a un citatorio "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ab94609828486eeac6052322369d5491f8ba31ed06af8ba156128b9dbc066bb5",
+      "translated": "id-76f9e34e880393e26d09dd010efa07b06c9b5af532d7205701dc34db25b9d815"
     },
     {
       "id": "document-p39",
-      "part": "word/document.xml",
-      "source": "To identify or locate a suspect, fugitive, material witness or missing person ",
-      "translated": "Para identificar o localizar a una persona sospechosa, a una persona prófuga, a un testigo clave o a una persona desaparecida "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-90d40b450f36d9823e265a24fd30c5c1adb046c341b2b29238c2d6936d6520f9",
+      "translated": "id-c84ce21a396fc45ae0f275f6ca4fd9b48179d71213e07bd0e6bade91935894bd"
     },
     {
       "id": "document-p40",
-      "part": "word/document.xml",
-      "source": "About an actual or suspected victim of a crime if, under certain limited circumstances, we are unable to obtain that person’s agreement ",
-      "translated": "Para proporcionar información sobre una persona que es o podría ser víctima de un delito si, en determinadas circunstancias limitadas, no podemos obtener su conformidad "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b88ed1805c123eb702ad0adbd0dcc80d6d2cf05851fa9a67b32ab705300ebcc1",
+      "translated": "id-eae2fe276cc0f344c6d391b8233b2ef9a8250787195af611f5b0607da331aa8e"
     },
     {
       "id": "document-p41",
-      "part": "word/document.xml",
-      "source": " To alert a potential victim or victims or intending harm (“duty to warn”) ",
-      "translated": " Para advertir a una o más posibles víctimas de que alguien tiene la intención de causarles daño («deber de advertir») "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-0d54287bbceabf43a9e45fd23203040709cc0ea755f0a523f69df20ddcd17121",
+      "translated": "id-79bd6220a425b025ef4c37b9d018fc6ab266f17d031d31a51d8cee925fd111dc"
     },
     {
       "id": "document-p42",
-      "part": "word/document.xml",
-      "source": "To alert law enforcement officials to a death if we suspect the death may have resulted from criminal conduct ",
-      "translated": "Para informar de una muerte a las autoridades encargadas de hacer cumplir la ley si sospechamos que pudo haber sido consecuencia de una conducta delictiva "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-8b045dad31401fa3e3899f304830079938c6a6d3613c4880865ef578e3b78830",
+      "translated": "id-49752115ee387a470a5bb74255bfd5534b97d83eefff312e16dbb8452a86e0de"
     },
     {
       "id": "document-p43",
-      "part": "word/document.xml",
-      "source": "About crimes that occur at our facilities ",
-      "translated": "Para proporcionar información sobre delitos que ocurran en nuestras instalaciones "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-6ed2342d4c03fd747e001dc0752a27311e8b83f6d92c814895de35ecc316d0e7",
+      "translated": "id-345983fff72a7901ec1da2bc52ccb41c8e91db8c5bd61348665f1a9b152d9860"
     },
     {
       "id": "document-p44",
-      "part": "word/document.xml",
-      "source": "To report a crime, a victim of a crime or a person who committed a crime in emergency circumstances ",
-      "translated": "Para informar, en circunstancias de emergencia, sobre un delito, la víctima de un delito o la persona que lo cometió "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-2012efd2e34531df9a7e27c265b9e6213075b41a529480ed147494fab0063e59",
+      "translated": "id-72a7363b1c81515370f0343bf89d9a42461da4d0e9ecb10c78517c04a5650c45"
     },
     {
       "id": "document-p45",
-      "part": "word/document.xml",
-      "source": "Your Health Information Rights ",
-      "translated": "Sus derechos con respecto a su información médica "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-38f8092dc7a854b1fe54f562de169497e32570673638ee734d44090d2e64c23d",
+      "translated": "id-c178658c596c7a98e652f80877c64069c4d1582a1bf35718f01e08e2649d9273"
     },
     {
       "id": "document-p46",
-      "part": "word/document.xml",
-      "source": "The health and billing records we create and store are the property of Performance Rehab Associates at Lake Norman. The protected health information in it, however, generally belongs to you. You have the right to: ",
-      "translated": "Los expedientes médicos y de facturación que creamos y conservamos son propiedad de Performance Rehab Associates at Lake Norman. Sin embargo, la información médica protegida que contienen, por lo general, le pertenece a usted. Usted tiene derecho a: "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-eddc1d85b8ba3be49f67a71a1623a2fb763952a23b6e53c6a71fc596415e7b3d",
+      "translated": "id-a68bf62481ae6cd06062d3d00f1aa1e2730e215248f4f1baad8b4eeef5a7d07e"
     },
     {
       "id": "document-p47",
-      "part": "word/document.xml",
-      "source": "Receive, read, and ask questions about this notice. Ask us to restrict certain uses and disclosures. You must deliver this request to us in writing. We are not required to grant the request, but we will comply with any request granted. ",
-      "translated": "Recibir y leer este aviso y hacer preguntas sobre su contenido. Pedirnos que limitemos ciertos usos y divulgaciones de su información. Debe presentarnos esta solicitud por escrito. No estamos obligados a aceptarla, pero respetaremos las restricciones que aceptemos. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4503ed0d5f1bb5e997e5e84b8765324c34caf2886296af7a270abd792a22a0ff",
+      "translated": "id-625f1083396b7f656a17a95b9b1e22f274493017f5b46ed84301c78efaa4b344"
     },
     {
       "id": "document-p48",
-      "part": "word/document.xml",
-      "source": "Request and receive from us a paper copy of the most current Notice of Privacy Practices for Protected Health Information (“Notice”). Request that you be allowed to see and get a copy of your protected health information. You may make this request in writing. We have a form available for this type of request. ",
-      "translated": "Solicitar y recibir de nuestra parte una copia impresa de la versión más reciente del Aviso de prácticas de privacidad de la información médica protegida («Aviso»). Solicitar acceso a su información médica protegida para consultarla y obtener una copia. Puede presentar esta solicitud por escrito. Contamos con un formulario para este tipo de solicitud. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e1435679ed303e96d50ceec5b2b90708973321e686f493be37b543b6a4d1156a",
+      "translated": "id-b25e916c1705b9bbdf22aec447d030a061618cdff0536f856b6e1dd6e9c0009a"
     },
     {
       "id": "document-p49",
-      "part": "word/document.xml",
-      "source": "Have us review a denial of access to your health information—except in certain circumstances. Ask us to change your health information. You may give us this request in writing. You may write a statement of disagreement if your request is denied. It will be stored in your medical record, and included with any release of your records. ",
-      "translated": "Pedirnos que revisemos la decisión de negarle el acceso a su información médica, salvo en ciertas circunstancias. Pedirnos que modifiquemos su información médica. Puede presentarnos esta solicitud por escrito. Si se deniega su solicitud, puede expresar su desacuerdo por escrito. Su declaración se conservará en su expediente médico y se incluirá cada vez que se divulgue su expediente. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f720f71b9c1d4c7e291107be6ac78dacea272fd6d9964dab048ca9784b2ac844",
+      "translated": "id-5d0370b4dd660edf19d983e906e665ec2db73ea144df53e33a1491fbc83f640e"
     },
     {
       "id": "document-p50",
-      "part": "word/document.xml",
-      "source": "When you request, we will give you a list of disclosures of your health information. The list will not include disclosures to third-party payers. You may receive this information without charge once every 12 months. We will notify you of the cost involved if you request this information more than once in 12 months. ",
-      "translated": "Si lo solicita, le entregaremos una lista de las divulgaciones de su información médica. La lista no incluirá las divulgaciones a terceros pagadores. Puede recibir esta información sin costo una vez cada 12 meses. Si la solicita más de una vez en un periodo de 12 meses, le informaremos del costo. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-22659e8731db52835121e09a56250ff4554b418c86560c75ac399e955c915fa4",
+      "translated": "id-b7325d2d476743fced201ea933cb535ade33b0959862d499b1e9b44d6dff12bf"
     },
     {
       "id": "document-p51",
-      "part": "word/document.xml",
-      "source": "Ask that your health information be given to you by another means or at another location. Please sign, date, and give us your request in writing. Cancel prior authorizations to use or disclose health information by giving us a written revocation. ",
-      "translated": "Solicitar que le entreguemos su información médica por otro medio o en otro lugar. Preséntenos su solicitud por escrito, con fecha y firma. Revocar autorizaciones previas para usar o divulgar información médica mediante la entrega de una revocación por escrito. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a00e5e8cbebba0218bdd3757bd437970dd561c372785217cd5882839d86fbb9b",
+      "translated": "id-d4690bc764e29b0d078d2c9ab0ca576ab5155bf6c2ef19dcf735eb6b299c7eb5"
     },
     {
       "id": "document-p52",
-      "part": "word/document.xml",
-      "source": "Your revocation does not affect information that has already been released. It also does not affect any action taken before we have it. Sometimes, you cannot cancel an authorization if its purpose was to obtain insurance. ",
-      "translated": "La revocación no afecta la información que ya se haya divulgado ni las medidas que hayamos tomado antes de recibirla. En algunos casos, usted no puede revocar una autorización si la otorgó para obtener un seguro. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b1298df5ec67ed81c9c772051a812dead1054b1d6843d08b9899ec7909d357f7",
+      "translated": "id-f8709afd4467f2586d6e59aa62c5e62a3f754316ea6f38844ab56792a8ebc44b"
     },
     {
       "id": "document-p53",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">To Avert Serious Threat to Health or Safety </g><g id=\"2\" type=\"format\">– We will use and disclose your PHI when we have a “duty to report” under state or federal law because we believe that it is necessary to prevent a serious threat to your health and safety or the health and safety of the public or another person. Any disclosure would be to help prevent a threat. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Para prevenir una amenaza grave para la salud o la seguridad </g><g id=\"2\" type=\"format\">– Usaremos y divulgaremos su información médica protegida cuando tengamos la «obligación de informar» conforme a la ley estatal o federal por considerar que es necesario para prevenir una amenaza grave para su salud y seguridad o para la salud y la seguridad del público o de otra persona. Toda divulgación tendría el propósito de ayudar a prevenir una amenaza. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-7958c75b2e6e314a54ad3b9be3314e2c0d78df72a34d87debe742b3021240df8",
+      "translated": "id-4c42ac66bd2e0faf024997d836d4d0b020f83a6aa8b28cc6d94223d183119710"
     },
     {
       "id": "document-p54",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Coroners, Medical Examiners and Funeral Directors </g><g id=\"2\" type=\"format\">– We may disclose your PHI to a coroner or medical examiner for purposes such as identifying a deceased person and determining cause of death. We also may disclose information to funeral directors so they can carry out their duties. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Funcionarios forenses, médicos forenses y directores de funerarias </g><g id=\"2\" type=\"format\">– Podemos divulgar su información médica protegida a un funcionario forense o a un médico forense para fines como identificar a una persona fallecida y determinar la causa de su muerte. También podemos divulgar información a los directores de funerarias para que desempeñen sus funciones. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-71fee2f6f0c6aed350508bc8752ec9859ca4c1ac1e8d1837da63bd188d4ff186",
+      "translated": "id-7227c6f2305f1e618abca78bc27f8bb2324a48d477f3aa512b8829908d3d8e00"
     },
     {
       "id": "document-p55",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Organ, Eye or Tissue Donation </g><g id=\"2\" type=\"format\">– To facilitate organ, eye or tissue donation and transplantation, we may disclose your PHI to organizations that handle organ procurement, banking or transplantation. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Donación de órganos, ojos o tejidos </g><g id=\"2\" type=\"format\">– Para facilitar la donación y el trasplante de órganos, ojos o tejidos, podemos divulgar su información médica protegida a organizaciones que se encargan de la obtención, la conservación o el trasplante de órganos. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-6a46c8760974e3bb089a30f34b518dca371ddcc62bdf5cef8ac537dae4ea7cf0",
+      "translated": "id-ae9e85581fadb86c8450705de44307850267b82327f33c3019c7cee7b1f14496"
     },
     {
       "id": "document-p56",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Workers Compensation </g><g id=\"2\" type=\"format\">– We may disclose your PHI to the extent necessary to comply with worker’s compensation and similar laws that provide benefits for work-related injuries or illness without regard to fault. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Indemnización por accidentes y enfermedades laborales </g><g id=\"2\" type=\"format\">– Podemos divulgar su información médica protegida en la medida necesaria para cumplir con las leyes de indemnización laboral y otras leyes similares que otorgan prestaciones por lesiones o enfermedades relacionadas con el trabajo, sin importar quién haya tenido la culpa. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-6a934af324dfe2f6471269cb74a194e5e6a09e4f2db520fdfa7d8bb9ae64cf69",
+      "translated": "id-4a1dfb633a31d89c627895b4a5e4b57c7607609ec83fbc4a834b225e15375560"
     },
     {
       "id": "document-p57",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Special Government Functions </g><g id=\"2\" type=\"format\">– If you are a member of the armed forces, we may release your PHI as required by military command authorities. We may also release information about foreign military authority. We may disclose information about you to authorized federal officials for intelligence, counter-intelligence and other national security activities authorized by law. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Funciones gubernamentales especiales </g><g id=\"2\" type=\"format\">– Si usted pertenece a las fuerzas armadas, podemos divulgar su información médica protegida según lo exijan las autoridades del mando militar. También podemos divulgar información sobre autoridades militares extranjeras. Podemos divulgar información sobre usted a funcionarios federales autorizados para actividades de inteligencia, contrainteligencia y otras actividades de seguridad nacional autorizadas por la ley. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-be82c35c198ff466b27ee861af69ae99f4bc9c5243cee764f3f0c038b9b75a1b",
+      "translated": "id-a3d7570e45eedde6c095c7cb5ee0e50f0a46db5c503b2ced1fa3c21946997e7b"
     },
     {
       "id": "document-p58",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Research – </g><g id=\"2\" type=\"format\">We may use and/or disclose your PHI for research projects that are subject to a special review process. If researchers are allowed access to information that information that identifies who you are, we will ask for your permission. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Investigación – </g><g id=\"2\" type=\"format\">Podemos usar su información médica protegida, divulgarla o hacer ambas cosas para proyectos de investigación sujetos a un proceso de revisión especial. Si se permite a los investigadores acceder a información que le identifique, le pediremos su permiso. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-cd09c7831132efd5c53b1850d89af929c1ad58d8ad0021ef9053930071e3a06c",
+      "translated": "id-f508944a99d5a82c0691443be6c6111768f62ba2775758f0a88dc442dadd2bb5"
     },
     {
       "id": "document-p59",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Fundraising </g><g id=\"2\" type=\"format\">– We may contact you with respect to fundraising campaigns. If you do not wish to be contacted for fundraising campaigns, please notify our Privacy Officer in writing. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Recaudación de fondos </g><g id=\"2\" type=\"format\">– Podemos comunicarnos con usted en relación con campañas de recaudación de fondos. Si no desea que nos comuniquemos con usted para estas campañas, notifíquelo por escrito a la persona responsable de privacidad. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-278cf5c6aa57304f15f9ed54312baf521bc39a1f060e41f7c81218d1cc3c8950",
+      "translated": "id-6262fa6ed77acf2b4752dbd838a871bd65749b66f6970fac50ddceb7bd677742"
     },
     {
       "id": "document-p60",
-      "part": "word/document.xml",
-      "source": "AUTHORIZATION ",
-      "translated": "AUTORIZACIÓN "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-0692d623a4165a426a11e882514eafea83c0d1912dc19db7fc55efd2e5318b00",
+      "translated": "id-e5387b8dd48c79b98a947af4d9354830493a50f062e437b8c57976b88abbdb79"
     },
     {
       "id": "document-p61",
-      "part": "word/document.xml",
-      "source": "The following uses and/or disclosures specifically require your express written permission: ",
-      "translated": "Los siguientes usos o divulgaciones, ya sea por separado o en conjunto, requieren su permiso expreso por escrito: "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-efe4a6b604ef41d04518d799c9beb53e2abc53820d1530e29f9e83e9246950f8",
+      "translated": "id-c1af8b340f1495ad9034068dac0842cd3ccb6bb22a6ce7a53b27aeca0b4d6e28"
     },
     {
       "id": "document-p62",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Marketing Purposes </g><g id=\"2\" type=\"format\">– We will not use or disclose your PHI for marketing purposes for which we have accepted payment without your express written permission. However, we may contact you with information about products, services or treatment alternatives directly related to your treatment and care. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Fines de mercadotecnia </g><g id=\"2\" type=\"format\">– Sin su permiso expreso por escrito, no usaremos ni divulgaremos su información médica protegida para actividades de mercadotecnia por las que hayamos aceptado un pago. Sin embargo, podemos comunicarnos con usted para darle información sobre productos, servicios o alternativas de tratamiento directamente relacionados con su tratamiento y atención. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-39e17aae289891cece110090d9fc8a124f450414abca69e30e03ee4fbb91823b",
+      "translated": "id-e97a70b04c266edb73771f1aae7a3a3f321b55f81946c84298d9676e961a2cad"
     },
     {
       "id": "document-p63",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Sale of Health Information </g><g id=\"2\" type=\"format\">– We will not sell your PHI without your written authorization. If you do authorize such a sale, the authorization will disclose that we will receive compensation for the information that you have authorized us to sell. You have the right to revoke the authorization at any time, which will halt any future sale. </g>",
-      "translated": "<g id=\"1\" type=\"format\">Venta de información médica </g><g id=\"2\" type=\"format\">– No venderemos su información médica protegida sin su autorización por escrito. Si usted autoriza la venta, en la autorización se indicará que recibiremos una compensación por la información que nos haya autorizado a vender. Usted tiene derecho a revocar la autorización en cualquier momento, con lo cual se impedirá cualquier venta futura. </g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-96ea0ab9098790a13e73ed3a4a1be3b0f3a63b1d89ad6c50f7fbc2dd968867a6",
+      "translated": "id-cda358bec9dd08ada2fa2c2c89cc66f50178f621563facce7bb2ea1cd22b9016"
     },
     {
       "id": "document-p64",
-      "part": "word/document.xml",
-      "source": "Uses and/or disclosures other than those described in this Notice will be made only with your written authorization. If you do authorize a use and/or disclosure, you have the right to revoke that authorization at any time by submitting a revocation in writing to our Privacy Officer. However, revocation cannot be retroactive and will only impact uses and/or disclosures after the date of revocation.",
-      "translated": "Cualquier uso o divulgación que no se describa en este Aviso se realizará únicamente con su autorización por escrito. Si autoriza el uso de su información, su divulgación o ambas cosas, tiene derecho a revocar la autorización en cualquier momento mediante una revocación por escrito dirigida a la persona responsable de privacidad. La revocación no tiene efectos retroactivos y solo afectará los usos o las divulgaciones posteriores a la fecha de revocación."
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f368d3aab41dcdaa18430cf05cf83fd7d5b17b677ac874be90a984e1cf3a4ff3",
+      "translated": "id-9bc0fd3ef79f1fced6ac3593f89b22ffbac2f8eea0c51126628a0378e08ff5ac"
     },
     {
       "id": "document-p65",
-      "part": "word/document.xml",
-      "source": "Our Responsibilities ",
-      "translated": "Nuestras responsabilidades "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-4d14ece0f4bc6ed2caff172ef5dabeea6382558e02158cb5e6fbb22a9bd68120",
+      "translated": "id-f6e22f4502349de779ab26d351bb7b8f693b04afe1419d90cf458d72c45d6ec2"
     },
     {
       "id": "document-p66",
-      "part": "word/document.xml",
-      "source": "We are required to: ",
-      "translated": "Tenemos la obligación de: "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-b1178bd089f51a19561e299496e7b4a274e481da34c2d7ebc3b6a7b91b640751",
+      "translated": "id-889a9307f5b04ecc43229d0895ec5a044adb5b89102ecc26f4c3b5bc192d009c"
     },
     {
       "id": "document-p67",
-      "part": "word/document.xml",
-      "source": "Keep your protected health information private. ",
-      "translated": "Mantener la confidencialidad de su información médica protegida. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-443f74dd806ddcab64d31244302e5ffa819bad618ceeeeb7373978dac01ab022",
+      "translated": "id-46c4b21c915654996efe245cc0b265b1aecd623974d8a80abd94b30135901b7c"
     },
     {
       "id": "document-p68",
-      "part": "word/document.xml",
-      "source": "Give you this Notice. ",
-      "translated": "Entregarle este Aviso. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-7f9ad9b899f2bba369825e229df02e9d363a12b492d54f4d3d321bf0676e9c9d",
+      "translated": "id-4d159f3aa212ebd94effac7c6b033697698c59597aa60e25aa306758d2f9646e"
     },
     {
       "id": "document-p69",
-      "part": "word/document.xml",
-      "source": "Follow the terms of this Notice. ",
-      "translated": "Cumplir con los términos de este Aviso. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-28ef2bd7b3b52d70b69c9253db1b7cd65dc9a6b1e8e3fa75d94a71bfb65e9dea",
+      "translated": "id-fe53d0a18885e4046ac3690d26078b99e7998a8a00eb07017a9305965720b693"
     },
     {
       "id": "document-p70",
-      "part": "word/document.xml",
-      "source": "We have the right to change our practices regarding the protected health information we maintain. If we make changes, we will updates this Notice. You may receive the most recent copy of this Notice by calling and asking for it or by visiting our office/medical records department to pick one up. ",
-      "translated": "Tenemos derecho a cambiar nuestras prácticas con respecto a la información médica protegida que conservamos. Si hacemos cambios, actualizaremos este Aviso. Puede solicitar por teléfono una copia de la versión más reciente de este Aviso o recogerla en nuestra oficina o en nuestro departamento de expedientes médicos. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-04c6de922330f254befd1be0e8ffcf3f98a4eee4389e02813d5af95f6c6f7279",
+      "translated": "id-2d1163c1680b949feb0d98c5be347764cace5db421c1d71454465e1d894b7cc1"
     },
     {
       "id": "document-p71",
-      "part": "word/document.xml",
-      "source": "To ask for help or complain ",
-      "translated": "Cómo solicitar ayuda o presentar una queja "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-d4d526a39643e2f3191e44aebb1295fc63793ad921ade26dbc305b7d76e4c583",
+      "translated": "id-df2959f88e466e2b093dc8880da3d89c9384335638e4df9a35ab0f30390d0258"
     },
     {
       "id": "document-p72",
-      "part": "word/document.xml",
-      "source": "If you have questions, want more information, or want to report a problem about the handling of your protected health information, you may contact: Kayla Schneider, Office Manager 704-896-1811. If you believe your privacy rights have been violated, you may discuss your concerns with any staff member. You may also file a written complaint with the U.S. Secretary of Health and Human Services. ",
-      "translated": "Si tiene preguntas, desea más información o quiere reportar un problema relacionado con el manejo de su información médica protegida, puede comunicarse con Kayla Schneider, gerente de la oficina, al 704-896-1811. Si considera que se han vulnerado sus derechos de privacidad, puede hablar de sus inquietudes con cualquier miembro de nuestro personal. También puede presentar una queja por escrito ante el titular del Departamento de Salud y Servicios Humanos de los Estados Unidos. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-1bb9f2334b0b4f985039271ab84a144d24a3498574df45a20467949a16a426dc",
+      "translated": "id-c749a0d5df6301f67ee040c3b4223826fc5c211411ed2443c1d824ecfe6f1cb2"
     },
     {
       "id": "document-p73",
-      "part": "word/document.xml",
-      "source": "Notification of family and others ",
-      "translated": "Notificación a familiares y otras personas "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-71fb76f940802b0f47ef82bb22f08c26f0a4fa9e52519460ef6a64620635950c",
+      "translated": "id-9091cc9bd3dab2d148f1f2e37213bcc3154528db26863b4a1cc5d0ad5411b713"
     },
     {
       "id": "document-p74",
-      "part": "word/document.xml",
-      "source": "Unless you object, we may release health information about you to a friend or family member who is involved in you medical care. We may also give information to someone who helps pay for your care. We may tell your family or friends your condition and that you are in a hospital. In addition, we may disclose health information about you to assist in disaster relief efforts. ",
-      "translated": "Salvo que usted se oponga, podemos divulgar su información médica a un amigo o familiar que participe en su atención médica. También podemos dar información a quien ayude a pagar su atención. Podemos informar a sus familiares o amigos sobre su estado de salud y decirles que se encuentra en un hospital. Además, podemos divulgar su información médica para apoyar las labores de auxilio en caso de desastre. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-e8461d7daaa900509ddc4b3be2486ffdfa7ebf80e5445e16ff49e50aa610739e",
+      "translated": "id-4bf884ca6c7748881ab16628abca2deb4b39af4573fea08c6bb87f36f996e18c"
     },
     {
       "id": "document-p75",
-      "part": "word/document.xml",
-      "source": "You have the right and object to this use or disclosure of your information. If you object, we will not use or disclose it. ",
-      "translated": "Usted tiene derecho a oponerse a este uso o divulgación de su información. Si se opone, no la usaremos ni la divulgaremos. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-86e0cc89002891aaba19fc1b453a495e89092b6779bec8ae61d0e9cb6e13bc64",
+      "translated": "id-0571b32d8d56a6b323f9f44837350dbf6f14401dd6e37199a1cc3acff00bb341"
     },
     {
       "id": "document-p76",
-      "part": "word/document.xml",
-      "source": "Some of the ways that we may use and disclose your protected heath information without your authorization are as follows: ",
-      "translated": "Estos son algunos de los casos en los que podemos usar y divulgar su información médica protegida sin su autorización: "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-5ac71d6782de225f569af3fe4d1b2df215bce650ed95b96dc9dd854bb1eb484b",
+      "translated": "id-74b573d0f45e7834893520d678f629fd40e8a5b1414d5ac03ee3df5d215f3d11"
     },
     {
       "id": "document-p77",
-      "part": "word/document.xml",
-      "source": "With medical researchers—if the research has been approved and has policies to protect your privacy. ",
-      "translated": "Podemos compartirla con investigadores médicos si la investigación ha sido aprobada y cuenta con políticas para proteger su privacidad. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-a061e7cd664b6b39cd3b0743bf73309581f2ce88c9aeb55dabaccf1e835ed429",
+      "translated": "id-032537d0b8e6cfc49f99b3ca9a9c0e7fd84b7518efe5b6bce3a89d5aecc4ed42"
     },
     {
       "id": "document-p78",
-      "part": "word/document.xml",
-      "source": "To funeral directors/coroners consistent with applicable law to allow them to carry out their duties. To organ procurement organizations (tissue donation and transplant) or persons who obtain, store, or transplant organs. ",
-      "translated": "Podemos divulgarla a directores de funerarias o a funcionarios forenses, de conformidad con la ley aplicable, para que desempeñen sus funciones. También podemos divulgarla a organizaciones de obtención de órganos (donación y trasplante de tejidos) o a personas que obtienen, conservan o trasplantan órganos. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-97351731bba4946297ebbf1bc04bd4966ce4d7a9da6fd376b8fd997deb18536b",
+      "translated": "id-bbd1eeb9c23a903183535271afc86d6e22ee802b79bf777c8c7040d96e5bfcaf"
     },
     {
       "id": "document-p79",
-      "part": "word/document.xml",
-      "source": "To the Food and Drug Administration (FDA) relating to problems with food, supplements, and products. To comply with workers’ compensation laws—if you make a workers’ compensation claim. ",
-      "translated": "Podemos divulgarla a la Administración de Alimentos y Medicamentos de los Estados Unidos (FDA) en relación con problemas con alimentos, suplementos y productos. También podemos divulgarla para cumplir con las leyes de indemnización laboral si usted presenta una reclamación de indemnización por un accidente o enfermedad laboral. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-836093de07951f2205857bab8e8fe4cdbc3978d9ebf02ce57e2e814cd27ea115",
+      "translated": "id-3585366500d737e2e02db76e95b7bf35cf07acdee025c054382deb6bbe4e86ce"
     },
     {
       "id": "document-p80",
-      "part": "word/document.xml",
-      "source": "For public health and safety purposes as allowed or required by law. ",
-      "translated": "Para fines de salud y seguridad públicas, según lo permita o exija la ley. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-f89149060680da5621f8800de57b5a259a263cdefc60e3aa558b0c8da8d3cfd5",
+      "translated": "id-6fe72813f611eb540b1ec4734b2ab1072251cbad1290d76837ca5a21deb1235a"
     },
     {
       "id": "document-p81",
-      "part": "word/document.xml",
-      "source": "To report suspected abuse or neglect to public authorities. ",
-      "translated": "Para informar a las autoridades públicas de casos en los que se sospeche maltrato o negligencia. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-07b654d75590b23eebbb4848d0d5c0a610b8c98f05dc88e67f80a2c9bcb4aa5c",
+      "translated": "id-543d22eb770164a308b778915cd3149726d276f61b73c18eb7971f3a9e478df8"
     },
     {
       "id": "document-p82",
-      "part": "word/document.xml",
-      "source": "To correctional institutions if you are in jail or prison, as necessary for your health and the health of safety of others. For law enforcement purposes such as when we receive a subpoena, court order, or other legal process, or you are the victim of a crime. ",
-      "translated": "Podemos divulgarla a instituciones penitenciarias si usted se encuentra en una cárcel o prisión, en la medida necesaria para proteger su salud y la salud o la seguridad de otras personas. También podemos divulgarla para fines de aplicación de la ley, por ejemplo, cuando recibamos un citatorio, una orden judicial u otro requerimiento legal, o si usted es víctima de un delito. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-45fa1bd774bd9d5c8bb9be372ce24ebe1b4ad5118532ecb26df998d69487c24a",
+      "translated": "id-cbf6e7d9973da1fa4a5755eccc921265a6a2c3ecaafc9a2b49f4c5fd84f1ccc0"
     },
     {
       "id": "document-p83",
-      "part": "word/document.xml",
-      "source": "For health and safety oversight activities for examples, we may share health information with the Department of Health. For disaster relief purposes for example, we may share health information with disaster relief agencies to assist in notification of your condition to family or others. ",
-      "translated": "Para actividades de supervisión de la salud y la seguridad, podemos, por ejemplo, compartir información médica con el Departamento de Salud. En caso de desastre, podemos compartir información médica con organismos de auxilio para ayudarles a informar a sus familiares u otras personas sobre su estado de salud. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ad0d0c55c38c25cdc2d18b8ffe0ce54e727b3286a0baa4edc15d54d6f7e89e3d",
+      "translated": "id-0324cbbb86beec3a769bf8e1ff4e6c3455ba476ee79d75d87081f296b2ab4b7c"
     },
     {
       "id": "document-p84",
-      "part": "word/document.xml",
-      "source": "For work-related conditions that could affect employee health for example, an employer may ask us to assess health risks on a job site. To the military authorities of U.S. and foreign military personnel for example, the law may require us to provide information necessary to a military mission. ",
-      "translated": "Cuando las condiciones laborales puedan afectar la salud del personal, un empleador puede, por ejemplo, pedirnos que evaluemos los riesgos para la salud en un lugar de trabajo. Podemos divulgar información a las autoridades militares a las que esté adscrito el personal militar estadounidense o extranjero. Por ejemplo, la ley puede exigirnos que proporcionemos información necesaria para una misión militar. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-ab287193e16fca1007f52bf2c420033e0ad21bbcd0bc54c36e4177efd693cf54",
+      "translated": "id-ec34e2caa90d23cdade187096ae78f73764272b9293d420edc8aeb82535293a9"
     },
     {
       "id": "document-p85",
-      "part": "word/document.xml",
-      "source": "In the course of judicial/administrative proceedings at your request, or as directed by a subpoena or court order. For specialized government functions for example, we may share information for national security purpose. ",
-      "translated": "En el curso de procedimientos judiciales o administrativos, a petición de usted o en cumplimiento de un citatorio o de una orden judicial. Para funciones gubernamentales especializadas, podemos, por ejemplo, compartir información con fines de seguridad nacional. "
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-6ea83010edbf3e13b4492053245321fe14757cc5fa38f90c97b6cd44d57690a4",
+      "translated": "id-ed2fca818235661ca4e69a9fd89da36218994ba34b414beba1df4b38c810de21"
     },
     {
       "id": "document-p86",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">Other uses and disclosures of protected health information: </g><g id=\"2\" type=\"format\">Uses and disclosures not in the Notice will be made only as allowed or required by law or with your written authorization.</g>",
-      "translated": "<g id=\"1\" type=\"format\">Otros usos y divulgaciones de la información médica protegida: </g><g id=\"2\" type=\"format\">Los usos y las divulgaciones que no se describan en este Aviso se realizarán únicamente según lo permita o exija la ley o con su autorización por escrito.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-38cc5aa8d6d8451a4cd1989e3119dbd38140161d35dbbd65ac96f2bc40fdb5ad",
+      "translated": "id-c75ab945f9e697462f98552786e97d6c8496de5a45a47f17670d5e8ca763a97a"
     },
     {
       "id": "document-p87",
-      "part": "word/document.xml",
-      "source": "<g id=\"1\" type=\"format\">You will now sign a </g><g id=\"2\" type=\"format\">HIPAA COMPLIANCE & ACKNOWLEDGMENT FORM </g><g id=\"3\" type=\"format\">stating that this information has been provided to you at the time of service.</g>",
-      "translated": "<g id=\"1\" type=\"format\">A continuación, usted firmará un </g><g id=\"2\" type=\"format\">FORMULARIO DE CUMPLIMIENTO DE LA LEY HIPAA Y ACUSE DE RECIBO </g><g id=\"3\" type=\"format\">en el que constará que recibió esta información en el momento de la atención.</g>"
+      "part": "id-c282ade051eceddc2d15ed2e9d196ce2201d69784a25c7f95861529f4111a092",
+      "source": "id-6103065c381e69991b50c81d364b023b2d2466ce9ddc1249dd1bd4be14578097",
+      "translated": "id-8fb62b5b39b92122b0a04ec6e5e79a7ac92ef5714e7a0246d0ada3a337330ef8"
     },
     {
       "id": "footer1-p88",
-      "part": "word/footer1.xml",
-      "source": "<g id=\"1\" type=\"format\">19315 W. Catawba Ave. </g><g id=\"2\" type=\"format\"> Suite 100  Cornelius  NC 28031</g><g id=\"3\" type=\"format\">(P) </g><x id=\"4\" type=\"tab\"/><g id=\"5\" type=\"format\">704.896.1811</g><g id=\"6\" type=\"format\">(F) </g><x id=\"7\" type=\"tab\"/><g id=\"8\" type=\"format\">704.896.1812</g>",
-      "translated": "<g id=\"1\" type=\"format\">19315 W. Catawba Ave. </g><g id=\"2\" type=\"format\"> Suite 100  Cornelius  NC 28031</g><g id=\"3\" type=\"format\">(Tel.) </g><x id=\"4\" type=\"tab\"/><g id=\"5\" type=\"format\">704.896.1811</g><g id=\"6\" type=\"format\">(Fax) </g><x id=\"7\" type=\"tab\"/><g id=\"8\" type=\"format\">704.896.1812</g>"
+      "part": "id-566625a66eec77e45914edf4c212c906367d33e9747c69faf72362efbca34c02",
+      "source": "id-f933509dbccd1959b4390f170e071b9d3823a90c8411268af8090468a03431bf",
+      "translated": "id-adcc1a6ecd7c4bd6ad0e184ce42563469f5834765af054fd05058add81d8c2b9"
     },
     {
       "id": "footer2-p89",
-      "part": "word/footer2.xml",
-      "source": "<g id=\"1\" type=\"format\">19315 W. Catawba Ave. </g><g id=\"2\" type=\"format\"> Suite 100  Cornelius  NC 28031</g><g id=\"3\" type=\"format\">(P) </g><x id=\"4\" type=\"tab\"/><g id=\"5\" type=\"format\">704.896.1811</g><g id=\"6\" type=\"format\">(F) </g><x id=\"7\" type=\"tab\"/><g id=\"8\" type=\"format\">704.896.1812</g>",
-      "translated": "<g id=\"1\" type=\"format\">19315 W. Catawba Ave. </g><g id=\"2\" type=\"format\"> Suite 100  Cornelius  NC 28031</g><g id=\"3\" type=\"format\">(Tel.) </g><x id=\"4\" type=\"tab\"/><g id=\"5\" type=\"format\">704.896.1811</g><g id=\"6\" type=\"format\">(Fax) </g><x id=\"7\" type=\"tab\"/><g id=\"8\" type=\"format\">704.896.1812</g>"
+      "part": "id-a76ea26673fe3f18aaa2edfc24d7c2a0c378f94fb46a030af559b84e4037f92a",
+      "source": "id-f933509dbccd1959b4390f170e071b9d3823a90c8411268af8090468a03431bf",
+      "translated": "id-adcc1a6ecd7c4bd6ad0e184ce42563469f5834765af054fd05058add81d8c2b9"
     },
     {
       "id": "header1-p90",
-      "part": "word/header1.xml",
-      "source": "<x id=\"1\" type=\"drawing\"/><g id=\"2\" type=\"format\"> Notice of Privacy Practices </g>",
-      "translated": "<x id=\"1\" type=\"drawing\"/><g id=\"2\" type=\"format\"> Aviso de prácticas de privacidad </g>"
+      "part": "id-206e60e7b1af3d3c3138c5da530590915ce89c3ebc92ad3d1a849e7c9c1799c3",
+      "source": "id-0b2ebf36290dc2c6c65b039428d6f908c06a63d6c5d3827f82fe3af5372c9c05",
+      "translated": "id-bad0cc4282aede2e0e1703549a53aa3382e3dda2f39d072d4a137970a5b50e15"
     },
     {
       "id": "header1-p91",
-      "part": "word/header1.xml",
-      "source": "(Revised 5/5/2017) ",
-      "translated": "(Revisado el 5 de mayo de 2017) "
+      "part": "id-206e60e7b1af3d3c3138c5da530590915ce89c3ebc92ad3d1a849e7c9c1799c3",
+      "source": "id-f0f7fb5d5f1de35d3560514b8cf0294d31776297ad8fe13cea3a120fee2221dd",
+      "translated": "id-3335ff61d2ab5e45ef891ad9b23544b344ce08420d3b4d952225ec9a80d35bea"
     }
-  ]
+  ],
+  "_provenance": {
+    "sources": [
+      "https://github.com/apache/poi/blob/f63b77bb7497d950073969f9d418f2270dd87edd/test-data/integration/stress016.docx"
+    ],
+    "encoding": "id- followed by SHA-256 of UTF-8 text"
+  }
 }

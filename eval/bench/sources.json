@@ -1,0 +1,746 @@
+{
+  "projects": [
+    {
+      "repo": "AntennaPod/AntennaPod",
+      "commit": "007511ea42dc3b5510be72adf52c8e3f43bb91c3",
+      "license": "GPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "AppFlowy-IO/AppFlowy-Editor",
+      "commit": "81427fbf5bb9a744bf59d5559a1dd57c8902ecc6",
+      "license": "AGPL-3.0 or MPL-2.0",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "Charca/astro-blog-template",
+      "commit": "478c018deff7b8adbe4416a30b8d284305dfa5f9",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "Dimillian/IceCubesApp",
+      "commit": "98098b9c4b5928f89f338203193c2bf40ab7f38c",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "OSS"
+      ]
+    },
+    {
+      "repo": "FossifyOrg/Calendar",
+      "commit": "7f1e9b10f0ccf74c67d9093aa679b2449f6d9aca",
+      "license": "GPL-3.0",
+      "benchmarks": [
+        "OSS"
+      ]
+    },
+    {
+      "repo": "Heroic-Games-Launcher/HeroicGamesLauncher",
+      "commit": "949e7cb620ba1e46b4a16755bdbd3f2e5846ba86",
+      "license": "GPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "Improwised/jovVix",
+      "commit": "fd16e6ba8e0ed425b1e63bf073a30c5812b9b255",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "prelaunch"
+      ]
+    },
+    {
+      "repo": "Kacper-Ksiazek/ord-frontend",
+      "commit": "2de33a43c2e48abd8f944802b03ccec76d72458a",
+      "license": "No license identified",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "Kareadita/Kavita",
+      "commit": "efeb37f84a59cc9b8f846cfb0137d80b10193dd1",
+      "license": "GPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "Luen/crag-stats",
+      "commit": "1cf02343e2f1a60267d4a37be2168dd8b3361d46",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "prelaunch"
+      ]
+    },
+    {
+      "repo": "MaheshGitH/expensetracker",
+      "commit": "9b795b65242374606ce665ee255c92b0e45f02ac",
+      "license": "No license identified",
+      "benchmarks": [
+        "prelaunch"
+      ]
+    },
+    {
+      "repo": "MrKai77/Loop",
+      "commit": "cb246f020fb6450102d75a44e3a96627a5eae4c2",
+      "license": "GPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "Na5co/polygo",
+      "commit": "f8726ab5184b49a01048a43a6337c56c442913b2",
+      "license": "MIT",
+      "benchmarks": [
+        "comparison"
+      ]
+    },
+    {
+      "repo": "Pedro-Revez-Silva/shelfarr",
+      "commit": "7624b07096ed01e46c94a92a8ddb41351cf2161e",
+      "license": "GPL-3.0",
+      "benchmarks": [
+        "prelaunch"
+      ]
+    },
+    {
+      "repo": "Ranchero-Software/NetNewsWire",
+      "commit": "95c309f1fc745b18abacfec07b243b7371292e57",
+      "license": "MIT",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "RocketChat/Rocket.Chat",
+      "commit": "fb1b71e656b705781c74571c25520860531fd529",
+      "license": "MIT with separate EE terms",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "ShayHill/docx2python",
+      "commit": "66b1ae3e24ffa7040ed5244490ce2872ac2e86bb",
+      "license": "MIT",
+      "benchmarks": [
+        "replay"
+      ]
+    },
+    {
+      "repo": "TandoorRecipes/recipes",
+      "commit": "846bcd642310915fab850dd0eb14322deb1d97a9",
+      "license": "AGPL-3.0 with Commons Clause",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "TeamNewPipe/NewPipe",
+      "commit": "d7c503642a919a7c1575d0d981384d32ab1bc750",
+      "license": "GPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "ahfarmer/calculator",
+      "commit": "37b56077e78b82bf2088ec993d55becb47538de9",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "amannn/next-intl",
+      "commit": "19675be7ef183b7dcf406e3d604075e8820ee4dc",
+      "license": "MIT",
+      "benchmarks": [
+        "OSS"
+      ]
+    },
+    {
+      "repo": "android/architecture-samples",
+      "commit": "ee66e1526b84c026615df032c705842b7d2a521f",
+      "license": "Apache-2.0",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "android/compose-samples",
+      "commit": "924e1b5587f54f1a8b48c39aee0f30c2f503f97d",
+      "license": "Apache-2.0",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "android/sunflower",
+      "commit": "2a357a31551bb53f3fe80382a9ce6d30bcc8b960",
+      "license": "Apache-2.0",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "angular-university/angular-course",
+      "commit": "53d20adbc9cc6324f74534c98cdb56775d21747c",
+      "license": "MIT",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "apache/poi",
+      "commit": "f63b77bb7497d950073969f9d418f2270dd87edd",
+      "license": "Apache-2.0",
+      "benchmarks": [
+        "replay"
+      ]
+    },
+    {
+      "repo": "apple/sample-food-truck",
+      "commit": "3954a769e99f3cc53297d94f2b960ceb2665b3d6",
+      "license": "MIT",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "art29/luggage-checker",
+      "commit": "871115e4cf376dab9d130c42ef3ddf3eee0f7d81",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "basecamp/fizzy",
+      "commit": "e1768522fab84f73d1c5877b3a0ad9667f9f7175",
+      "license": "O’Saasy",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "calcom/cal.com",
+      "commit": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+      "license": "MIT",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "chatwoot/chatwoot",
+      "commit": "d372548ec7fdbe71ca9a31fa50513a2578a28e39",
+      "license": "MIT with enterprise exceptions",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "coteditor/CotEditor",
+      "commit": "ef131a6b27199d5cdcec84677ded9cd130b83051",
+      "license": "Apache-2.0 code, CC BY-NC-ND 4.0 images",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "deckerst/aves",
+      "commit": "2294414387bba63ef1569a384124cdf59bf1d5e1",
+      "license": "BSD-3-Clause",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "diaspora/diaspora",
+      "commit": "d382e334db882976a42e39a90e00cfe2619c3398",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "django-cms/django-cms",
+      "commit": "2cf87898d5562b319bd905e7789d0fd6b5f99c00",
+      "license": "BSD-3-Clause",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "django-oscar/django-oscar",
+      "commit": "4890ee2a01465c6a4cf0b69302081606b1ee9eac",
+      "license": "BSD-3-Clause",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "django/djangoproject.com",
+      "commit": "b91ffed249451436fc291a2fc7f22e00ea2bebc1",
+      "license": "BSD-3-Clause",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "electron/electron-quick-start",
+      "commit": "0ad340c06a39e75ea804c7cdeb3e0c3d17f47ebd",
+      "license": "CC0-1.0",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "electron/electron-quick-start-typescript",
+      "commit": "eb58abdbd1dd8cb0d2df9608fccf12ad989a189b",
+      "license": "CC0-1.0",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "electron/simple-samples",
+      "commit": "3e4372b0273272ce40a267ad4d583cd6201aa540",
+      "license": "MIT",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "elk-zone/elk",
+      "commit": "8b6ffc779891afa4282fd50545e90719a5e575b7",
+      "license": "MIT",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "ever-co/ever-gauzy",
+      "commit": "1d8042915676e0472f313692687064786c117b7e",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "felangel/bloc",
+      "commit": "57a02264a155b6146deffbce7c0f19a4d8b2bbb5",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "flame-engine/flame",
+      "commit": "516f7d8ec17e845b92120fbc5ecac0aa1c712e64",
+      "license": "MIT",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "forem/forem",
+      "commit": "fabab3b013c3020ee98e210a1742a75af3074c02",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "gokadzev/Musify",
+      "commit": "e9e4b094d9e057bd2bf62114f55d9dc4ec6653f7",
+      "license": "GPL-3.0",
+      "benchmarks": [
+        "OSS"
+      ]
+    },
+    {
+      "repo": "gothinkster/angular-realworld-example-app",
+      "commit": "a7a19c511b0b25aab1d929a4c0fe6ba55aaeff5c",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "gothinkster/react-redux-realworld-example-app",
+      "commit": "ee72eba4056392c95a27bc48d385d3f54ba38a18",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "gothinkster/vue-realworld-example-app",
+      "commit": "d461064469586211b0d9c87457e47093e8e6116e",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "hoppscotch/hoppscotch",
+      "commit": "6177eae1875ea4cc8fc46604d65bf85478912d85",
+      "license": "MIT",
+      "benchmarks": [
+        "OSS"
+      ]
+    },
+    {
+      "repo": "huntabyte/shadcn-svelte",
+      "commit": "bca34ee5996de4a66df8be376961b09a1d95cdb2",
+      "license": "MIT",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "immich-app/immich",
+      "commit": "7b27863b13d7ec52340e87637d71a39aa8d7efc0",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "OSS"
+      ]
+    },
+    {
+      "repo": "imputnet/cobalt",
+      "commit": "a636575b09de1fc55d9b8cd98cac88f5f2f16b42",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "ixartz/Next-js-Boilerplate",
+      "commit": "bdb82ed7a8527830f67c11cd9964d57386f30d97",
+      "license": "MIT",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "karakeep-app/karakeep",
+      "commit": "27bf814dad41e572550b4d0deb9aaaab37f6d0d6",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "krille-chan/fluffychat",
+      "commit": "38b86d00a910743162fec19b409daef754f27e8c",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "lin-xin/vue-manage-system",
+      "commit": "6a7019ec1a74cc05297d18647a5f944c242d468a",
+      "license": "MIT",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "linkwarden/linkwarden",
+      "commit": "9c83eff065611f237ea8f433106fdd312768d32e",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "lobehub/lobe-chat",
+      "commit": "6e813010db5acc3053cc0b7bfe411b2a35153720",
+      "license": "LobeHub Community License",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "lobsters/lobsters",
+      "commit": "4a13ad12c4519ef361e2871fd79a837f5b6e64d6",
+      "license": "BSD-3-Clause",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "markhorn-dev/astro-nano",
+      "commit": "66aa017d614828ba5dba02a9e51a1a714850ad31",
+      "license": "MIT",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "mastodon/mastodon",
+      "commit": "a458489bdeca95646665d9cffe5682de68a96e9b",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "OSS"
+      ]
+    },
+    {
+      "repo": "nalexn/clean-architecture-swiftui",
+      "commit": "9eca97b8cfff96a14084b564b1fefd949c93d232",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "nicbet/toodle",
+      "commit": "dd3a0bf6a53010ae5cdf3ef8b4222ada941e7cf4",
+      "license": "MIT",
+      "benchmarks": [
+        "replay"
+      ]
+    },
+    {
+      "repo": "nuxt-ui-templates/dashboard",
+      "commit": "97a4426ccdf0c61c3574871103e4c0dd37953da3",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "nuxt-ui-templates/landing",
+      "commit": "f47332b338526c19f4587e847e4eddf6f33ea612",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "nuxt-ui-templates/saas",
+      "commit": "ebe1cd2f9bfae99ea1fe5b819e59741e8e114ac4",
+      "license": "MIT",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "oldboyxx/jira_clone",
+      "commit": "26a9e77b1789fef9cb43edb5d6018cf1663cf035",
+      "license": "MIT",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "open-webui/open-webui",
+      "commit": "8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4",
+      "license": "Open WebUI License",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "pretix/pretix",
+      "commit": "2d9659cccd3ebff49feb9ddd7f1011733ec2dcd5",
+      "license": "AGPL-3.0 with exceptions",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "rails/rails-contributors",
+      "commit": "8a935966f7e7de4c06919619cfd32fd4a1c3a259",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "reduxjs/redux-templates",
+      "commit": "37f05cfd6e9ec235c202e816e083aeee578135bb",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "satnaing/astro-paper",
+      "commit": "217c4e3362aa481951a6e1cc8ebde4a468f1074c",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "satnaing/shadcn-admin",
+      "commit": "76b0248cb6a1fa6ab60c6de80a2f242cf2b3878f",
+      "license": "MIT",
+      "benchmarks": [
+        "prelaunch"
+      ]
+    },
+    {
+      "repo": "suitenumerique/calendars",
+      "commit": "de766e14ce322a5ff7b7c7e8b36b8ba616ba60cf",
+      "license": "MIT",
+      "benchmarks": [
+        "prelaunch"
+      ]
+    },
+    {
+      "repo": "sveltejs/realworld",
+      "commit": "df796708040f5200ec572b28ab7f88ecee5794dd",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "tastejs/todomvc",
+      "commit": "ff43b02e59dfa604386bb382034b2cd07c2bcd8a",
+      "license": "MIT with component exceptions",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "themesberg/flowbite-svelte-admin-dashboard",
+      "commit": "171b17eb7e4744d042abd3710047cb9acef27b5d",
+      "license": "No license identified",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "thunder-app/thunder",
+      "commit": "f5d9a1a5dddec26cdf98ab7fa2b6fd5c8a60c9db",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "twostraws/Unwrap",
+      "commit": "45db5188b02edf13cb8f4195551b8ddf18f3ca68",
+      "license": "MIT code, restricted content",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "vercel/commerce",
+      "commit": "f7521d57d29f0eb3d23c1399cf9bb299d61fcd21",
+      "license": "MIT",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "vercel/nextjs-postgres-auth-starter",
+      "commit": "fde8ecf1da9337223081f70cf88b420060039d6e",
+      "license": "No license identified",
+      "benchmarks": [
+        "frameworks"
+      ]
+    },
+    {
+      "repo": "vercel/nextjs-subscription-payments",
+      "commit": "bdd0813206e47e6b218d42f15a7976c8a0d3c3eb",
+      "license": "MIT",
+      "benchmarks": [
+        "framework-holdout"
+      ]
+    },
+    {
+      "repo": "wagtail/wagtail",
+      "commit": "21e272e03e7bf8cff1a08c2ce6e048e8b96b28f2",
+      "license": "BSD-3-Clause",
+      "benchmarks": [
+        "OSS"
+      ]
+    },
+    {
+      "repo": "wger-project/flutter",
+      "commit": "0c0ff53de0c8ad03f8ed72a1bb325033779e7c4f",
+      "license": "AGPL-3.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "withastro/starlight",
+      "commit": "38ba094af1d8ce0568a3c4ebe75d30bb953e251b",
+      "license": "MIT",
+      "benchmarks": [
+        "catalogs"
+      ]
+    },
+    {
+      "repo": "withastro/starlight",
+      "commit": "a1a9a184440b3c1efcc482e407c7c63b6763e6cf",
+      "license": "MIT",
+      "benchmarks": [
+        "OSS"
+      ]
+    },
+    {
+      "repo": "zulip/zulip",
+      "commit": "195f97894e70bf57735ae278d47d9c2eff813591",
+      "license": "Apache-2.0",
+      "benchmarks": [
+        "catalogs"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "file": "sop-lay-down-tubulars.docx",
+      "repo": "ShayHill/docx2python",
+      "path": "tests/resources/240-DOP-1013A Lay Down Tubulars.docx",
+      "sha256": "c29e83dcc0b9d18e904849ec6e20ee93e91f9561a3d666deffee26740da4fe9e"
+    },
+    {
+      "file": "hipaa-privacy-notice.docx",
+      "repo": "apache/poi",
+      "path": "test-data/integration/stress016.docx",
+      "sha256": "cebd91383486a63d4d9a79b77fc771faa6ccfdb081a5e72b5d358eddfb640f75"
+    },
+    {
+      "file": "scientific-manuscript.docx",
+      "repo": "apache/poi",
+      "path": "test-data/integration/stress014.docx",
+      "sha256": "958cc680955ae5ef86bee0834a762996b53a0e5c0c9016d99cd59b2989bcff8b"
+    },
+    {
+      "file": "nci-seer-52p-stress.docx",
+      "repo": "apache/poi",
+      "path": "test-data/document/bug59058.docx",
+      "sha256": "89d0abb8eed1a58f262c49c386f74d8a82798d6344bed690d66b389514f0751c"
+    },
+    {
+      "file": "consulate-visa-form-footnotes.docx",
+      "repo": "apache/poi",
+      "path": "test-data/document/form_footnotes.docx",
+      "sha256": "a890294bfbdc63f6d03eab61efc1e98cb51d59f0920541150dd7082f9bdf31f1"
+    },
+    {
+      "file": "tracked-changes-revisions.docx",
+      "repo": "apache/poi",
+      "path": "test-data/document/delins.docx",
+      "sha256": "7ecad102602586be7f1371f117fc567ea47f3ed0ca703b353e003002f1ff8d3f"
+    }
+  ]
+}
