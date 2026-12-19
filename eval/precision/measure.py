@@ -18,7 +18,7 @@ def interval(N,n,x,alpha):
     return lower(x),N-lower(n-x)
 
 seen=set();keys=set()
-for rnd in (1,2,3):
+for rnd in (1,2,3,4):
     draw=json.loads((root/f'draw{rnd}.json').read_text())
     with (root/f'review{rnd}.csv').open() as f:rows=list(csv.DictReader(f))
     ids=[r['id'] for r in rows]
@@ -51,7 +51,7 @@ for rnd in (1,2,3):
     keys.update(current)
 # Sensitivity to different diagnostics on the same translation.
 previous=set()
-for rnd in (1,2,3):
+for rnd in (1,2,3,4):
     with (root/f'review{rnd}.csv').open() as f: rows=list(csv.DictReader(f))
     def key(r):return r['repo'],r['locale'],r['key']
     fresh=[r for r in rows if key(r) not in previous]
