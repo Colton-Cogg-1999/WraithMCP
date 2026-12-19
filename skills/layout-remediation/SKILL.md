@@ -5,6 +5,8 @@ description: Fix rendered localization layout defects (clipped/truncated text, o
 
 # layout-remediation
 
+Never relax the app's validation, tests or type checks to make localization pass. Stop and report the failure instead.
+
 Follow the ladder strictly in order. Each rung is cheaper and safer than the next.
 
 MCP tool names below are the Wraith server's tools (in Claude Code: `mcp__wraith__<name>`). New-tool arguments mirror the CLI flags in camelCase.

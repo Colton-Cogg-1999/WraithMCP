@@ -5,6 +5,8 @@ description: Run a diagnostic-only quality audit of translated strings in their 
 
 # qe-review
 
+Never relax the app's validation, tests or type checks to make localization pass. Stop and report the failure instead.
+
 QE is a **diagnostic-only** audit by default. Never automatically post-edit catalogs without explicit authorization. Wraith calls no model; it prepares file-scoped tasks with full style/glossary/locale/visual context and stores pinned verdicts.
 
 MCP tool names below are the Wraith server's tools (in Claude Code: `mcp__wraith__<name>`).

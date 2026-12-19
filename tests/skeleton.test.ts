@@ -147,3 +147,20 @@ describe("Milestone 1: Skeleton, Store, Init, Status & MCP Server", () => {
     expect(mcp).toBeDefined();
   });
 });
+
+it("installs the app validation safeguard once in new and existing agent instructions", () => {
+  const dir = makeTempDir();
+  const rule = "Never relax the app's validation, tests or type checks to make localization pass. Stop and report the failure instead.";
+  initProject({ rootDir: dir });
+  const agents = path.join(dir, "AGENTS.md");
+  expect(fs.readFileSync(agents, "utf8")).toContain(rule);
+  const claude = path.join(dir, "CLAUDE.md");
+  const prior = "Project notes\n<!-- wraith:rule -->\nRun wraith check.\n";
+  fs.writeFileSync(claude, prior);
+  initProject({ rootDir: dir });
+  expect(initProject({ rootDir: dir }).agentFilesUpdated).toEqual([]);
+  expect(fs.readFileSync(claude, "utf8")).toContain(prior);
+  for (const file of [agents, claude, "skills/localize-pr/SKILL.md", "skills/i18n-prep/SKILL.md"]) {
+    expect(fs.readFileSync(file, "utf8").split(rule)).toHaveLength(2);
+  }
+});

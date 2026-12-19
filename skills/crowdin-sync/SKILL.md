@@ -5,6 +5,8 @@ description: Send translations to Crowdin for human review and bring approved on
 
 # crowdin-sync
 
+Never relax the app's validation, tests or type checks to make localization pass. Stop and report the failure instead.
+
 Wraith exports XLIFF 1.2, which is the dialect Crowdin documents: `<note>` becomes string context, and `maxwidth` + `size-unit="char"` becomes the max length. The Crowdin CLI moves the files. Wraith never stores Crowdin credentials: the CLI reads them from environment variables.
 
 MCP tool names below are the Wraith server's tools (in Claude Code: `mcp__wraith__<name>`). Arguments mirror the CLI flags in camelCase.

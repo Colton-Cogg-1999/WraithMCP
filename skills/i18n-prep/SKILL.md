@@ -5,6 +5,8 @@ description: Make a codebase localization-ready before any translation happens â
 
 # i18n-prep
 
+Never relax the app's validation, tests or type checks to make localization pass. Stop and report the failure instead.
+
 Deterministic first. Wraith reports; you refactor; Wraith re-verifies. No translation happens in this skill.
 
 MCP tool names below are the Wraith server's tools (in Claude Code they appear as `mcp__wraith__<name>`). New-tool arguments mirror the CLI flags in camelCase.

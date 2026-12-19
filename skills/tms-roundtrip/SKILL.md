@@ -5,6 +5,8 @@ description: Hand flagged or full translations to human linguists through a TMS 
 
 # tms-roundtrip
 
+Never relax the app's validation, tests or type checks to make localization pass. Stop and report the failure instead.
+
 Export is read-only on the project (writes only to the export directory). Import is the only step that writes catalogs, and it validates exactly like `apply`.
 
 MCP tool names below are the Wraith server's tools (in Claude Code: `mcp__wraith__<name>`). New-tool arguments mirror the CLI flags in camelCase.

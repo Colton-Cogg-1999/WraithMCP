@@ -16,11 +16,13 @@ function existsOrSymlink(p: string): boolean {
 }
 
 export const AGENT_RULE_MARKER = "<!-- wraith:rule -->";
+const VALIDATION_RULE = "- Never relax the app's validation, tests or type checks to make localization pass. Stop and report the failure instead.";
 export const AGENT_RULE_TEXT = `${AGENT_RULE_MARKER}
 ## Localization (Wraith)
 Localization is not done until \`wraith check\` passes.
 - Use Wraith MCP tools (\`scan\`, \`prepare\`, \`apply\`, \`check\`, \`report\`) to translate in context and write locale files through \`apply\`.
 - Never bypass placeholder, plural, glossary, or hardcoded-string checks.
+${VALIDATION_RULE}
 `;
 
 export interface InitOptions {
@@ -96,11 +98,12 @@ export function initProject(options: InitOptions): InitResult {
     for (const rel of targets) {
       const full = resolveConfinedPath(store.rootDir, rel, { label: rel });
       const existingText = fs.existsSync(full) ? fs.readFileSync(full, "utf8") : "";
-      if (!existingText.includes(AGENT_RULE_MARKER) && !existingText.includes("wraith check")) {
+      const alreadyConfigured = existingText.includes(AGENT_RULE_MARKER) || existingText.includes("wraith check");
+      if (!alreadyConfigured || !existingText.includes(VALIDATION_RULE)) {
         const sep = existingText.length > 0 && !existingText.endsWith("\n\n")
           ? existingText.endsWith("\n") ? "\n" : "\n\n"
           : "";
-        atomicWriteFileSync(full, existingText + sep + AGENT_RULE_TEXT);
+        atomicWriteFileSync(full, existingText + sep + (alreadyConfigured ? VALIDATION_RULE + "\n" : AGENT_RULE_TEXT));
         agentFilesUpdated.push(rel);
       }
     }

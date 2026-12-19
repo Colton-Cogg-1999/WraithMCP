@@ -5,6 +5,8 @@ description: Translate only the source-locale keys changed in a pull request int
 
 # localize-pr
 
+Never relax the app's validation, tests or type checks to make localization pass. Stop and report the failure instead.
+
 You are the translator. Wraith is the memory, the rules, and the proof. Scope is the changed keys only.
 
 MCP tool names below are the Wraith server's tools (in Claude Code: `mcp__wraith__<name>`). New-tool arguments mirror the CLI flags in camelCase.
