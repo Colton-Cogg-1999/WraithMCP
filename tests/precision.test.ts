@@ -22,3 +22,9 @@ it("accepts single-category ICU cardinal text retaining the count but protects s
  expect(check("{count} dni","pl").some(p=>p.code==="missing_plural_category")).toBe(true);
  expect(validate("{count, plural, =0{Stopped} other{# days}}","{count}天","zh",["icu"])).not.toEqual([]);
 });
+it("checks a complete Arabic pipe expansion while distinguishing a stray pipe",()=>{
+ const check=(t:string)=>validate("{n}min",t,"ar",["single-brace"],{pluralModel:"vue"});
+ expect(check("الآن|دقيقة|دقيقتان|{n} دقائق|{n} دقيقة|{n} دقيقة").map(p=>p.code)).toEqual(Array(3).fill("implicit_plural_count"));
+ expect(check("الآن|دقيقة|دقيقتان|{v} دقائق|{v} دقيقة|{v} دقيقة")).toContainEqual(expect.objectContaining({code:"placeholder_mismatch"}));
+ expect(check("{n} min | oops")).not.toEqual([]);
+});

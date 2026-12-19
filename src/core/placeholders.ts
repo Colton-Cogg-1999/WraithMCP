@@ -437,7 +437,10 @@ export function validateTranslationString(
     syntaxes.includes("single-brace") &&
     !syntaxes.includes("icu") &&
     !syntaxes.some(s => s.endsWith("-printf"));
-  const isVuePipePlural = isVueSingleBrace && src.vuePipeBranches >= 2;
+  const expanded = options?.pluralModel === "vue" && src.vuePipeBranches === 1 &&
+    /^ar(?:[-_]|$)/i.test(targetLocale) && tgt.vuePipeBranches === 6 &&
+    src.names.some(n => ["n","count"].includes(n));
+  const isVuePipePlural = isVueSingleBrace && (src.vuePipeBranches >= 2 || expanded);
 
   for (const name of src.names) {
     if (src.plurals[name] || src.selects[name]) continue;
@@ -560,7 +563,7 @@ export function validateTranslationString(
         message: `vue-i18n pipe plural collapsed from ${src.vuePipeBranches} branch(es) to ${tgt.vuePipeBranches}; locale "${targetLocale}" needs at least ${requiredCount} plural branches.`,
       });
     }
-    if (src.vuePipeBranches === 1 && tgt.vuePipeBranches > 1) {
+    if (!expanded && src.vuePipeBranches === 1 && tgt.vuePipeBranches > 1) {
       problems.push({
         code: "placeholder_mismatch",
         message: `Stray '|' pipe character in vue-i18n translation accidentally creates a pluralized message (escape as {'|'}).`,
@@ -574,7 +577,7 @@ export function validateTranslationString(
     }
 
     // N8: Validate placeholders PER pipe branch rather than summing counts across the whole message
-    if (src.vuePipeBranches >= 2 && tgt.vuePipeBranches >= 2) {
+    if (isVuePipePlural && tgt.vuePipeBranches >= 2) {
       const srcBranches = splitVuePipeBranches(sourceText).map((b) => extractPlaceholders(b, syntaxes));
       const tgtBranches = splitVuePipeBranches(targetText).map((b) => extractPlaceholders(b, syntaxes));
 
@@ -616,6 +619,15 @@ export function validateTranslationString(
         if (isPluralQuantityBranch) {
           for (const name of requiredInPluralBranch) {
             if ((tb.counts[name] ?? 0) === 0) missingInBranch.add(name);
+          }
+        }
+        if (expanded && i < 3) {
+          for (const name of ["n", "count"]) {
+            if (missingInBranch.delete(name)) problems.push({
+              code: "implicit_plural_count",
+              message: `Arabic branch #${i + 1} omits ${name}. Confirm the fixed quantity.`,
+              details: { branch: i, missing: [name] },
+            });
           }
         }
         if (missingInBranch.size > 0) {
