@@ -73,3 +73,10 @@ it("rejects unbalanced and swapped JSON interpolation delimiters without breakin
  const plural="{n, plural, one {{name} has one} other {{name} has #}}";
  expect(validate(plural,plural,"en",["icu"])).toEqual([]);
 });
+it("keeps omissions in inactive plural forms advisory and blocks repeating forms",()=>{
+ const problems=validate("%{count} files","%{count} Dateien","de",["percent-brace"],{
+   sourcePlurals:{other:"%{count} files"},targetPlurals:{one:"Datei",zero:"Keine",other:"Dateien"}
+ });
+ expect(problems.find(p=>p.details?.variant==="zero")?.advisory).toBe(true);
+ expect(problems.find(p=>p.details?.variant==="other")?.advisory).not.toBe(true);
+});

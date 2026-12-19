@@ -800,7 +800,7 @@ export function validateTranslationString(
       const missingInVariant = missing.filter(n => !implicit.includes(n));
       if (missingInVariant.length > 0) {
         problems.push({
-          advisory: !missingInVariant.some(numeric),
+          advisory: !missingInVariant.some(numeric) || !getPluralCategories(targetLocale).includes(variant as Intl.LDMLPluralRule),
           code: "placeholder_mismatch",
           message: `Plural variant "${variant}" is missing placeholder(s) {${missingInVariant.join("}, {")}}.`,
           details: { variant, missing: missingInVariant },
