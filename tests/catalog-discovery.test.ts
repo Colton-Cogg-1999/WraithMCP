@@ -5,7 +5,8 @@ import path from "node:path";
 import {detectProjectAdapter,loadSourceCatalog,runCheck} from "../src/index.js";
 const dirs:string[]=[];
 export function project(files:Record<string,unknown>){
- const root=fs.mkdtempSync(path.join(os.tmpdir(),"catalogs-"));
+ // macOS exposes its temp directory through a symlink. Use the same physical root as discovery.
+ const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),"catalogs-")));
  dirs.push(root);
  for(const [name,value] of Object.entries(files)){
   const dest=path.join(root,name);
