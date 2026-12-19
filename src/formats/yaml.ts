@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { Document, isMap, isPair, isScalar, parseDocument, YAMLMap } from "yaml";
+import { stringify, Document, isMap, isPair, isScalar, parseDocument, YAMLMap } from "yaml";
 import { atomicWriteFileSync } from "../core/security.js";
 import {
   FormatAdapter,
@@ -95,7 +95,29 @@ export class RailsYamlFormatAdapter implements FormatAdapter {
     const existed = fs.existsSync(filePath);
     let doc: Document;
     if (existed) {
-      doc = parseDocument(fs.readFileSync(filePath, "utf8"));
+      const raw = fs.readFileSync(filePath, "utf8");
+      doc = parseDocument(raw);
+      if (doc.errors.length) throw new Error(doc.errors[0].message);
+      const edits = updates.flatMap(u => {
+        const parts = [locale, ...u.key.split(".")];
+        return u.plurals && Object.keys(u.plurals).length
+          ? Object.entries(u.plurals).map(([k, value]) => ({ parts: [...parts, k], value }))
+          : [{ parts, value: u.value }];
+      }).map(({ parts, value }) => {
+        const scalar = doc.getIn(parts, true);
+        if (!isScalar(scalar) || !scalar.range) return null;
+        const [start, end] = scalar.range;
+        const text = value.includes("\n") ? JSON.stringify(value) : stringify(value, { lineWidth: 0 }).trimEnd();
+        return { start, end, text: text + (raw[end - 1] === "\n" ? "\n" : "") };
+      });
+      if (edits.every(edit => edit !== null)) {
+        let result = raw;
+        for (const edit of edits.sort((a, b) => b.start - a.start)) {
+          result = result.slice(0, edit.start) + edit.text + result.slice(edit.end);
+        }
+        if (options?.write !== false) atomicWriteFileSync(filePath, result);
+        return result;
+      }
     } else {
       doc = parseDocument(`${locale}: {}\n`);
     }
