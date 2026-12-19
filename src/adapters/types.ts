@@ -31,6 +31,7 @@ export interface FrameworkDetection {
   placeholderSyntaxes: PlaceholderSyntax[];
   notes: string[];
   workspaceApps?: string[];
+  systems?: { framework: FrameworkName; path: string }[];
 }
 
 export interface LayoutRiskFinding {

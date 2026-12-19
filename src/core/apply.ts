@@ -93,7 +93,7 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
         {
           key: "*",
           code: "no_adapter",
-          message: "No supported framework/locale setup detected. Set up locale files first.",
+          message: detection.notes[0] ?? "No supported framework/locale setup detected. Set up locale files first.",
         },
       ],
       warnings: [],

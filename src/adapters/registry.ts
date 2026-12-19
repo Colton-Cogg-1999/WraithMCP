@@ -16,7 +16,7 @@ import { SvelteKitAdapter } from "./svelte.js";
 import { FrameworkDetection, ScannerAdapter } from "./types.js";
 import { VueNuxtAdapter } from "./vue.js";
 import { GettextPoFormatAdapter } from "../formats/po.js";
-import { discoverJsonLocaleFiles, jsonCatalogRoots } from "./utils.js";
+import { discoverJsonLocaleFiles, jsonCatalogRoots, walkFiles } from "./utils.js";
 
 const adapters: ScannerAdapter[] = [
   new AngularAdapter(),
@@ -128,14 +128,41 @@ export function detectProjectAdapter(
     }
   }
 
-  let best: { adapter: ScannerAdapter; detection: FrameworkDetection } | null = null;
+  type Match = { adapter: ScannerAdapter; detection: FrameworkDetection };
+  const matches: Match[] = [];
   for (const adapter of adapters) {
-    const det = adapter.detect(absRoot, localesPathOverride);
-    if (det && (!best || det.confidence > best.detection.confidence)) {
-      best = { adapter, detection: det };
+    const detection = adapter.detect(absRoot, localesPathOverride);
+    if (!detection) continue;
+    matches.push({ adapter, detection });
+    if (adapter.id === "vue-nuxt" && !localesPathOverride) {
+      const roots = new Set<string>();
+      for (const file of walkFiles(absRoot, ["app/javascript"], ["node_modules"], new Set([".json"]))) {
+        const rel = path.relative(absRoot, file).split(path.sep).join("/");
+        const prefix = rel.match(/^(.+?\/i18n\/locales?)\//);
+        if (prefix) roots.add(prefix[1]);
+      }
+      for (const dir of roots) {
+        const candidate = adapter.detect(absRoot, dir);
+        if (candidate) matches.push({ adapter, detection: candidate });
+      }
     }
   }
-
+  matches.sort((a, b) => b.detection.confidence - a.detection.confidence);
+  const byRoot = new Map<string, Match>();
+  for (const match of matches) {
+    const { localesDir, localeFiles } = match.detection;
+    if (localesDir && Object.keys(localeFiles).length && !byRoot.has(localesDir)) byRoot.set(localesDir, match);
+  }
+  if (byRoot.size > 1) {
+    const systems = [...byRoot].map(([dir, m]) => ({ framework: m.detection.framework, path: dir }));
+    return { adapter: null, detection: {
+      framework: "unknown", i18nLibrary: null, confidence: 0, localesDir: null,
+      localeFiles: {}, placeholderSyntaxes: [], systems,
+      notes: ["Multiple localization systems. Choose one with wraith init --framework <name> --locales-dir <path>. " +
+        systems.map(s => s.framework + " " + s.path).join(", ")],
+    }};
+  }
+  const best = [...byRoot.values()][0] ?? matches[0];
   if (best) return best;
 
   // Monorepo fallback: inspect workspace sub-packages (e.g. apps/web)

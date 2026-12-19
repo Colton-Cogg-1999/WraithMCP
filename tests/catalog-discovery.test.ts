@@ -78,3 +78,18 @@ it("finds i18n suffixes in shared packages and retains them for new locales",()=
  expect(runCheck({rootDir,scope:"translations"}).totalSourceKeys).toBe(1);
  expect(applyTranslations({rootDir,targetLocale:"fr",translations:[{key:"save",value:"Enregistrer"}]}).filesWritten).toEqual(["packages/i18n/src/locales/fr.i18n.json"]);
 });
+it("requires a choice for Flutter with an iOS catalog",()=>{
+ const rootDir=project({"pubspec.yaml":"dependencies:\n  flutter:\n    sdk: flutter","lib/l10n/intl_en.arb":{title:"Hi"},"ios/App.xcstrings":{sourceLanguage:"en",strings:{hi:{}}}});
+ const r=runCheck({rootDir,scope:"translations"});
+ expect(r.outcome).toBe("INCONCLUSIVE");
+ expect(r.inconclusiveReasons.join(" ")).toMatch(/flutter.*lib\/l10n/i);
+ expect(r.inconclusiveReasons.join(" ")).toMatch(/ios.*ios/);
+ expect(detectProjectAdapter(rootDir).adapter).toBeNull();
+ expect(detectProjectAdapter(rootDir,"flutter").detection.localesDir).toBe("lib/l10n");
+});
+it("enumerates Rails and separate Vue roots",()=>{
+ const rootDir=project({"Gemfile":"gem 'rails'","config/locales/en.yml":"en:\n  title: Hi","package.json":{dependencies:{vue:"3","vue-i18n":"9"}},"app/javascript/widget/i18n/locale/en/ui.json":{title:"Hi"},"app/javascript/dashboard/i18n/locale/en/ui.json":{title:"Hi"}});
+ expect(detectProjectAdapter(rootDir).adapter).toBeNull();
+ const r=runCheck({rootDir,scope:"translations"});
+ for(const name of ["rails","config/locales","vue","dashboard/i18n/locale","widget/i18n/locale"]) expect(r.inconclusiveReasons.join(" ")).toContain(name);
+});
