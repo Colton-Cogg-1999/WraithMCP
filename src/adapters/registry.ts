@@ -306,7 +306,7 @@ export function loadLocaleCatalog(
       const parts = path.dirname(layout ? path.relative(layout.root, file) : file).split(path.sep);
       const index = layout ? (parts[0] === "." ? -1 : 0) : parts.map(canonicalizeLocaleTag).lastIndexOf(locale);
       const useNamespacePrefix = file.endsWith(".json") && index >= 0 &&
-        (layout?.namespaced || files.length > 1 || index < parts.length - 1);
+        ((layout?.namespaced ?? (files.length > 1)) || index < parts.length - 1);
       const ns = [...parts.slice(index + 1), path.basename(file, ".json")].join(".");
 
       for (const [key, entry] of data.entries) {

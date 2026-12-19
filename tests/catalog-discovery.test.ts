@@ -149,3 +149,8 @@ it("discovers Compose resources separately from Android XML",()=>{
  const rootDir=project({"app/src/main/res/values/strings.xml":"<resources/>","shared/src/commonMain/composeResources/values/strings.xml":"<resources/>"});
  expect(detectProjectAdapter(rootDir).detection.systems).toHaveLength(2);
 });
+it("does not reinterpret one namespace as many when iw and he coexist",()=>{
+ const root=project({"package.json":{dependencies:{next:"14"}},"locales/en/common.json":{save:"Save"},"locales/he/common.json":{save:"שמור"},"locales/iw/common.json":{}});
+ const {adapter,detection}=detectProjectAdapter(root);
+ expect(loadSourceCatalog(adapter!,detection,"en").entries.has("save")).toBe(true);
+});

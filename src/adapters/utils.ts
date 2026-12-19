@@ -330,7 +330,9 @@ export function discoverJsonLocaleFiles(
 
     if (Object.keys(localeFiles).length > 0) {
       const lists = Object.values(localeFiles);
-      const namespaced = lists.some(list => list.length > 1 && list.some(f => path.dirname(f) !== abs));
+      const namespaced = lists.some(list =>
+        new Set(list.map(f => path.relative(abs, f).split(path.sep).slice(1).join("/")).filter(Boolean)).size > 1
+      );
       for (const list of lists) jsonCatalogRoots.set(list, { root: abs, namespaced });
       return {
         localesDir: path.relative(rootDir, abs).replace(/\\/g, "/") || ".",
