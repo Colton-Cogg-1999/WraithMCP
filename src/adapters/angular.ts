@@ -8,7 +8,7 @@ import { JsonFormatAdapter } from "../formats/json.js";
 import { ReactNextAdapter } from "./react.js";
 import type { FrameworkDetection, ScannerAdapter, ScanSourceResult } from "./types.js";
 import {
-  discoverJsonLocaleFiles, getAllDependencies, isLikelyUserFacingText, normalizeWhitespace,
+  findCatalogDirs, discoverJsonLocaleFiles, getAllDependencies, isLikelyUserFacingText, normalizeWhitespace,
   readSourceFile, readPackageJson, USER_FACING_ATTRIBUTES, walkFiles,
 } from "./utils.js";
 
@@ -83,7 +83,7 @@ export class AngularAdapter implements ScannerAdapter {
       : "@jsverse/transloco" in deps || "@ngneat/transloco" in deps ? "transloco" : null;
     return {
       framework: "angular", i18nLibrary, confidence: 0.98,
-      ...discoverJsonLocaleFiles(rootDir, override ? [override] : ["public/i18n", "src/assets/i18n", "assets/i18n", "src/i18n", "locales"]),
+      ...discoverJsonLocaleFiles(rootDir, override ? [override] : ["public/i18n", "src/assets/i18n", "assets/i18n", "src/assets/langs", "src/i18n", "locales", ...findCatalogDirs(rootDir, /\/assets\/i18n$/)]),
       placeholderSyntaxes: ["double-mustache"],
       notes: i18nLibrary ? [] : ["Only JSON catalogs are supported. Angular native XLIFF is outside scanner coverage."],
     };
