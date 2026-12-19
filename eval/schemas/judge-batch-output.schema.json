@@ -26,8 +26,8 @@
                 "errors": {
                   "type": "array",
                   "items": {
-                    "type": "object",
                     "additionalProperties": false,
+                    "type": "object",
                     "required": ["category", "severity", "note"],
                     "properties": {
                       "category": {

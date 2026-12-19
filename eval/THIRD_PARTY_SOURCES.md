@@ -107,3 +107,7 @@ Repository licensing does not necessarily cover individual test documents. Fetch
 - [nci-seer-52p-stress.docx](https://github.com/apache/poi/blob/f63b77bb7497d950073969f9d418f2270dd87edd/test-data/document/bug59058.docx) · SHA-256 `89d0abb8eed1a58f262c49c386f74d8a82798d6344bed690d66b389514f0751c`
 - [consulate-visa-form-footnotes.docx](https://github.com/apache/poi/blob/f63b77bb7497d950073969f9d418f2270dd87edd/test-data/document/form_footnotes.docx) · SHA-256 `a890294bfbdc63f6d03eab61efc1e98cb51d59f0920541150dd7082f9bdf31f1`
 - [tracked-changes-revisions.docx](https://github.com/apache/poi/blob/f63b77bb7497d950073969f9d418f2270dd87edd/test-data/document/delins.docx) · SHA-256 `7ecad102602586be7f1371f117fc567ea47f3ed0ca703b353e003002f1ff8d3f`
+
+## Copy check
+
+Run `python3 scripts/check-overlap.py` after populating the cache. CI compares tracked evaluation, audit, test and documentation text against the cache, including DOCX paragraphs. It reports matching paths without printing the matched text. It checks 96 contiguous normalized bytes of prose or 256 for punctuation-heavy syntax. Whitespace, ASCII case, standard headers, import statements, tags and source links are normalized or excluded. This detects substantial verbatim overlaps. It cannot prove authorship, identify every short quotation or read text in screenshots.
