@@ -358,8 +358,18 @@ function braceMismatch(source: string, target: string): string | undefined {
   }
 }
 
+export function suffixContext(key: string, entries: ReadonlyMap<string, {value: string}>, syntaxes: readonly PlaceholderSyntax[]) {
+  if (!syntaxes.includes("double-mustache")) return {};
+  const suffix = /^(.*)_(zero|one|two|few|many|other)$/.exec(key);
+  if (!suffix) return {};
+  const other = entries.get(suffix[1] + "_other");
+  if (!other) return {};
+  return {suffixCategory: suffix[2], familyCount: /\{\{\s*count\s*\}\}/.test(other.value)};
+}
+
 export interface PluralValidationContext {
   suffixCategory?: string;
+  familyCount?: boolean;
   sourcePlurals?: Record<string, string>;
   targetPlurals?: Record<string, string>;
   /** Framework plural model: 'icu' | 'gettext' | 'rails' | 'i18next' | 'vue' */
@@ -441,6 +451,8 @@ export function validateTranslationString(
   const tgtSet = new Set(tgt.names);
   const missing = src.names.filter((n) => !tgtSet.has(n) &&
     !(n === "count" && options?.suffixCategory && singleton(targetLocale, options.suffixCategory)));
+  if (options?.familyCount && options.suffixCategory && !singleton(targetLocale, options.suffixCategory) &&
+      !srcSet.has("count") && !tgtSet.has("count")) missing.push("count");
   const extra = tgt.names.filter((n) => !srcSet.has(n));
 
   if (missing.length > 0 || extra.length > 0) {

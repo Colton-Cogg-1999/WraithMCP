@@ -1,3 +1,5 @@
+import { singleton } from "./singletons.js";
+import { suffixContext } from "./placeholders.js";
 import { resolveCount, type CountCall } from "../adapters/vue-count.js";
 import { resolveReferences } from "./placeholders.js";
 import { isRealPathWithinRoot } from "./security.js";
@@ -590,9 +592,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
           locale,
           detection.placeholderSyntaxes,
           {
-            suffixCategory: detection.placeholderSyntaxes.includes("double-mustache") &&
-              srcCatalog.entries.has(key.replace(/_(zero|one|two|few|many|other)$/, "_other"))
-              ? /_(zero|one|two|few|many|other)$/.exec(key)?.[1] : undefined,
+            ...suffixContext(key, srcCatalog.entries, detection.placeholderSyntaxes),
             sourcePlurals: srcEntry.plurals,
             targetPlurals: tgtEntry.plurals,
             pluralModel,
@@ -904,6 +904,14 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
             (pluralModel === "i18next" || detection.placeholderSyntaxes.includes("double-mustache")) &&
             srcCatalog.entries.has(`${i18nextSuffix[1]}_other`)
           ) {
+            const text = tgtCatalog.entries.get(key)!.value;
+            const suffix = suffixContext(key, srcCatalog.entries, detection.placeholderSyntaxes);
+            if (text.trim() && suffix.familyCount && suffix.suffixCategory &&
+                !singleton(locale, suffix.suffixCategory) && !/\{\{\s*count\s*\}\}/.test(text)) {
+              issues.push({ code: "placeholder_mismatch", severity: "error", key, locale,
+                message: `[${locale}] ${key}: plural branch covers multiple quantities and needs {{count}}.`,
+                details: {missing: ["count"], variant: suffix.suffixCategory} });
+            }
             continue;
           }
           extraByLocale[locale]++;

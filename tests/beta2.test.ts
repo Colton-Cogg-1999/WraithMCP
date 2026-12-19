@@ -149,3 +149,12 @@ it("advises on noisy ICU type conversions and supports strict rules without requ
  expect(runCheck({rootDir,gate:"broken"})).toMatchObject({outcome:"PASS",errorCount:0,warningCount:2});
  expect(runCheck({rootDir,gate:"broken",strictRules:true})).toMatchObject({outcome:"FAIL",errorCount:1});
 });
+it("uses the i18next family count for repeating one and target-only few forms",()=>{
+ const {rootDir,write}=app();
+ write("package.json",{dependencies:{react:"18","react-i18next":"15"}});
+ write("messages/en.json",{files_one:"One file",files_other:"{{count}} files"});
+ write("messages/uk.json",{files_one:"файл",files_few:"файли",files_many:"{{count}} файлів",files_other:"{{count}} файлу"});
+ const report=runCheck({rootDir,gate:"broken",locale:"uk",severity:"error"});
+ expect(report.outcome).toBe("FAIL");
+ expect(report.issues.items.map(i=>i.key).sort()).toEqual(["files_few","files_one"]);
+});
