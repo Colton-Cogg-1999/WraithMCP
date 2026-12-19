@@ -194,6 +194,11 @@ export function detectProjectAdapter(
     }
   }
 
+  const shared = discoverJsonLocaleFiles(absRoot, ["packages/i18n/locales"]);
+  const next = subMatches.find(m => m.detection.framework === "nextjs");
+  if (shared.localesDir && next && !localesPathOverride) {
+    return { adapter: next.adapter, detection: { ...next.detection, ...shared } };
+  }
   if (subMatches.length === 1) {
     const m = subMatches[0];
     const relSub = path.relative(absRoot, m.subDir).replace(/\\/g, "/");
