@@ -1,30 +1,28 @@
 # Wraith
 
-**A localization gate for apps translated by coding agents.**
+**Localize your website with your coding agent, from the command line.**
 
-Coding agents translate well, but they still ship structural bugs: a dropped `{name}`, a missing Polish plural form, a brand name translated by mistake, a key that never made it into the catalog. Wraith checks proposed translations before writing them to disk and checks the full catalog again in CI.
+Ask Claude Code or Codex to translate your site. Wraith finds text, remembers terminology and checks proposed translations before writing them into your project. Wraith runs locally as an MCP server and CLI. It needs no translation platform or API key. Your agent does the translating and may use an external model.
 
-Wraith is an MCP server and CLI. It runs locally, needs no API key and never calls a model. Your agent does the translating. Wraith gives it context and memory, then checks the result.
+After [setup](#quickstart), try this prompt.
 
-```text
-BLOCKED   Missing {name}. German file unchanged.
-PASS      The repaired translation keeps the customer's name.
-STALE     The English shipping offer changed after translation.
-APPROVED  The reviewed German offer now includes the €50 threshold.
-```
+> Use Wraith to localize the sign-up page into German and Japanese. Include field placeholders and navigation. Show me hardcoded text first. Use prepare and apply for the catalogs, run check, then build and inspect both pages. Keep all existing tests and validation intact. Report anything still in English.
 
-> **[Wraith 0.1.0-beta.2](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.2)** is available on GitHub Releases. Tested on Linux. [Verify the downloads](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.2/SHA256SUMS). See [known gaps](docs/KNOWN_GAPS.md).
+| Before · English | After · Japanese |
+|---|---|
+| ![English registration page](assets/signup-en.png) | ![Japanese registration page](assets/signup-ja.png) |
 
-## What blocks a check?
+[Vue RealWorld](https://github.com/gothinkster/vue-realworld-example-app/tree/d461064469586211b0d9c87457e47093e8e6116e) registration page from our audit. [MIT license](assets/vue-LICENSE.txt).
 
-| Default result | What Wraith finds | Why |
-|---|---|---|
-| **Error** | A regular placeholder is missing, renamed, added or repeated the wrong number of times. Braces are broken, as in `{{name}`. | The app may show a broken label or lose a value. |
-| **Error** | An inline tag is missing, unbalanced or changed. | A link or formatting may disappear. |
-| **Error** | A required i18next suffix, plural map category or ICU plural category is missing. A plural map became a single string. | The app may have no matching text for a quantity. |
-| **Warning** | A plural form omits the number, even when the language can use that form for several numbers. | The app may use different plural rules or express the quantity in words. |
-| **Warning** | Other structural checks, including ICU syntax, argument types, nested references and Vue plural branches. | These checks can mistake valid framework syntax for a defect. |
-| **Warning** | Missing, unfinished or stale translations, terminology drift and source scanning findings. | Teams decide when this work is due. |
+> **[Wraith 0.1.0-beta.3](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.3)** is available on GitHub Releases. Tested on Linux. [Verify the downloads](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.3/SHA256SUMS). See [known gaps](docs/KNOWN_GAPS.md).
+
+## What Wraith blocks vs. warns about
+
+| Default result | Examples |
+|---|---|
+| **FAIL** | Missing, extra or renamed placeholders, incorrect counts, malformed braces, broken inline tags and missing required i18next, plural map or ICU forms |
+| **Warning** | Unfinished or stale translations, hardcoded text, glossary drift, omitted plural numbers and less certain syntax findings |
+| **INCONCLUSIVE** | Wraith cannot read or account for all catalogs and has no blocking error |
 
 Text written directly in your pages is a warning by default; use `--strict-rules` or `extract --fail-on-unextracted` to make it fail.
 
@@ -37,7 +35,7 @@ Wraith **doesn't judge whether a translation is fluent or correct in meaning**. 
 Requires Node.js 20+.
 
 ```sh
-npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.2/wraith-mcp-0.1.0-beta.2.tgz
+npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.3/wraith-mcp-0.1.0-beta.3.tgz
 ```
 
 Run these commands in your app directory.
@@ -61,7 +59,7 @@ Then ask your agent to try a small batch.
 ### See a failure first
 
 ```sh
-git clone --depth 1 --branch v0.1.0-beta.2 https://github.com/Colton-Cogg-1999/WraithMCP.git
+git clone --depth 1 --branch v0.1.0-beta.3 https://github.com/Colton-Cogg-1999/WraithMCP.git
 cd WraithMCP/examples/quickstart
 wraith init --targets de --no-agent-rule
 wraith check      # placeholder_mismatch, exit 1
@@ -77,7 +75,7 @@ From the built source checkout, run `npm run demo` for the checkout regression a
 |---|---|
 | Claude Code | `wraith init --mcp-config`, then restart and approve the server |
 | Codex | `codex mcp add wraith -- wraith mcp` |
-| MCPB-capable clients | Install the [MCPB bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.2/wraith-mcp-0.1.0-beta.2.mcpb) and choose the app directory |
+| MCPB-capable clients | Install the [MCPB bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.3/wraith-mcp-0.1.0-beta.3.mcpb) and choose the app directory |
 | Other clients using `mcpServers` | `{ "mcpServers": { "wraith": { "command": "wraith", "args": ["--cwd", "/path/to/app", "mcp"] } } }` |
 
 The server exposes 12 tools.
@@ -94,10 +92,27 @@ Agent playbooks in [`skills/`](skills/) include `i18n-prep`, `localize-pr`, `qe-
 - uses: actions/checkout@v4
 - uses: actions/setup-node@v4
   with: { node-version: 20 }
-- uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.2
+- uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.3
 ```
 
 Add these steps to a pull request job to run `extract` and `check`. Grant the job `pull-requests: write` to post the report as a sticky comment. The gate makes no model calls and needs no custom secrets. With the answer job enabled, reply to open questions by commenting `/wraith answer Q1 <answer>`. See [GitHub CI](docs/GITHUB_CI.md) for the answer job and an optional agent-driven `/localize` workflow.
+
+## Six websites with Claude Code
+
+We used the published beta.2 server with German and Japanese on three pages per app. The first three started with English catalogs only. The others had no translation setup.
+
+| App | Visible items found | Distinct writes across both languages | Check |
+|---|---:|---:|---|
+| Next.js Boilerplate | 62/63 | 150 | PASS |
+| ord-frontend | 46/46 | 906 | PASS |
+| next-intl playground | 39/40 | 60 | INCONCLUSIVE |
+| React RealWorld | 24/24 | 42 | PASS |
+| Vue RealWorld | 27/27 | 48 | PASS |
+| SvelteKit RealWorld | 25/25 | 40 | PASS |
+
+All six built after setup and manual intervention. We counted visible labels, paragraphs and field hints by hand, including repeated navigation. Writes also include off-screen keys. The three RealWorld apps share a design. We simulated backend data and blocked external browser requests. No native-speaker review was performed.
+
+For sites without catalogs the agent added translation helpers first. We adjusted routing, restored a changed test and reversed an attempt to weaken build validation. Some English remained even on passing pages. The playground intentionally references a missing key and contains uncovered MDX. Check the rendered pages yourself. Beta.3 adds scanner coverage for the two missed examples and instructions to preserve the app's checks.
 
 ## Supported formats
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-beta.3 (2026-12-19)
+
+- Wraith now finds text written in static JSX template literals, including sentences split by links, and inline messages passed to next-intl's createTranslator.
+- Run wraith init again to add a reminder to existing agent instructions. Agents must preserve the application's validation, tests and type checks and report blockers.
+- The README now shows how to localize a website and what happened in six real applications.
+
 ## 0.1.0-beta.2 (2026-12-19)
 
 - Text written directly in your pages is a warning by default; use `--strict-rules` or `extract --fail-on-unextracted` to make it fail. The library, CLI and MCP now share the same default.
