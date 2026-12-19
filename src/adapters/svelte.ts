@@ -1,3 +1,4 @@
+import { scanMdsvex } from "../documents/markdown.js";
 import { renderedLiterals } from "./template-literals.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -277,9 +278,12 @@ export class SvelteKitAdapter implements ScannerAdapter {
     rootDir: string,
     options: { sourcePaths: string[]; ignore: string[] }
   ): ScanSourceResult {
-    const files = walkFiles(rootDir, options.sourcePaths, options.ignore, SVELTE_EXTS).filter(
+    const extensions = new Set(SVELTE_EXTS);
+    if (getAllDependencies(readPackageJson(rootDir)).mdsvex) extensions.add(".md");
+    const files = walkFiles(rootDir, options.sourcePaths, options.ignore, extensions).filter(
       (f) => {
         const rel = path.relative(rootDir, f).replace(/\\/g, "/");
+        if (rel.endsWith(".md")) return /(?:^|\/)(?:\+page|\+layout)\.md$|(?:^|\/)src\/lib\/posts\/.+\.md$/.test(rel);
         return !rel.endsWith(".d.ts") && !rel.includes(".test.") && !rel.includes(".spec.") && !rel.includes("svelte.config.");
       }
     );
@@ -295,7 +299,21 @@ export class SvelteKitAdapter implements ScannerAdapter {
       const relFile = path.relative(rootDir, absFile).replace(/\\/g, "/");
       const source = readSourceFile(absFile);
 
-      if (absFile.endsWith(".svelte")) {
+      if (absFile.endsWith(".md")) {
+        const lines = source.split(/\r?\n/);
+        try {
+          for (const segment of scanMdsvex(source, relFile)) {
+            if (!isLikelyUserFacingText(segment.plainText)) continue;
+            const line = Number(segment.location.slice(segment.location.lastIndexOf(":") + 1));
+            hardcodedStrings.push({
+              file: relFile, line, column: 0, kind: "template-text", text: segment.plainText,
+              snippet: lines[line - 1]?.trim().slice(0, 120),
+            });
+          }
+        } catch (error) {
+          parseFailures.push({ file: relFile, error: String(error) });
+        }
+      } else if (absFile.endsWith(".svelte")) {
         const componentName = path.basename(absFile, ".svelte");
         const lines = source.split(/\r?\n/);
         try {

@@ -171,3 +171,24 @@ it("finds copy rendered from mapped cards without collecting unused fields or sh
   });
   expect(scanProject({ rootDir }).hardcodedStrings.items.map(h => h.text)).toEqual(["A very helpful guide"]);
 });
+
+it("finds SvelteKit Markdown page copy without treating code or repository notes as page text", () => {
+  const rootDir = mkProject({
+    "package.json": JSON.stringify({ devDependencies: { "@sveltejs/kit": "2", mdsvex: "0.12" } }),
+    "src/routes/learn/+page.md": "# Our courses\n\nExplore **new** courses.\n\n```\nexample code\n```\n",
+    "README.md": "Repository notes",
+  });
+  const hits = scanProject({ rootDir }).hardcodedStrings.items;
+  expect(hits.some(h => h.text === "Our courses" && h.line === 1)).toBe(true);
+  expect(hits.some(h => h.text.includes("Explore") && h.line === 3)).toBe(true);
+  expect(hits.some(h => /example code|Repository notes/.test(h.text))).toBe(false);
+});
+
+it("includes mdsvex post titles and excerpts but ignores script text and translated expressions", () => {
+  const rootDir = mkProject({
+    "package.json": JSON.stringify({ devDependencies: { "@sveltejs/kit": "2", mdsvex: "0.12" } }),
+    "src/lib/posts/start.md": "---\ntitle: First steps\nexcerpt: Learn about maps\n---\n<script>const token = 'internal data'</script>\n\n{$messages.title}\n",
+  });
+  const hits = scanProject({ rootDir }).hardcodedStrings.items;
+  expect(hits.map(h => h.text)).toEqual(["First steps", "Learn about maps"]);
+});

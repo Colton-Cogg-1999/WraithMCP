@@ -398,6 +398,14 @@ function parseMarkdownSpans(content: string, relFile: string, isMdx: boolean): M
   return spans;
 }
 
+/** Read-only scan of mdsvex components. Preserve line numbers and document write semantics. */
+export function scanMdsvex(source: string, file: string): DocumentSegment[] {
+  const markdown = source
+    .replace(/<(script|style|svelte:head)\b[^>]*>[\s\S]*?<\/\1>/gi, block => block.replace(/[^\n]/g, " "))
+    .replace(/^(---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$))/, header => header.replace(/^excerpt:/gm, "summary:"));
+  return parseMarkdownSpans(markdown, file, true).map(span => span.segment);
+}
+
 export class MarkdownDocumentAdapter implements DocumentAdapter {
   readonly format: "markdown" | "mdx";
   readonly extensions: readonly string[];
