@@ -582,7 +582,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
         // Placeholder, ICU, plural, select, inline tag validation
         const problems = validateTranslationString(
           resolveReferences(detection.i18nLibrary, srcEntry.value, srcCatalog.entries),
-          resolveReferences(detection.i18nLibrary, tgtEntry.value, tgtCatalog.entries),
+          resolveReferences(detection.i18nLibrary, tgtEntry.value, tgtCatalog.entries, srcCatalog.entries),
           locale,
           detection.placeholderSyntaxes,
           {

@@ -101,3 +101,11 @@ it("resolves Transloco message references before comparing runtime parameters",(
  write("locales/de.json",{common:{title:"Hallo {{name}}"},hello:"Hallo"});
  expect(check().outcome).toBe("FAIL");
 });
+it("compares an unchanged Transloco link with the fallback when its local definition is unfinished",()=>{
+ const {rootDir,write}=app();
+ write("package.json",{dependencies:{"@angular/core":"19","@jsverse/transloco":"7"}});
+ write("messages/en.json",{common:{title:"Hello {{name}}"},hello:"{{common.title}}"});
+ write("messages/de.json",{hello:"{{common.title}}"});
+ fs.renameSync(path.join(rootDir,"messages"),path.join(rootDir,"locales"));
+ expect(runCheck({rootDir,gate:"broken",scope:"translations"})).toMatchObject({outcome:"PASS",unfinishedCount:1});
+});

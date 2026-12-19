@@ -153,7 +153,7 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
     const existingTgtEntry = tgtCatalog.entries.get(item.key);
     const problems = validateTranslationString(
       resolveReferences(detection.i18nLibrary, srcEntry.value, srcCatalog.entries),
-      resolveReferences(detection.i18nLibrary, item.value, tgtCatalog.entries),
+      resolveReferences(detection.i18nLibrary, item.value, tgtCatalog.entries, srcCatalog.entries),
       options.targetLocale,
       detection.placeholderSyntaxes,
       {
