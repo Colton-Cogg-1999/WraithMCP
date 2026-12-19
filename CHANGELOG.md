@@ -1,5 +1,6 @@
 ## 0.1.0-beta.2 (unreleased)
 
+- Added fixed plural forms can leave out the number with a warning. When the matching source form includes the number, leaving it out still blocks the translation. Improved recognition of Vue count aliases, plural branches and literal event fields.
 - The CLI and MCP check now separate broken translations from unfinished work. Use `--strict` to block unfinished translations or `--new-only` to compare with the initial snapshot.
 - Wraith reports uncovered catalogs, lists setup commands for separate trees and checks generated Paraglide messages against the editable files.
 - Edits follow locale and namespace ownership and verify the written value. Readback and ambiguous target failures block the edit.

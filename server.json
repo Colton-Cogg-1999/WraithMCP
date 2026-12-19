@@ -12,7 +12,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.2/wraith-mcp-0.1.0-beta.2.mcpb",
-      "fileSha256": "dca9baa6199e813706ca53a88891c20546ac1e42fe281c457b2f9afa100eb232",
+      "fileSha256": "2710ec5b41d55a4a397c15ab99f5502d6c4a4f5f9373436e623f11610b16ddee",
       "transport": { "type": "stdio" }
     }
   ]

@@ -1,6 +1,6 @@
 # Wraith beta.2 local validation
 
-**Hold publication.** The no-setup checks produced 4 passes, 11 failures and 15 incomplete results. The false-alarm ceiling is unverified. The artifacts are local Linux builds using Node 26.13.1.
+**Hold publication.** The no-setup checks produced 4 passes, 11 failures and 15 incomplete results. The [follow-up audit](../eval/precision/README.md) exceeded the false-alarm ceiling. The figures and artifacts below describe the earlier build. The artifacts are local Linux builds using Node 26.13.1.
 
 ## Benchmark history
 
@@ -23,7 +23,7 @@ The 11 failing roots had 3,474 error diagnostics initially and 2,465 after the c
 
 The historical sample selected 200 of 3,007 manual-review records without replacement using Python random.Random(20261219).sample in original CSV order. It includes at least 59 false positives. Of these, 29 compared a zero variant against the wrong source variant, 28 used exact selectors covering the everyday integers and two applied English rules to zh_TW. Thirteen others concerned unfinished work. Forty-six showed plural differences, 41 showed token differences and 41 still require contextual review. The sample is a lower bound for the old manual-review pool only.
 
-There is no defensible final false-alarm percentage. The candidate has 465 diagnostics about zero, one or two variants in failing projects, 163 pipe-related diagnostics and 68 repetition warnings promoted by structural placeholder rules. In particular, Arabic can express two episodes with a dual noun. A matching token diff does not prove broken output. Caller and language review are incomplete. No claim of 95% precision is supported.
+This initial run did not establish a final false-alarm percentage. The candidate has 465 diagnostics about zero, one or two variants in failing projects, 163 pipe-related diagnostics and 68 repetition warnings promoted by structural placeholder rules. In particular, Arabic can express two episodes with a dual noun. A matching token diff does not prove broken output. Caller and language review are incomplete. No claim of 95% precision is supported.
 
 ## Linkwarden
 

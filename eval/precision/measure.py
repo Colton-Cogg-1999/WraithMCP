@@ -49,3 +49,11 @@ for rnd in (1,2,3):
           'weighted % and 95% bounds',[[round(v,2)for v in triple]for triple in estimates],
           'same key as earlier, different diagnostic',len(keys&current))
     keys.update(current)
+# Sensitivity to different diagnostics on the same translation.
+previous=set()
+for rnd in (1,2,3):
+    with (root/f'review{rnd}.csv').open() as f: rows=list(csv.DictReader(f))
+    def key(r):return r['repo'],r['locale'],r['key']
+    fresh=[r for r in rows if key(r) not in previous]
+    previous.update(key(r) for r in rows)
+    print(rnd,'excluding prior locale/key pairs',len(fresh),Counter(r['verdict'] for r in fresh))
