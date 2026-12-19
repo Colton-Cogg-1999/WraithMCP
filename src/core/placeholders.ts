@@ -407,12 +407,21 @@ export function validateTranslationString(
     });
   }
 
+  // A language with just "other" can express a simple cardinal as
+  // an interpolated number. Exact selectors and offsets carry extra meaning.
+  function scalarCardinal(name: string): boolean {
+    const plural = src.plurals[name];
+    return plural?.pluralType === "cardinal" && tgt.argTypes[name] === "argument" &&
+      !plural.options.some(option => option.startsWith("=")) && !/offset\s*:/.test(sourceText) &&
+      getPluralCategories(targetLocale).length === 1;
+  }
+
   // 3. ICU argument type parity (e.g. {amount, number, ::currency/USD} downgraded to {amount})
   for (const [argName, srcType] of Object.entries(src.argTypes)) {
     const tgtType = tgt.argTypes[argName];
     if (
       tgtType &&
-      srcType !== tgtType &&
+      srcType !== tgtType && !scalarCardinal(argName) &&
       ["number", "date", "time", "plural", "select", "selectordinal"].includes(srcType)
     ) {
       problems.push({
@@ -456,6 +465,7 @@ export function validateTranslationString(
   // 6. ICU plurals & selectordinal — separate cardinal vs ordinal everyday categories!
   for (const [pluralVar, srcPlural] of Object.entries(src.plurals)) {
     const tgtPlural = tgt.plurals[pluralVar];
+    if (scalarCardinal(pluralVar)) continue;
     if (!tgtPlural) {
       problems.push({
         code: "missing_plural_category",

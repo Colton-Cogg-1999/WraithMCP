@@ -14,3 +14,11 @@ it("keeps literal Catalan percentages distinct from Python printf",()=>{
  expect(validate("Tax at {rate} % tax","Impost al {rate} % d'impostos","ca",["python-printf","single-brace"])).toEqual([]);
  expect(validate("Value % d","Valor","ca",["python-printf"])).not.toEqual([]);
 });
+it("accepts single-category ICU cardinal text retaining the count but protects selectors and missing arguments",()=>{
+ const src="{count, plural, one{# day} other{# days}}";
+ const check=(target:string,locale:string)=>validate(src,target,locale,["icu"]);
+ expect(check("{count}天","zh")).toEqual([]);
+ expect(check("天","zh").some(p=>p.code==="placeholder_mismatch")).toBe(true);
+ expect(check("{count} dni","pl").some(p=>p.code==="missing_plural_category")).toBe(true);
+ expect(validate("{count, plural, =0{Stopped} other{# days}}","{count}天","zh",["icu"])).not.toEqual([]);
+});
