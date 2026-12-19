@@ -222,7 +222,7 @@ export function createCli(): Command {
       const res = runCheck({
         newOnly: opts.newOnly,
         strictRules: opts.strictRules,
-        gate: opts.strict ? "strict" : "broken",
+        gate: opts.strict ? "strict" : undefined,
         rootDir,
         locale: opts.locale,
         severity: opts.severity as CheckSeverity | undefined,

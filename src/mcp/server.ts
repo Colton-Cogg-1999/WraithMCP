@@ -267,7 +267,7 @@ export function createWraithMcpServer(options: McpServerOptions = {}): McpServer
       const res = runCheck({
         newOnly,
         strictRules,
-        gate: strict ? "strict" : "broken",
+        gate: strict ? "strict" : undefined,
         rootDir: safeRoot(rootDir),
         locale,
         severity: severity as CheckSeverity | undefined,
