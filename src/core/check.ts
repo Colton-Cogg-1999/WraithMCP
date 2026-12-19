@@ -1,3 +1,4 @@
+import { isRealPathWithinRoot } from "./security.js";
 import { catalogInventory, selectionCommands } from "./catalog-coverage.js";
 import fs from "node:fs";
 import { RTL_BASE_LANGS, scanDirectionalAssets } from "./static-layout.js";
@@ -362,6 +363,22 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
 
     // 2. Load source & target locale catalogs with per-file error isolation
     const srcCatalog = loadSourceCatalog(adapter, detection, config.sourceLocale);
+    // Paraglide can build flat output beside a namespaced source tree.
+    // Count it only after exact comparison with every editable string.
+    const verifyAggregate = (locale: string, catalog: typeof srcCatalog) => {
+      if (detection.i18nLibrary !== "paraglide" || !detection.localesDir ||
+          path.basename(detection.localesDir) !== "source" || !/^[a-zA-Z0-9_-]+$/.test(locale)) return;
+      const file = path.resolve(store.rootDir, detection.localesDir, "..", locale + ".json");
+      if (!isRealPathWithinRoot(store.rootDir, file) || !fs.statSync(file).isFile()) return;
+      const flat = loadLocaleCatalog(adapter, [file], locale);
+      if (flat.errors.length || flat.unsupportedConstructs.length || !catalog.entries.size) return;
+      loaded.add(file);
+      if (flat.entries.size !== catalog.entries.size ||
+          [...flat.entries].some(([key, entry]) => catalog.entries.get(key)?.value !== entry.value)) {
+        inconclusiveReasons.push("Rebuild stale Paraglide output: " + path.relative(store.rootDir, file));
+      }
+    };
+    verifyAggregate(config.sourceLocale, srcCatalog);
     const pluralModel: PluralValidationContext["pluralModel"] =
       adapter.id === "django"
         ? "gettext"
@@ -504,6 +521,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
       const tgtFiles = detection.localeFiles[locale] ?? [];
       for (const file of tgtFiles) loaded.add(file);
       const tgtCatalog = loadLocaleCatalog(adapter, tgtFiles, locale);
+      verifyAggregate(locale, tgtCatalog);
       for (const err of tgtCatalog.errors) {
         const rel = path.relative(store.rootDir, err.file).replace(/\\/g, "/");
         parseFailures.push({ file: rel, error: err.error });

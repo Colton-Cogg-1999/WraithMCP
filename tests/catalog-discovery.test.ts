@@ -162,3 +162,16 @@ it("retains a Django scanner across multiple gettext domains but requires a choi
  expect(runCheck({rootDir,scope:"translations"}).outcome).toBe("INCONCLUSIVE");
  expect(applyTranslations({rootDir,targetLocale:"de",translations:[{key:"Hi",value:"Guten Tag"}]}).ok).toBe(false);
 });
+it("verifies generated Paraglide files against the editable tree including after build",()=>{
+ const rootDir=project({
+ "package.json":{dependencies:{svelte:"5","@inlang/paraglide-js":"2"}},
+ "messages/source/en/auth/login.json":{title:"Hello {name}"},
+ "messages/source/de/auth/login.json":{title:"Hallo {name}"},
+ "messages/en.json":{auth:{login:{title:"Hello {name}"}}},
+ "messages/de.json":{auth:{login:{title:"Hallo {name}"}}}
+ });
+ const check=()=>runCheck({rootDir,scope:"translations",gate:"broken"});
+ expect(check().outcome).toBe("PASS");
+ fs.writeFileSync(path.join(rootDir,"messages/de.json"),'{"auth":{"login":{"title":"Hallo"}}}');
+ expect(check().outcome).toBe("INCONCLUSIVE");
+});
