@@ -42,3 +42,8 @@ it("compares with first init only and never excuses missing coverage",()=>{
  write("locales/fr.json",{hello:"Bonjour"});
  expect(check().outcome).toBe("INCONCLUSIVE");
 });
+it("never passes scanned source when only regional catalogs exist",()=>{
+ const {rootDir}=app();
+ fs.renameSync(path.join(rootDir,"messages/en.json"),path.join(rootDir,"messages/en-US.json"));
+ expect(runCheck({rootDir,gate:"broken"}).outcome).toBe("INCONCLUSIVE");
+});

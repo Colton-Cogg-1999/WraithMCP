@@ -1031,6 +1031,9 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
     }
   }
 
+  if (adapter && totalSourceKeys === 0 && Object.keys(detection.localeFiles).length > 0) {
+    inconclusiveReasons.push(`No source entries loaded for ${config.sourceLocale}. Verify --source and --locales-dir.`);
+  }
   if (adapter?.id === "angular" && totalSourceKeys === 0) {
     inconclusiveReasons.push("Angular checks require a JSON source catalog. Native Angular XLIFF is unsupported.");
   }
