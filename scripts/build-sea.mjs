@@ -15,7 +15,7 @@ const optionalVuePeerPlugin = {
   setup(build) {
     build.onResolve({ filter: /.*/ }, (args) => {
       if (
-        args.importer.includes("@vue/compiler-sfc") &&
+        args.importer.replaceAll("\\", "/").includes("/@vue/compiler-sfc/") &&
         !args.path.startsWith(".") &&
         !args.path.startsWith("node:") &&
         !fs.existsSync(path.resolve("node_modules", args.path)) &&
