@@ -48,6 +48,18 @@ export interface GlossaryHit {
   origin: GlossaryEntry["origin"];
 }
 
+export function glossaryHit(entry: GlossaryEntry, targetLocale?: string): GlossaryHit {
+  const prohibited = targetLocale ? entry.prohibited?.[targetLocale] : undefined;
+  return {
+    term: entry.term,
+    doNotTranslate: entry.doNotTranslate,
+    preferredTranslation: targetLocale ? entry.translations[targetLocale] : undefined,
+    ...(prohibited?.length ? { prohibitedTerms: prohibited } : {}),
+    notes: entry.notes,
+    origin: entry.origin,
+  };
+}
+
 export function matchGlossaryTerms(
   sourceText: string,
   entries: readonly GlossaryEntry[],
@@ -58,15 +70,7 @@ export function matchGlossaryTerms(
   for (const entry of entries) {
     const haystack = entry.doNotTranslate ? sourceText : cleanedSource;
     if (textContainsTerm(haystack, entry.term, entry.caseSensitive)) {
-      const prohibited = targetLocale ? entry.prohibited?.[targetLocale] : undefined;
-      hits.push({
-        term: entry.term,
-        doNotTranslate: entry.doNotTranslate,
-        preferredTranslation: targetLocale ? entry.translations[targetLocale] : undefined,
-        ...(prohibited && prohibited.length > 0 ? { prohibitedTerms: prohibited } : {}),
-        notes: entry.notes,
-        origin: entry.origin,
-      });
+      hits.push(glossaryHit(entry, targetLocale));
     }
   }
   return hits.sort((a, b) => b.term.length - a.term.length || a.term.localeCompare(b.term));

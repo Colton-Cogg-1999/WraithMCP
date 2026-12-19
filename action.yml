@@ -13,8 +13,8 @@ inputs:
     description: Directory containing .wraith/ (the app root)
     default: "."
   wraith-version:
-    description: "npm version of wraith-mcp to use. Empty = this action's own version (from npm if published, otherwise built from the action's source). 'source' forces a source build."
-    default: ""
+    description: "npm version of wraith-mcp to use. Defaults to building the checked-out action source."
+    default: "source"
   fail-on-unextracted:
     description: Fail the gate while hardcoded strings or concatenations remain in source
     default: "true"

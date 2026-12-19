@@ -91,7 +91,7 @@ export function createWraithMcpServer(options: McpServerOptions = {}): McpServer
   const server = new McpServer(
     {
       name: "wraith",
-      version: "0.1.0",
+      version: "0.1.0-beta.1",
     },
     {
       instructions: MCP_SERVER_INSTRUCTIONS,
@@ -279,7 +279,7 @@ export function createWraithMcpServer(options: McpServerOptions = {}): McpServer
 
   const MemoryOperationSchema = z.discriminatedUnion("action", [
     z.object({ action: z.literal("lookup"), query: z.string().min(1), targetLocale: z.string().optional(), minScore: z.number().int().min(0).max(100).optional().default(50), limit: z.number().int().min(1).max(50).optional().default(10) }),
-    z.object({ action: z.literal("set_glossary"), term: z.string().min(1), doNotTranslate: z.boolean().optional(), caseSensitive: z.boolean().optional(), translations: z.record(z.string(), z.string()).optional(), abbreviations: z.record(z.string(), z.string()).optional(), notes: z.string().optional(), origin: z.enum(["inferred", "user", "imported"]).optional() }),
+    z.object({ action: z.literal("set_glossary"), term: z.string().min(1), doNotTranslate: z.boolean().optional(), caseSensitive: z.boolean().optional(), translations: z.record(z.string(), z.string()).optional(), prohibited: z.record(z.string().trim().min(1), z.array(z.string().trim().min(1))).optional(), abbreviations: z.record(z.string(), z.string()).optional(), notes: z.string().optional(), origin: z.enum(["inferred", "user", "imported"]).optional() }),
     z.object({ action: z.literal("add_assumption"), summary: z.string().min(1), category: z.enum(["terminology", "brand", "tone", "disambiguation", "formatting", "scope", "other"]).optional(), targetLocale: z.string().optional(), rationale: z.string().optional() }),
     z.object({ action: z.literal("add_question"), keys: z.array(z.string()).min(1), question: z.string().min(1), targetLocale: z.string().optional() }),
     z.object({ action: z.literal("answer_question"), id: z.string(), answer: z.string().min(1) }),
@@ -323,6 +323,7 @@ export function createWraithMcpServer(options: McpServerOptions = {}): McpServer
               doNotTranslate: operation.doNotTranslate,
               caseSensitive: operation.caseSensitive,
               translations: operation.translations,
+              prohibited: operation.prohibited,
               abbreviations: operation.abbreviations,
               notes: operation.notes,
               origin: operation.origin,

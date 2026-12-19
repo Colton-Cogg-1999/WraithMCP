@@ -3,6 +3,8 @@ import path from "node:path";
 import { FrameworkName } from "../core/types.js";
 import { LocaleEntry } from "../formats/types.js";
 import { AndroidAdapter } from "./android.js";
+import { AngularAdapter } from "./angular.js";
+import { isRealPathWithinRoot } from "../core/security.js";
 import { AstroAdapter } from "./astro.js";
 import { DjangoAdapter } from "./django.js";
 import { ElectronAdapter } from "./electron.js";
@@ -17,6 +19,7 @@ import { GettextPoFormatAdapter } from "../formats/po.js";
 import { discoverJsonLocaleFiles } from "./utils.js";
 
 const adapters: ScannerAdapter[] = [
+  new AngularAdapter(),
   new ReactNextAdapter(),
   new VueNuxtAdapter(),
   new SvelteKitAdapter(),
@@ -55,7 +58,7 @@ function findWorkspaceAppDirs(absRoot: string): string[] {
       for (const pat of patterns) {
         const clean = pat.replace(/\/\*$/, "").replace(/\/$/, "");
         const baseDir = path.join(absRoot, clean);
-        if (!fs.existsSync(baseDir) || !fs.statSync(baseDir).isDirectory()) continue;
+        if (!isRealPathWithinRoot(absRoot, baseDir) || !fs.statSync(baseDir).isDirectory()) continue;
         if (pat.endsWith("*")) {
           for (const entry of fs.readdirSync(baseDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
             if (entry.isDirectory() && !entry.name.startsWith(".")) {
@@ -72,14 +75,15 @@ function findWorkspaceAppDirs(absRoot: string): string[] {
   }
   for (const fallback of ["apps", "packages"]) {
     const dir = path.join(absRoot, fallback);
-    if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) continue;
+    if (!isRealPathWithinRoot(absRoot, dir) || !fs.statSync(dir).isDirectory()) continue;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       if (entry.isDirectory() && !entry.name.startsWith(".")) {
         candidates.push(path.join(dir, entry.name));
       }
     }
   }
-  return [...new Set(candidates)];
+  return [...new Set(candidates.map(dir => path.resolve(dir)))]
+    .filter(dir => dir !== absRoot && isRealPathWithinRoot(absRoot, dir) && !fs.lstatSync(dir).isSymbolicLink());
 }
 
 export function detectProjectAdapter(
@@ -179,6 +183,7 @@ export function detectProjectAdapter(
         localesDir: null,
         localeFiles: {},
         placeholderSyntaxes: ["icu"],
+        workspaceApps: names,
         notes: [
           `Monorepo with multiple apps detected (${names.join(", ")}). Run Wraith with --cwd <app-dir> or configure paths.source and paths.locales.`,
         ],

@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - uses: Colton-Cogg-1999/WraithMCP@v1
+      - uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.1
   answer:
     if: >-
       github.event_name == 'issue_comment' &&
@@ -44,13 +44,13 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - uses: Colton-Cogg-1999/WraithMCP@v1
+      - uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.1
         with: { command: answer }
 ```
 
 - **`gate`** (every PR): runs `wraith extract --fail-on-unextracted` and `wraith check`, and fails the job unless both pass. It writes the Wraith report to the job summary and posts/updates one sticky PR comment (on fork PRs where `GITHUB_TOKEN` is read-only, it falls back cleanly to the job summary while still enforcing the gate). Inputs: `working-directory`, `fail-on-unextracted`, `comment`, `wraith-version`. Outputs: `check`, `flagged`, `open-questions`.
 - **`answer`** (PR comments): a comment line `/wraith answer Q1 it's a social-media post` (or `A2 use informal du`) from an owner, member or collaborator is recorded with `wraith answer`, committed to the PR branch, and confirmed in a reply. Comment text is passed to Wraith as a plain argument after `--`, never through a shell. Note: commits pushed with the default `GITHUB_TOKEN` do not re-trigger `pull_request` workflows (and fork PR branches cannot be pushed with `GITHUB_TOKEN`); pass a PAT or GitHub App token via `with: { github-token: ... }` if required status checks must re-run automatically. Then comment `/localize` (full workflow below) or run your agent locally to revisit the affected strings.
-- **Wraith version:** by default the Action installs its own version of `wraith-mcp` from npm, falling back to building from its source when that version isn't published. Set `wraith-version` to pin one.
+- **Wraith version:** by default the Action builds the tagged source. Leave `wraith-version` set to `source` for this beta.
 
 ## Full workflow (visual QA + `/localize` agent)
 
@@ -64,7 +64,7 @@ Workflow template: [`examples/workflows/wraith.yml`](../examples/workflows/wrait
 
 ## Setup
 
-1. Add Wraith as a dev dependency (`npm i -D wraith-mcp`) so `npx wraith` resolves, and commit `.wraith/config.json` with `layout.routes` and `layout.localeUrlPattern`.
+1. Add Wraith as a dev dependency (`npm i -D https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.1/wraith-mcp-0.1.0-beta.1.tgz`) so `npx wraith` resolves, and commit `.wraith/config.json` with `layout.routes` and `layout.localeUrlPattern`.
 2. Add `playwright` as a dev dependency (visual-qa uses the optional peer).
 3. Copy [`examples/workflows/wraith.yml`](../examples/workflows/wraith.yml) into `.github/workflows/wraith.yml` in your app repo (or into a shared workflows repo to call via `workflow_call`), and adjust `PREVIEW_BUILD` / `PREVIEW_START` / `PREVIEW_URL` (defaults: `npm run build`, `npm run start`, `http://localhost:3000`):
 

@@ -169,7 +169,10 @@ export function importGlossaryCsv(rootDir: string, filePath: string): ImportResu
       const val = (row[col.idx] ?? "").trim();
       if (val) {
         const list = val.split(/[;|]/).map((s) => s.trim()).filter(Boolean);
-        if (list.length > 0) prohibited[col.locale] = list;
+        if (list.length > 0) {
+          prohibited[col.locale] = list;
+          locales.add(col.locale);
+        }
       }
     }
 
@@ -204,8 +207,11 @@ export function importGlossaryTbx(rootDir: string, filePath: string): ImportResu
   const abs = resolveConfinedPath(rootDir, filePath, { label: "TBX file" });
   const xml = fs.readFileSync(abs, "utf8");
 
+  // Wraith explicitly marks locked terms. A source-only entry can also be a
+  // regular term whose last locale restriction was cleared.
+  const wraithExport = /<sourceDesc>\s*<p>\s*Wraith glossary export\s*<\/p>\s*<\/sourceDesc>/.test(xml);
   const entryRe = /<(?:termEntry|conceptEntry)\b[^>]*>([\s\S]*?)<\/(?:termEntry|conceptEntry)>/gi;
-  const langSetRe = /<langSet\b[^>]*xml:lang=["']([^"']+)["'][^>]*>([\s\S]*?)<\/langSet>/gi;
+  const langSetRe = /<(?:langSet|langSec)\b[^>]*xml:lang=["']([^"']+)["'][^>]*>([\s\S]*?)<\/(?:langSet|langSec)>/gi;
   const termRe = /<term\b[^>]*>([\s\S]*?)<\/term>/i;
   const noteRe = /<(?:note|descrip)\b[^>]*>([\s\S]*?)<\/(?:note|descrip)>/i;
 
@@ -253,38 +259,38 @@ export function importGlossaryTbx(rootDir: string, filePath: string): ImportResu
       }
     }
 
-    // Find source term
-    let sourceTerm: string | undefined = termsByLang.get(config.sourceLocale);
-    if (!sourceTerm) {
-      for (const [lang, val] of termsByLang) {
-        if (lang.split("-")[0].toLowerCase() === srcBase) {
-          sourceTerm = val;
-          break;
-        }
-      }
-    }
-    if (!sourceTerm) continue;
+    // Only skip the actual source. Regional variants can be distinct targets.
+    const languages = [...termsByLang.keys()];
+    const sourceLang = languages.find(lang => lang.toLowerCase() === config.sourceLocale.toLowerCase())
+      ?? languages.find(lang => lang.split("-")[0].toLowerCase() === srcBase);
+    if (!sourceLang) continue;
+    const sourceTerm = termsByLang.get(sourceLang)!;
 
     const translations: Record<string, string> = {};
     for (const [lang, val] of termsByLang) {
-      if (lang === config.sourceLocale || lang.split("-")[0].toLowerCase() === srcBase) continue;
+      if (lang === sourceLang) continue;
       translations[lang] = val;
       locales.add(lang);
     }
 
     const prohibited: Record<string, string[]> = {};
     for (const [lang, list] of prohibitedByLang) {
-      if (lang === config.sourceLocale || lang.split("-")[0].toLowerCase() === srcBase) continue;
-      if (list.length > 0) prohibited[lang] = list;
+      if (lang === sourceLang) continue;
+      prohibited[lang] = list;
+      locales.add(lang);
     }
 
+    const marker = /(?:^| — )Do not translate$/;
+    const doNotTranslate = wraithExport
+      ? marker.test(note ?? "") && />\s*admittedTerm-admn-sts\s*<\/termNote>/.test(body)
+      : Object.keys(translations).length === 0 && Object.keys(prohibited).length === 0;
     store.upsertGlossaryEntry({
       term: sourceTerm,
-      doNotTranslate: Object.keys(translations).length === 0,
+      doNotTranslate,
       caseSensitive: false,
       translations,
       ...(Object.keys(prohibited).length > 0 ? { prohibited } : {}),
-      notes: note,
+      notes: wraithExport && doNotTranslate ? note?.replace(marker, "") || undefined : note,
       origin: "imported",
     });
     imported++;

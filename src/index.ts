@@ -40,6 +40,7 @@ export * from "./adapters/react.js";
 export * from "./adapters/vue.js";
 export * from "./adapters/svelte.js";
 export * from "./adapters/astro.js";
+export * from "./adapters/angular.js";
 export * from "./adapters/electron.js";
 export * from "./adapters/flutter.js";
 export * from "./adapters/android.js";

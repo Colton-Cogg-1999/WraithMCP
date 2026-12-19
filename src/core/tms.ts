@@ -162,6 +162,7 @@ type ExportUnit = {
 
 const NOTE_LABEL: Record<string, string> = {
   context: "Meaning",
+  glossary: "Terminology",
   location: "Where",
   limit: "Length",
   answer: "Clarified",
@@ -351,7 +352,7 @@ export function buildTmx14b(srcLang: string, entries: Array<Pick<TmEntry, "sourc
   lines.push(`<!DOCTYPE tmx SYSTEM "tmx14.dtd">`);
   lines.push(`<tmx version="1.4">`);
   lines.push(
-    `  <header creationtool="wraith" creationtoolversion="0.1.0" segtype="sentence" o-tmf="wraith-tm-json" adminlang="en" srclang="${escapeXml(srcLang)}" datatype="plaintext"/>`
+    `  <header creationtool="wraith" creationtoolversion="0.1.0-beta.1" segtype="sentence" o-tmf="wraith-tm-json" adminlang="en" srclang="${escapeXml(srcLang)}" datatype="plaintext"/>`
   );
   lines.push(`  <body>`);
   entries.forEach((e, i) => {
@@ -370,7 +371,7 @@ export function buildTmx14b(srcLang: string, entries: Array<Pick<TmEntry, "sourc
 
 export function buildTbxBasic(
   srcLang: string,
-  entries: Array<{ term: string; translations: Record<string, string>; doNotTranslate: boolean; notes?: string; abbreviations?: Record<string, string> }>
+  entries: Array<{ term: string; translations: Record<string, string>; prohibited?: Record<string, string[]>; doNotTranslate: boolean; notes?: string; abbreviations?: Record<string, string> }>
 ): string {
   const lines: string[] = [];
   lines.push(`<?xml version="1.0" encoding="UTF-8"?>`);
@@ -388,9 +389,16 @@ export function buildTbxBasic(
     lines.push(`        <langSet xml:lang="${escapeXml(srcLang)}">`);
     lines.push(`          <tig><term>${escapeXml(e.term)}</term><termNote type="administrativeStatus">${e.doNotTranslate ? "admittedTerm-admn-sts" : "preferredTerm-admn-sts"}</termNote></tig>`);
     lines.push(`        </langSet>`);
-    for (const [lang, tr] of Object.entries(e.translations)) {
+    const languages = new Set([...Object.keys(e.translations), ...Object.keys(e.prohibited ?? {})]);
+    for (const lang of languages) {
+      const tr = e.translations[lang];
+      const prohibited = e.prohibited?.[lang] ?? [];
+      if (!tr && !prohibited.length) continue;
       lines.push(`        <langSet xml:lang="${escapeXml(lang)}">`);
-      lines.push(`          <tig><term>${escapeXml(tr)}</term><termNote type="administrativeStatus">preferredTerm-admn-sts</termNote></tig>`);
+      if (tr) lines.push(`          <tig><term>${escapeXml(tr)}</term><termNote type="administrativeStatus">preferredTerm-admn-sts</termNote></tig>`);
+      for (const term of prohibited) {
+        lines.push(`          <tig><term>${escapeXml(term)}</term><termNote type="administrativeStatus">deprecatedTerm-admn-sts</termNote></tig>`);
+      }
       const abbr = e.abbreviations?.[lang];
       if (abbr) {
         lines.push(`          <tig><term>${escapeXml(abbr)}</term><termNote type="termType">abbreviation</termNote></tig>`);
@@ -450,6 +458,15 @@ export function runTmsExport(options: TmsExportOptions): TmsExportResult {
         })[0];
       const notes: Array<{ category: string; text: string }> = [];
       if (item.contextNote && item.contextNoteStatus === "current") notes.push({ category: "context", text: item.contextNote });
+      for (const hit of item.glossaryHits) {
+        const rules: string[] = [];
+        if (hit.doNotTranslate) rules.push("keep unchanged");
+        else if (hit.preferredTranslation) rules.push(`use “${hit.preferredTranslation}”`);
+        if (hit.prohibitedTerms?.length) {
+          rules.push(`avoid ${hit.prohibitedTerms.map(term => `“${term}”`).join(", ")}`);
+        }
+        if (rules.length) notes.push({ category: "glossary", text: `${hit.term} — ${rules.join(". ")}` });
+      }
       const loc = locationNote(item);
       if (loc) notes.push(loc);
       if (item.charLimit) {

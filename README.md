@@ -1,108 +1,76 @@
-# Wraith
+# Wraith MCP
 
-**Your coding agent already writes the code. Wraith turns it into a localization engineer.** The agent does the translating. Wraith gives it memory, rules and deterministic checks: placeholders, ICU plurals, glossary, staleness, and rendered layout down to the pixel. Wraith itself never calls a model.
+**Catch broken translations before they reach users.** Wraith is an open-source MCP server and CLI for localizing apps with a coding agent.
 
-> CLI: `wraith` · MCP server: `wraith mcp` · project state lives in `.wraith/`
+Your agent translates. Wraith finds text in the code, shows the agent where each string appears, remembers terminology, and checks the result. It runs locally without calling a model or requiring an API key. Your MCP client may send project context to its own model provider.
 
-## Results
+| When this happens | Wraith can help |
+|---|---|
+| `Hello {name}!` becomes `Hallo!` | Reject the missing placeholder before writing the translation. |
+| A developer changes the source copy | Flag translations with an outdated source record. |
+| A new agent session starts | Recover approved terms, previous translations and open questions from `.wraith/`. |
+| German labels overflow or Arabic layouts break | Test rendered pages with optional Playwright checks. |
 
-An independent, judge-validated evaluation (two judges, blinded and position-swapped, 100% planted-corruption detection). Full report: **[eval/REPORT.md](eval/REPORT.md)** · [report.html](eval/report.html)
+## Install the GitHub beta
 
-**4 framework stacks × 5 languages (es-MX, de, ja, ar, pl)**
+Use Node.js 20 or newer. This release is distributed through [GitHub Releases](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.1).
 
-| System | Sense accuracy on ambiguous strings | Deterministic check errors |
-|---|---:|---:|
-| **Codex + Wraith (A)** | **99.5%** | **0** |
-| Codex alone (A0) | 99.8% | 28 |
-| DeepL + glossary (B) | 59.3% | 53 |
-| DeepL + `context` (B+ctx) | 86.7% | 42 |
-
-- **5 real OSS repos** (next-intl, hoppscotch, immich, mastodon, wagtail): check errors **A 6** · A0 67 · B 116
-- **Release replay (N → N+1):** stale-source detection precision = recall = **1.0**
-- **Rendered layout (nextjs-commerce, 7 locales, 375/1280 px):** **26 → 8 → 0** defects (baseline → `layout --fix` codemods → one prescribed agent edit)
-- **Stage 4 (TM context ablation, 482 items):** dataset and metrics pipeline validated in a dry run; full run pending ([Section 13](eval/REPORT.md))
-- **Proof of concept, not publishable evidence (de, 50 strings):** a fresh-context **Claude Sonnet** reviewer working in code context flagged **25/25** planted meaning errors (`20/20` recurring, `5/5` one-off) that deterministic checks missed entirely (`0/25`), with **0/25** false flags in 39.6s (matching the prior Opus run and confirming the binary in-context design itself vs. the earlier 17/20 three-critic Sonnet design; [details](docs/QE_REVIEW.md#proof-of-concept-2026-11-25-not-publishable-evidence))
-- **End-to-end 2-locale trial (de + ar, 63 keys / 126 strings, Claude Sonnet + fresh QE subagent):** Raw JSON baseline failed `check` (`dnt_violation`), missed glossary terms, mistranslated `Charge` as `"Aufladen"`, and produced **20 rendered layout defects** (`"Abrechn..."` clipping, broken LTR Arabic). Wraith + Claude + fresh QE subagent shipped **0 `check` errors**, **0 rendered layout defects**, **63/63 Context Notes**, **1/1 exact Open Question** on the 3 seeded ambiguities, **1 live `apply` DNT catch**, and **126/126 `ok` QE PASS** after answering `Q1`.
-
-The agent alone translates about as well as with Wraith. What Wraith adds is that the output ships: no broken placeholders, plurals or glossary terms, no stale strings, and no clipped or mirrored-wrong UI.
-
----
-
-## Example session
-
-```text
-> Make my site available in Mexican Spanish, French and Simplified Chinese.
-
-● wraith.scan   → nextjs, next-intl · 14 hardcoded strings · 3 concatenations
-● (agent extracts strings and translates in full component context via prepare + apply)
-● wraith.check  → FAIL · 2 broken {count} placeholders · "Post" → entrada / publicar (inconsistent)
-● (agent fixes)
-● wraith.pseudo → generated en-x-pseudo · 2 layout QA hotspots (w-20 truncate whitespace-nowrap)
-● wraith.check  → PASS · 0 errors · 3 strings worth a native speaker's look
-
-## Wraith Localization Report
-
-**Status:** ✓ Clean (0 errors) · **Warnings:** 1 · **Source:** `en` · **Targets:** `es-MX`, `fr`, `zh-Hans`
-
-### Assumptions Made
-- **brand**: Kept "Acme Pulse" untranslated across all locales.
-- **tone** (`es-MX`): Used informal "tú" register for es-MX consumer UI.
-
-### Strings Worth a Native Speaker's Look (3)
-| Locale | Key | Source | Translation | Why |
-|---|---|---|---|---|
-| `es-MX` | `feed.postHeading` | Post | Publicación | Ambiguous short UI term "Post" — verify meaning matches context. |
-| `fr` | `feed.openMenu` | Open | Ouvert | Usage context changed (moved from FileMenu to StoreHoursBanner). |
-| `zh-Hans` | `home.roleBadge` | Admin ({count, plural, ...}) | 管理员（...） | Verify plural & role phrasing in context. |
+```sh
+npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.1/wraith-mcp-0.1.0-beta.1.tgz
+wraith --version
 ```
 
----
+In your app directory, run `wraith doctor` to inspect coverage without writing files. Use `wraith init --interactive` to choose languages or run the following command to configure German and French.
 
-## Why Wraith?
+```sh
+wraith init --targets de,fr --mcp-config
+```
 
-- **Model-free translation:** Wraith never translates and never calls an MT API. Your coding agent (Claude Code, Codex, Gemini CLI, etc.) is the only translation engine and the only reviewer. Wraith makes no model calls and needs no API keys.
-- **Deterministic core:** Scanning, placeholder/ICU/plural verification, fuzzy matching, lossless file writes, and reporting are 100% deterministic and work offline.
-- **Explicit verification outcomes (`PASS` / `FAIL` / `INCONCLUSIVE`):** `wraith check` fails closed — unsupported projects, monorepos with unconfigured apps, or zero scanned coverage return `INCONCLUSIVE` (exit code `2`) rather than a false `PASS`. Deterministic verification checks structure, placeholders, plurals, glossary rules, and static scanner heuristics; it does **not** establish linguistic accuracy or native fluency.
-- **State lives in git:** All memory is plain, diffable JSON/JSONL inside `.wraith/`, committed alongside your code. `status`, `check`, `prepare`, and `report` are strictly read-only.
-- **Workspace security boundary:** All reads, writes, locale identifiers, reviewer imports, document outputs, and MCP `rootDir` parameters are confined to the authorized project workspace with symlink and archive-size protections.
-- **Advisory memory, never blind auto-fill:** Even 100% lexical matches are surfaced as strong contextual suggestions with prior usage context so your agent verifies meaning before reusing them.
-- **Visual & layout QA:** Pseudo-locales (`wraith pseudo`), rendered layout checks (`wraith layout`), and a baseline geometry diff (`wraith visual-qa`, 0 LLM tokens, no VLM) catch truncation, overflow, wrap regressions, occlusion, tofu, contrast, and RTL breakage.
-- **CI and human loop:** A deterministic PR gate (`extract` + `check` + `visual-qa`), an on-demand `/localize` agent job, ok/flag review of every string in its code context, and XLIFF 2.0 / TMX / TBX round-trips with any TMS.
+This creates `.wraith/`, records existing translations and adds a check rule to the agent instructions. Use `--no-agent-rule` to skip that edit. The optional `--mcp-config` flag adds Wraith to the project's `.mcp.json` and preserves other servers. Use it with clients that read this file, such as Claude Code. Restart the client and approve the project server when prompted.
 
----
+### Other MCP clients
 
-## Installation (Local Source Build)
+For Codex, run `codex mcp add wraith -- wraith mcp` and start Codex in the app directory. For a client with its own JSON configuration, use the following entry. Set the working directory to the app root or replace the args with `["--cwd", "/absolute/path/to/app", "mcp"]`.
 
-> **Release status:** `wraith-mcp` is **not yet published to npm**. Install and run from a local checkout until an official release is published.
+```json
+{ "mcpServers": { "wraith": { "command": "wraith", "args": ["mcp"] } } }
+```
 
-```bash
-git clone <this-repo> wraith
-cd wraith
+Start with a small request.
+
+> Use Wraith to scan this app. Show me missing German translations, then translate the first five using prepare and apply. Run check and explain any remaining issues.
+
+### Try a real failure in a disposable example
+
+The [React fixture](examples/quickstart) contains a deliberately broken German greeting. It needs no running app or framework install.
+
+```sh
+git clone --depth 1 --branch v0.1.0-beta.1 https://github.com/Colton-Cogg-1999/WraithMCP.git
+cd WraithMCP/examples/quickstart
+wraith init --targets de --no-agent-rule
+wraith check
+```
+
+Expect `placeholder_mismatch` and exit code 1. Change `Hallo!` to `Hallo {name}!` in `messages/de.json`, or ask your agent to fix the placeholder through Wraith. Run `wraith check` again for a pass.
+
+### What a green check means
+
+`PASS` (0) means the checks found no blocking defects in the covered files. `FAIL` (1) identifies errors. `INCONCLUSIVE` (2) indicates insufficient coverage. A passing check cannot certify meaning, fluency, or complete detection of UI copy.
+
+For a workspace with multiple detected apps, run `wraith check` at the root for an aggregate result. Use `wraith --cwd apps/web init --targets de` and point the MCP client at that app for edits. After verifying translations added manually, use `wraith import --format locales` to establish their baseline. See [known limitations](docs/KNOWN_GAPS.md).
+
+### Build from source
+
+```sh
+git clone https://github.com/Colton-Cogg-1999/WraithMCP.git
+cd WraithMCP
 npm ci
 npm run build
-# Optional: make `wraith` available on PATH locally
-npm link
+npm test
+npm run test:package
 ```
 
-### Connect to your coding agent (MCP over stdio)
-
-```bash
-# Claude Code (if linked on PATH)
-claude mcp add wraith -- wraith mcp
-
-# Or point directly at the built CLI with Node (no PATH changes needed):
-claude mcp add wraith -- node /absolute/path/to/wraith/dist/bin.js mcp
-```
-
-### Initialize a project & pre-commit hook
-
-```bash
-wraith init --targets es-MX,fr,zh-Hans --hook
-```
-
-This creates `.wraith/config.json`, seeds staleness baselines for any existing translations, adds the completion rule (`Localization is not done until \`wraith check\` passes.`) to `AGENTS.md` / `CLAUDE.md`, and installs a pre-commit hook that resolves `WRAITH_BIN`, `./node_modules/.bin/wraith`, or `wraith` on `PATH`.
-
----
+Use `node /absolute/path/to/WraithMCP/dist/bin.js mcp` from the target project, or run `npm link` from the checkout to put `wraith` on PATH.
 
 ## Supported Frameworks & Documents
 
@@ -111,6 +79,7 @@ This creates `.wraith/config.json`, seeds staleness baselines for any existing t
 | Stack | Library | Locale Format | Placeholder & Plural Model | Scanner |
 |---|---|---|---|---|
 | **React / Next.js** | `next-intl`, `react-i18next` | Splice-based lossless JSON (preserves key order, escapes, BOM) | ICU (cardinal + `selectordinal` + rich tags), `{{x}}`, `$t()`, i18next `_one`/`_few`/`_many` suffix plurals | `@babel/parser` AST |
+| **Angular** | ngx-translate, Transloco | JSON under `public/i18n` or `src/assets/i18n` | `{{name}}` | HTML and literal inline component templates |
 | **Vue / Nuxt** | `vue-i18n`, `@nuxtjs/i18n` | Splice-based lossless JSON | `{x}`, `@:linked`, pipe plurals `a \| b`, raw `@` check | `@vue/compiler-sfc` + Babel |
 | **SvelteKit** | Paraglide (v1 & v2 variants), `svelte-i18n` | Splice-based lossless JSON (ignores `$schema`) | ICU-like `{x}`, Paraglide 2 match variants | `svelte/compiler` + Babel |
 | **Astro** | `i18next`, `astro-i18next`, Paraglide | Splice-based lossless JSON | ICU, `{{x}}`, `{x}` | `.astro` frontmatter + template scanner + Babel |
@@ -145,7 +114,8 @@ Global option: `-C, --cwd <dir>` (project root). Gates exit `0` PASS · `1` FAIL
 
 | Command | Purpose | Key options |
 |---|---|---|
-| `wraith init` | create `.wraith/config.json`, agent rule, optional hook | `--source en` `--targets es-MX,fr` `--hook` |
+| `wraith doctor` | Read-only setup, coverage and recommendations | `--json` |
+| `wraith init` | create `.wraith/config.json`, agent rule, optional hook | `--interactive` `--source en` `--targets es-MX,fr` `--mcp-config` `--hook` |
 | `wraith status` | project facts (read-only) | `--json` |
 | `wraith scan` | hardcoded strings, concatenations, usage | `--file <substr>` `--json` |
 | `wraith extract` | deterministic extraction gate: hardcoded strings / concatenations / hardcoded formatting left in source (reports; the agent refactors) | `--fail-on-unextracted` `--json` |
@@ -165,6 +135,25 @@ Global option: `-C, --cwd <dir>` (project root). Gates exit `0` PASS · `1` FAIL
 | `wraith mcp` | start the MCP server (stdio) | |
 
 Exit codes for `visual-qa`: `1` regression, `2` no Playwright/server/baseline. `qe` exits `1` if any string is flagged and `2` if any is unreviewed. `extract --fail-on-unextracted` exits `1` while hardcoded strings or concatenations remain.
+
+## Glossary rules by language
+
+Use the MCP `memory` tool to set preferred and prohibited wording for a source term.
+
+```json
+{
+  "operation": {
+    "action": "set_glossary",
+    "term": "Workspace",
+    "translations": { "de": "Arbeitsbereich" },
+    "prohibited": { "de": ["Büro"], "fr": ["Bureau"] }
+  }
+}
+```
+
+Each supplied list replaces that locale’s restrictions. Pass `"fr": []` to clear the French list. Omitted locales keep their rules. A prohibited list can stand alone when several translations are acceptable.
+
+For CSV imports, use a column such as `prohibited:de` and separate alternatives with `|`. Run `wraith check` to catch violations. Target XLIFF files include terminology notes for reviewers. Use `wraith export --include-glossary` to share the rules as preferred and deprecated terms in `glossary.tbx`.
 
 ## Layout & Formatting QA (v1)
 
@@ -212,18 +201,14 @@ To follow up, reply with an ID: `Q1: it's a social-media post` answers a questio
 
 ## MCP Tools
 
-17 tools, each with `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`), `outputSchema`, and `structuredContent`:
+The server exposes 12 tools over stdio.
 
-| Tool | Annotation | Notes |
-|---|---|---|
-| `status`, `scan`, `prepare`, `check`, `report` | read-only | |
-| `layout` | read-only | persists optional width budgets to `.wraith/layout.json` |
-| `visual_qa` | read-only | writes failure artifacts / baseline only when capturing |
-| `tms_export` | read-only | writes only to the explicit export dir |
-| `memory`, `review` | mutating, non-destructive | writes `.wraith/glossary.json`, `assumptions.json`, `questions.json`, `context-notes.json`, `memory.json`, `reviews.json` |
-| `apply`, `pseudo`, `layout_fix`, `escalate`, `import` | destructive | edits locale catalogs / source codemods (`apply` also appends `.wraith/run-log.jsonl`) |
-| `qe_audit` | mutating, non-destructive | writes `qe-tasks.json` / `qe-verdicts.json` / `run-log.jsonl`; never edits catalogs |
-| `tms_import` | destructive | validated catalog writes + human-reviewed TM |
+| Tools | What they do |
+|---|---|
+| `status`, `scan`, `prepare`, `check`, `report` | Inspect the project and prepare translation work without editing files. |
+| `memory`, `qe_audit` | Manage terminology and record review decisions. |
+| `apply`, `pseudo`, `import` | Write translations, pseudo-locales or reviewed changes. |
+| `layout`, `export` | Inspect or fix rendered layouts and produce files for reviewers. |
 
 Prompt: `/localize`. Agent playbooks: [`skills/`](skills/) — `i18n-prep`, `localize-pr`, `layout-remediation`, `qe-review`, `tms-roundtrip`, `crowdin-sync` ([docs/SKILLS.md](docs/SKILLS.md)).
 
@@ -235,7 +220,7 @@ Prompt: `/localize`. Agent playbooks: [`skills/`](skills/) — `i18n-prep`, `loc
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - uses: Colton-Cogg-1999/WraithMCP@v1
+      - uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.1
 ```
 
 **Full workflow:** [`examples/workflows/wraith.yml`](examples/workflows/wraith.yml) (copy to `.github/workflows/wraith.yml`, also usable via `workflow_call` once placed there):

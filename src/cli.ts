@@ -1,5 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { createInterface } from "node:readline/promises";
+import { doctor, planMcpConfig } from "./core/onboarding.js";
+import { WraithStore } from "./core/store.js";
 import { Command } from "commander";
 import { ensureBootstrapped } from "./core/bootstrap.js";
 import { runCheck } from "./core/check.js";
@@ -12,7 +15,7 @@ import { generatePseudoLocale } from "./core/pseudo-locale.js";
 import { PseudoMode } from "./core/pseudo.js";
 import { prepareQeReview, submitQeVerdicts, summarizeQe } from "./core/qe.js";
 import { answerQuestion, listQuestions, overrideAssumption } from "./core/context.js";
-import { resolveConfinedPath } from "./core/security.js";
+import { resolveConfinedPath, validateLocaleTag } from "./core/security.js";
 import { isXliffPath, runTmsExport, runTmsImport } from "./core/tms.js";
 import { runVisualQa } from "./core/visual-qa.js";
 import { verifyDocumentFormatting } from "./documents/verify.js";
@@ -40,26 +43,59 @@ export function createCli(): Command {
     .description(
       "Model-free, deterministic localization CLI and MCP server for coding agents."
     )
-    .version("0.1.0")
+    .version("0.1.0-beta.1")
     .option("-C, --cwd <dir>", "Project root directory", process.cwd());
+
+  program
+    .command("doctor")
+    .description("Inspect setup, framework detection, coverage and next steps without writing files")
+    .option("--json", "Output JSON", false)
+    .action(opts => {
+      const d = doctor(program.opts().cwd);
+      if (opts.json) console.log(JSON.stringify(d, null, 2));
+      else {
+        console.log(`Node ${d.node} · ${d.framework} · ${d.library ?? "no library detected"} · ${d.initialized ? "initialized" : "uninitialized"}`);
+        console.log(`${d.source} → ${d.targets.join(", ") || "no targets"} · ${d.keys} keys · ${d.files} source files · ${d.catalogs ?? "no single catalog path"}`);
+        console.log(`${d.outcome} · ${d.errors} errors · ${d.warnings} warnings`);
+        for (const item of d.findings) console.log(`  ${item.code}  ${item.message}`);
+        for (const tip of d.advice) console.log(`  → ${tip}`);
+      }
+      process.exitCode = d.outcome === "PASS" ? 0 : d.outcome === "FAIL" ? 1 : 2;
+    });
 
   program
     .command("init")
     .description("Initialize .wraith/ config, agent rules, and optional git pre-commit hook")
-    .option("-s, --source <locale>", "Source locale (BCP-47)", "en")
+    .option("-s, --source <locale>", "Source locale (BCP-47, default en)")
+    .option("-i, --interactive", "Prompt for languages and project MCP configuration")
+    .option("--mcp-config", "Add wraith mcp to .mcp.json (requires wraith on PATH)")
     .option("-t, --targets <locales>", "Comma-separated target locales (e.g. es-MX,fr,zh-Hans)")
-    .option("-r, --review <mode>", "Review mode: auto or confirm", "auto")
-    .option("-f, --framework <name>", "Framework override (default: auto)", "auto")
+    .option("-r, --review <mode>", "Review mode: auto or confirm")
+    .option("-f, --framework <name>", "Framework override (default: auto)")
     .option("--locales-dir <path>", "Locales directory override")
     .option("--no-agent-rule", "Skip adding the localization rule to AGENTS.md / CLAUDE.md")
     .option("--hook", "Install a git pre-commit hook running wraith check", false)
     .option("--json", "Output JSON", false)
-    .action((opts) => {
+    .action(async (opts) => {
       const rootDir = program.opts().cwd;
+      const current = new WraithStore(rootDir).readConfig();
+      if (opts.interactive) {
+        if (!process.stdin.isTTY || opts.json) throw new Error("Interactive setup needs a terminal. For scripts use --targets de,fr.");
+        const rl = createInterface({ input: process.stdin, output: process.stdout });
+        try {
+          opts.source ??= (await rl.question(`Source language [${current.sourceLocale}]? `)).trim() || current.sourceLocale;
+          opts.targets ??= (await rl.question(`Target languages separated by commas [${current.targetLocales.join(",")}]? `)).trim() || undefined;
+          opts.mcpConfig ??= /^y(es)?$/i.test((await rl.question("Add wraith mcp to .mcp.json [y/N]? ")).trim());
+        } finally { rl.close(); }
+      }
+      const source = validateLocaleTag(opts.source ?? current.sourceLocale);
+      const targets = parseCsvList(opts.targets)?.map(t => validateLocaleTag(t));
+      if ((targets ?? current.targetLocales).includes(source)) throw new Error("Source and target languages must differ.");
+      const configure = opts.mcpConfig ? planMcpConfig(rootDir) : undefined;
       const result = initProject({
         rootDir,
-        sourceLocale: opts.source,
-        targetLocales: parseCsvList(opts.targets),
+        sourceLocale: source,
+        targetLocales: targets,
         review: opts.review as ReviewMode,
         framework: opts.framework as FrameworkName,
         localesPath: opts.localesDir,
@@ -67,6 +103,7 @@ export function createCli(): Command {
         installHook: opts.hook,
       });
 
+      configure?.();
       if (opts.json) {
         console.log(JSON.stringify(result, null, 2));
         return;
@@ -81,9 +118,13 @@ export function createCli(): Command {
       if (result.hookInstalled) {
         console.log(`Installed pre-commit hook: ${result.hookInstalled}`);
       }
-      console.log("\nAdd to your coding agent MCP config (from a local checkout or installed binary):");
-      console.log("  claude mcp add wraith -- node /absolute/path/to/wraith/dist/bin.js mcp");
-      console.log("  # or if 'wraith' is on PATH: claude mcp add wraith -- wraith mcp");
+      if (configure) console.log("Configured .mcp.json. Make sure wraith is on PATH.");
+      else console.log("Connect your MCP client with command wraith and argument mcp.");
+      console.log("Run wraith doctor for coverage and next steps.");
+      if (result.created && result.config.targetLocales.length) {
+        const summary = doctor(rootDir);
+        console.log(`${summary.framework} · ${summary.keys} source keys · ${summary.files} source files · ${summary.outcome}`);
+      }
     });
 
   program

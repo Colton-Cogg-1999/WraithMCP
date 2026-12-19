@@ -27,6 +27,7 @@ jobs:
       - run: npx vitest run --config audit/vitest.config.ts
       - run: npm run check:licenses
       - run: npm run build
+      - run: npm run test:package
       - run: npm run build:sea
       - name: Smoke test standalone binary
         shell: bash

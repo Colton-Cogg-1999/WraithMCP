@@ -58,6 +58,9 @@ jobs:
           npx vitest run --config audit2/vitest.config.ts
           npx vitest run --config audit3/vitest.config.ts
 
+      - name: Install tarball and exercise the CLI and MCP server
+        run: npm run test:package
+
       - name: Dry-run npm pack
         if: matrix.os == 'ubuntu-latest' && matrix.node == 22
         run: npm pack --dry-run

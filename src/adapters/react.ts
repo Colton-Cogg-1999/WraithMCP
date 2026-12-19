@@ -728,6 +728,35 @@ export function scanJsTsFile(
       }
     },
 
+    ReturnStatement(p) {
+      const value = p.node.argument;
+      if (!t.isStringLiteral(value) || !isLikelyUserFacingText(value.value)) return;
+      const fn = p.getFunctionParent()?.node;
+      if (!t.isFunctionDeclaration(fn) || !/(?:message|label|title|caption|heading|tooltip|text)$/i.test(fn.id?.name ?? "")) return;
+      hardcodedStrings.push({
+        file: relFile, line: (value.loc?.start.line ?? 1) + lineOffset,
+        column: value.loc?.start.column ?? 0, text: normalizeWhitespace(value.value),
+        kind: "jsx-text", component: fn.id?.name, snippet: getSnippet(value.loc?.start.line ?? 1),
+      });
+    },
+
+    ObjectProperty(p) {
+      const { key, value } = p.node;
+      if (!t.isStringLiteral(value) || !isLikelyUserFacingText(value.value)) return;
+      const name = t.isIdentifier(key) ? key.name : t.isStringLiteral(key) ? key.value : "";
+      if (!isUserFacingPropName(name)) return;
+      // Restrict nested option labels to objects passed directly as JSX props.
+      let parent = p.parentPath.parentPath;
+      while (parent?.isArrayExpression() || parent?.isObjectProperty() || parent?.isObjectExpression()) parent = parent.parentPath;
+      if (!parent?.isJSXExpressionContainer() || !parent.parentPath.isJSXAttribute()) return;
+      hardcodedStrings.push({
+        file: relFile, line: (value.loc?.start.line ?? 1) + lineOffset,
+        column: value.loc?.start.column ?? 0, text: normalizeWhitespace(value.value),
+        kind: "attribute", attribute: name, component: findEnclosingComponent(p),
+        snippet: getSnippet(value.loc?.start.line ?? 1),
+      });
+    },
+
     LogicalExpression(p) {
       // Fallback user message in helper functions: `ERROR_MESSAGES[code] ?? "Unknown error"`
       if (p.node.operator !== "??" && p.node.operator !== "||") return;
@@ -819,7 +848,8 @@ export function scanJsTsFile(
         return;
       }
 
-      if (!isUserFacingPropName(attrName)) return;
+      const tooltip = attrName === "content" && t.isJSXOpeningElement(p.parent) && /Tooltip$/.test(getJsxTagName(p.parent));
+      if (!tooltip && !isUserFacingPropName(attrName)) return;
 
       // Skip react-intl <FormattedMessage defaultMessage="..." description="..." />
       if (t.isJSXOpeningElement(p.parent)) {

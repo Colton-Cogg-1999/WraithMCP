@@ -45,6 +45,7 @@ export interface DocumentSegmentRecord {
   translation: string;
   /** Re-extracted text from the written target document so tag normalization never causes false manual_edit_conflict. */
   writtenDiskText?: string;
+  precedingHash?: string;
   lastSegmentId: string;
   origin?: "agent" | "manual";
   updatedAt: string;
@@ -122,6 +123,30 @@ function identifySegments(segments: DocumentSegment[]): IdentifiedSegment[] {
   });
 }
 
+// Match repeated paragraphs by their preceding segment only when the whole
+// group has a unique one-to-one mapping. Preserve occurrence order otherwise.
+function alignRepeatedSegments(items: IdentifiedSegment[], records: Map<string, DocumentSegmentRecord>) {
+  const groups = new Map<string, number[]>();
+  items.forEach((item, i) => {
+    const key = `${item.segment.part}:${item.sourceHash}`;
+    const group = groups.get(key) ?? [];
+    group.push(i);
+    groups.set(key, group);
+  });
+  for (const [base, indices] of groups) {
+    if (indices.length < 2 || records.has(`${base}:${indices.length}`)) continue;
+    const byContext = new Map<string, DocumentSegmentRecord>();
+    for (const i of indices) {
+      const rec = records.get(items[i].contentKey);
+      if (rec?.precedingHash !== undefined) byContext.set(rec.precedingHash, rec);
+    }
+    if (byContext.size !== indices.length) continue;
+    const contexts = indices.map(i => items[i - 1]?.segment.part === items[i].segment.part ? items[i - 1].sourceHash : "");
+    if (new Set(contexts).size !== indices.length || !contexts.every(key => byContext.has(key))) continue;
+    indices.forEach((i, n) => records.set(items[i].contentKey, byContext.get(contexts[n])!));
+  }
+}
+
 function computeDocSourceHash(segments: DocumentSegment[]): string {
   return sha256Short(segments.map((s) => `${s.part}:${s.id}:${s.text}`).join("\n"));
 }
@@ -177,6 +202,8 @@ function inspectDocumentState(
       }
     }
   }
+
+  if (prior?.segmentRecords && prior.sourceHash !== currentSourceHash) alignRepeatedSegments(identified, priorByContentKey);
 
   // Read existing target document on disk to detect & preserve manual reviewer edits (N5)
   const existingTargetById = new Map<string, DocumentSegment>();
@@ -575,7 +602,8 @@ function applyDocumentTranslationsUnlocked(
       // Fall back to pre-splice translation string if target cannot be re-extracted
     }
 
-    for (const ev of evaluation.segments) {
+    for (const [index, ev] of evaluation.segments.entries()) {
+      const previous = evaluation.segments[index - 1];
       const merged = mergedMap.get(ev.segment.id);
       if (merged) {
         translatedCount++;
@@ -584,6 +612,7 @@ function applyDocumentTranslationsUnlocked(
           contentKey: ev.contentKey,
           part: ev.segment.part,
           sourceHash: ev.sourceHash,
+          precedingHash: previous?.segment.part === ev.segment.part ? previous.sourceHash : "",
           source: ev.segment.text,
           translation: merged.text,
           ...(diskText !== undefined ? { writtenDiskText: diskText } : {}),

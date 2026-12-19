@@ -215,7 +215,8 @@ export function resolveMcpRootDir(
  */
 export function atomicWriteFileSync(
   filePath: string,
-  content: string | Uint8Array
+  content: string | Uint8Array,
+  mode?: number
 ): void {
   const dir = path.dirname(filePath);
   fs.mkdirSync(dir, { recursive: true });
@@ -223,9 +224,9 @@ export function atomicWriteFileSync(
   const tmpPath = path.join(dir, tmpName);
   try {
     if (typeof content === "string") {
-      fs.writeFileSync(tmpPath, content, "utf8");
+      fs.writeFileSync(tmpPath, content, { encoding: "utf8", mode });
     } else {
-      fs.writeFileSync(tmpPath, content);
+      fs.writeFileSync(tmpPath, content, { mode });
     }
     for (let attempt = 0; ; attempt++) {
       try {

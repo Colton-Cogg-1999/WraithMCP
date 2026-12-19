@@ -15,6 +15,7 @@ import {
   CheckOutcome,
   CheckSeverity,
   UsageFile,
+  WraithConfig,
 } from "./types.js";
 
 export interface CheckOptions {
@@ -144,8 +145,21 @@ const SEVERITY_RANK: Record<CheckSeverity, number> = {
 };
 
 export function runCheck(options: CheckOptions): CheckSummary {
+  return checkProject(options);
+}
+
+function addCounts(into: Record<string, number>, from: Record<string, number>) {
+  for (const [key, n] of Object.entries(from)) into[key] = (into[key] ?? 0) + n;
+}
+
+function checkProject(options: CheckOptions, parent?: WraithConfig): CheckSummary {
   const store = new WraithStore(options.rootDir);
   const config = store.readConfig();
+  const initialized = store.exists();
+  if (parent && !initialized) {
+    config.sourceLocale = parent.sourceLocale;
+    config.targetLocales = [...parent.targetLocales];
+  }
   const glossary = store.readGlossary();
   const records = store.readRecords();
   const reviews = store.readReviews();
@@ -167,8 +181,7 @@ export function runCheck(options: CheckOptions): CheckSummary {
     .filter((l) => l !== config.sourceLocale && !PSEUDO_TAG_RE.test(l))
     .sort();
 
-  const targetLocales =
-    config.targetLocales.length > 0 ? config.targetLocales : detectedNonSourceLocales;
+  const targetLocales = [...(config.targetLocales.length > 0 ? config.targetLocales : detectedNonSourceLocales)];
 
   const missingByLocale: Record<string, number> = {};
   const extraByLocale: Record<string, number> = {};
@@ -191,6 +204,39 @@ export function runCheck(options: CheckOptions): CheckSummary {
   let liveUsage: UsageFile = prevUsage;
   let scannedUsageByKey: Record<string, import("./types.js").UsageSite[]> | null = null;
   const dynamicNamespaces = new Set<string>();
+
+  // Collect complete child results before applying root filters and pagination.
+  const apps = parent ? undefined : detection.workspaceApps;
+  for (const app of apps ?? []) {
+    const result = checkProject({
+      rootDir: path.join(store.rootDir, app), scope: options.scope, skipScan: options.skipScan,
+    }, config);
+    const prefix = (file: string) => path.posix.join(app, file);
+    for (const issue of result.issues.items) {
+      issues.push({ ...issue, file: issue.file ? prefix(issue.file) : app, message: `[${app}] ${issue.message}` });
+    }
+    inconclusiveReasons.push(...result.inconclusiveReasons.map(reason => `[${app}] ${reason}`));
+    if (!result.targetLocales.length) inconclusiveReasons.push(`[${app}] No target locales configured or detected.`);
+    if (result.sourceLocale !== config.sourceLocale) inconclusiveReasons.push(`[${app}] Different source locale. Check separately.`);
+    for (const locale of result.targetLocales) if (!targetLocales.includes(locale)) targetLocales.push(locale);
+    for (const locale of result.metrics.detectedLocales) if (!detectedNonSourceLocales.includes(locale)) detectedNonSourceLocales.push(locale);
+    totalSourceKeys += result.totalSourceKeys;
+    orphanedKeys += result.metrics.orphanedKeys;
+    addCounts(missingByLocale, result.metrics.missingByLocale);
+    addCounts(extraByLocale, result.metrics.extraByLocale);
+    addCounts(staleByLocale, result.metrics.staleByLocale);
+    addCounts(contextChangedByLocale, result.metrics.contextChangedByLocale);
+    addCounts(translatedByLocale, result.metrics.translatedByLocale);
+    const coverage = result.coverage;
+    filesScanned += coverage.filesScanned;
+    documentsChecked += coverage.documentsChecked;
+    documentsUnchecked += coverage.documentsUnchecked;
+    addCounts(unscannedFileTypes, coverage.unscannedFileTypes);
+    for (const item of coverage.skippedFiles) skippedFiles.push({ ...item, file: prefix(item.file) });
+    for (const item of coverage.parseFailures) parseFailures.push({ ...item, file: prefix(item.file) });
+    for (const item of coverage.unsupportedConstructs) unsupportedConstructs.push({ ...item, file: item.file ? prefix(item.file) : app });
+    for (const check of coverage.executedChecks) if (!executedChecks.includes(check)) executedChecks.push(check);
+  }
 
   if (adapter) {
     // 1. Source scan: hardcoded strings, concatenations, and live key usage sites (READ-ONLY: never mutates .wraith/usage.json)
@@ -664,6 +710,12 @@ export function runCheck(options: CheckOptions): CheckSummary {
           });
         }
         const baselineHash = records.sourceBaselines?.[key];
+        if (!rec && !baselineHash && initialized) {
+          issues.push({
+            code: "missing_baseline", severity: "warning", locale, key,
+            message: `[${locale}] ${key}: no recorded source. Verify the translation, then run wraith import --format locales to enable stale-source checks.`,
+          });
+        }
         if (rec && rec.sourceHash !== currentHash) {
           // STALE-1 + N2/MT2: A manual edit to the target file ONLY suppresses stale_source if the
           // target file was modified AT OR AFTER the source file (co-edited together). An earlier
@@ -921,6 +973,8 @@ export function runCheck(options: CheckOptions): CheckSummary {
       "react-nextjs": [".tsx", ".jsx", ".ts", ".js", ".mjs"],
       "vue-nuxt": [".vue", ".ts", ".js"],
       sveltekit: [".svelte", ".ts", ".js"],
+      astro: [".astro", ".ts", ".tsx", ".js", ".jsx"],
+      angular: [".html", ".ts"],
       rails: [".erb", ".rb"],
       django: [".html", ".py"],
     };
@@ -945,12 +999,15 @@ export function runCheck(options: CheckOptions): CheckSummary {
     }
   }
 
-  if (!adapter && configuredDocs.length === 0) {
+  if (adapter?.id === "angular" && totalSourceKeys === 0) {
+    inconclusiveReasons.push("Angular checks require a JSON source catalog. Native Angular XLIFF is unsupported.");
+  }
+  if (!adapter && !apps && configuredDocs.length === 0) {
     inconclusiveReasons.push(
       detection.notes[0] ??
         "No supported framework adapter or configured documents were detected; cannot verify localization."
     );
-  } else if (adapter && !options.skipScan && filesScanned === 0 && configuredDocs.length === 0) {
+  } else if (adapter && !options.skipScan && options.scope !== "translations" && filesScanned === 0 && configuredDocs.length === 0) {
     inconclusiveReasons.push(
       `Detected ${detection.framework}, but scanned 0 source files (check paths.source: ${JSON.stringify(config.paths.source)}).`
     );
@@ -1001,7 +1058,7 @@ export function runCheck(options: CheckOptions): CheckSummary {
   if (options.file) filtered = filtered.filter((i) => i.file?.includes(options.file!));
 
   const offset = Math.max(0, options.offset ?? 0);
-  const limit = Math.max(1, Math.min(options.limit ?? 25, 100));
+  const limit = parent ? filtered.length : Math.max(1, Math.min(options.limit ?? 25, 100));
 
   return {
     outcome,
@@ -1009,7 +1066,7 @@ export function runCheck(options: CheckOptions): CheckSummary {
     inconclusiveReasons,
     disclaimer:
       "Deterministic checks verify catalog parity, placeholders, plurals, glossary rules, and static scanner heuristics; they do not guarantee linguistic accuracy or native fluency.",
-    framework: detection.framework,
+    framework: apps ? "workspace" : detection.framework,
     sourceLocale: config.sourceLocale,
     targetLocales,
     totalSourceKeys,

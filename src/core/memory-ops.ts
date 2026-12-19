@@ -6,6 +6,7 @@ import {
   AffectedKeyInfo,
   findAffectedKeysForTerm,
   GlossaryHit,
+  glossaryHit,
   matchGlossaryTerms,
 } from "./glossary.js";
 import { validateTranslationString } from "./placeholders.js";
@@ -133,15 +134,7 @@ export function lookupMemory(
       entry.term.toLowerCase().includes(qLower) &&
       !glossaryHits.some((h) => h.term === entry.term)
     ) {
-      glossaryHits.push({
-        term: entry.term,
-        doNotTranslate: entry.doNotTranslate,
-        preferredTranslation: options.targetLocale
-          ? entry.translations[options.targetLocale]
-          : undefined,
-        notes: entry.notes,
-        origin: entry.origin,
-      });
+      glossaryHits.push(glossaryHit(entry, options.targetLocale));
     }
   }
 
@@ -250,10 +243,11 @@ function recordGlossaryTermUnlocked(
     if (adapter) {
       const srcCatalog = loadSourceCatalog(adapter, detection, config.sourceLocale);
       if (srcCatalog.entries.size > 0) {
-        const targetLocales =
-          input.translations && Object.keys(input.translations).length > 0
-            ? Object.keys(input.translations)
-            : config.targetLocales;
+        const updatedLocales = new Set([
+          ...Object.keys(input.translations ?? {}),
+          ...Object.keys(input.prohibited ?? {}),
+        ]);
+        const targetLocales = updatedLocales.size ? [...updatedLocales] : config.targetLocales;
         affectedKeys = findAffectedKeysForTerm(
           input.term,
           savedEntry?.caseSensitive ?? false,

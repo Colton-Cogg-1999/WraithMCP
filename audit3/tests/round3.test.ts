@@ -174,8 +174,7 @@ const outTexts = (f: string) => [...strFromU8(unzipSync(fs.readFileSync(f))["wor
 const DE: Record<string, string> = { "Yes.": "Ja.", "No.": "Nein.", "Apples are red.": "Äpfel sind rot.", "Pears are green.": "Birnen sind grün.", "Step one.": "Schritt eins.", "Step two.": "Schritt zwei." };
 
 describe("R3-DOC. Content-derived DOCX segment identity", () => {
-  // KNOWN GAP (docs/KNOWN_GAPS.md #3): repeated identical paragraphs with distinct translations swap occurrence index when reordered
-  it.fails("DOC-1 repeated identical paragraphs that the translator rendered differently keep their own translations after reordering", () => {
+  it("DOC-1 repeated identical paragraphs that the translator rendered differently keep their own translations after reordering", () => {
     const dir = project({ "d.docx": docx(["Question one?", "Yes.", "Question two?", "Yes."]) });
     init(dir, ["de"]);
     const segs = prepareDocument(dir, { documentPath: "d.docx", targetLocale: "de", limit: 50 }).segments as any[];
@@ -285,8 +284,7 @@ describe("R3-SEC. Hook install in a git worktree (.git is a file)", () => {
 /* R3-SCAN: a fourth app no one has seen                                */
 /* ------------------------------------------------------------------ */
 describe("R3-SCAN. Scanner on a fourth unseen app (different idioms)", () => {
-  // KNOWN GAP (docs/KNOWN_GAPS.md #4): heuristic AST scanner achieves ~44% recall (0% FPs) on indirect switch/object-prop copy
-  it.fails("SCAN-1 recall and precision", () => {
+  it("SCAN-1 recall and precision", () => {
     const dir = project({
       "package.json": nextIntlPkg,
       "messages/en.json": "{}",

@@ -1,6 +1,6 @@
 {
   "name": "wraith-mcp",
-  "version": "0.1.0",
+  "version": "0.1.0-beta.1",
   "description": "MCP server and CLI that turns your coding agent into a context-aware localization engineer: deterministic checks, in-context QE review, Context Notes, Character Limits, Open Questions, visual QA, and XLIFF/Crowdin round-trips. Never calls a model.",
   "keywords": [
     "i18n",
@@ -48,6 +48,7 @@
     "build:sea": "node scripts/build-sea.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:package": "node scripts/smoke-package.mjs",
     "test:watch": "vitest",
     "dev": "tsx src/bin.ts",
     "check:licenses": "node scripts/check-licenses.mjs",
@@ -59,6 +60,7 @@
     "@babel/types": "^7.26.0",
     "@formatjs/icu-messageformat-parser": "^2.9.0",
     "@modelcontextprotocol/sdk": "^1.12.0",
+    "@vue/compiler-dom": "^3.5.0",
     "@vue/compiler-sfc": "^3.5.0",
     "commander": "^13.1.0",
     "fflate": "^0.8.2",

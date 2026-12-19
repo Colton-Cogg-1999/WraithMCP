@@ -8,6 +8,7 @@ export const FrameworkNameSchema = z.enum([
   "nuxt",
   "sveltekit",
   "astro",
+  "angular",
   "electron",
   "flutter",
   "android",
@@ -325,6 +326,7 @@ export type CheckIssueCode =
   | "directional_asset"
   | "stale_source"
   | "context_changed"
+  | "missing_baseline"
   | "manual_edit_detected"
   | "open_review_finding"
   | "locale_parse_error"

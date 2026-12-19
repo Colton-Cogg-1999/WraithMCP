@@ -30,6 +30,7 @@ export interface FrameworkDetection {
   localeFiles: Record<string, string[]>;
   placeholderSyntaxes: PlaceholderSyntax[];
   notes: string[];
+  workspaceApps?: string[];
 }
 
 export interface LayoutRiskFinding {
