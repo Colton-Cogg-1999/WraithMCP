@@ -1,3 +1,4 @@
+import { spliceJsonUpdate } from "./json.js";
 import fs from "node:fs";
 import path from "node:path";
 import { atomicWriteFileSync } from "../core/security.js";
@@ -50,71 +51,16 @@ export class ArbFormatAdapter implements FormatAdapter {
     updates: FormatWriteUpdate[],
     options?: { sourceFilePath?: string; write?: boolean }
   ): string {
-    let existing: Record<string, unknown> = {};
-    let indent = 2;
-    let trailingNewline = true;
-
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, "utf8");
-      trailingNewline = raw.endsWith("\n");
-      const m = raw.match(/\n([ \t]+)"/);
-      if (m) indent = m[1].length;
-      try {
-        existing = JSON.parse(raw) as Record<string, unknown>;
-      } catch {
-        existing = {};
-      }
+    let out = fs.existsSync(filePath)
+      ? fs.readFileSync(filePath, "utf8")
+      : JSON.stringify({ "@@locale": locale.replace(/-/g, "_") }, null, 2) + "\n";
+    JSON.parse(out); // A malformed target must never be overwritten.
+    const indent = out.match(/\n([ \t]+)"/)?.[1] ?? "  ";
+    const eol = out.includes("\r\n") ? "\r\n" : "\n";
+    for (const { key, value } of updates) {
+      if (key.startsWith("@")) throw new Error("Cannot translate ARB metadata");
+      out = spliceJsonUpdate(out, [key], value, indent, eol);
     }
-
-    if (typeof existing["@@locale"] !== "string") {
-      existing = { "@@locale": locale.replace(/-/g, "_"), ...existing };
-    }
-
-    const updateMap = new Map(updates.map((u) => [u.key, u.value]));
-    const next: Record<string, unknown> = {};
-
-    // Follow source key order if sourceFilePath is available
-    let sourceOrder: string[] = [];
-    if (options?.sourceFilePath && fs.existsSync(options.sourceFilePath)) {
-      try {
-        const srcObj = JSON.parse(fs.readFileSync(options.sourceFilePath, "utf8")) as Record<string, unknown>;
-        sourceOrder = Object.keys(srcObj);
-      } catch {
-        sourceOrder = [];
-      }
-    }
-
-    if (existing["@@locale"] !== undefined) {
-      next["@@locale"] = existing["@@locale"];
-    }
-
-    for (const k of sourceOrder) {
-      if (k === "@@locale") continue;
-      if (k.startsWith("@")) {
-        if (existing[k] !== undefined) next[k] = existing[k];
-        continue;
-      }
-      if (updateMap.has(k)) {
-        next[k] = updateMap.get(k);
-        updateMap.delete(k);
-      } else if (existing[k] !== undefined) {
-        next[k] = existing[k];
-      }
-    }
-
-    // Preserve any remaining existing keys
-    for (const [k, v] of Object.entries(existing)) {
-      if (k in next) continue;
-      next[k] = updateMap.has(k) ? updateMap.get(k) : v;
-      updateMap.delete(k);
-    }
-
-    // Append any brand new keys
-    for (const [k, v] of updateMap.entries()) {
-      next[k] = v;
-    }
-
-    const out = JSON.stringify(next, null, indent) + (trailingNewline ? "\n" : "");
     if (options?.write !== false) {
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
       atomicWriteFileSync(filePath, out);

@@ -54,3 +54,10 @@ it("checks readback before recording an edit and restores the target on mismatch
   expect(fs.readFileSync(path.join(rootDir,"locales/de.json"),"utf8")).toBe('{"a":"B"}');
  } finally { format.applyUpdates=save; }
 });
+it("changes only the requested ARB token, even with metadata, escapes and CRLF",()=>{
+ const raw='{\r\n\t"b": "a\\u0062", "@a": {"description":"Keep"}, "a": "Old"\r\n}';
+ const rootDir=project({"pubspec.yaml":"dependencies:\n  flutter:\n    sdk: flutter","lib/l10n/app_en.arb":{a:"Title",b:"Other"},"lib/l10n/app_de.arb":raw});
+ const result=applyTranslations({rootDir,targetLocale:"de",translations:[{key:"a",value:"Neu"}]});
+ expect(result.ok).toBe(true);
+ expect(fs.readFileSync(path.join(rootDir,"lib/l10n/app_de.arb"),"utf8")).toBe(raw.replace("Old","Neu"));
+});

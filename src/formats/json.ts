@@ -199,7 +199,7 @@ function buildNestedJsonSnippet(parts: string[], value: string, indent: string, 
  * Apply a single key update to a JSON string by splicing ONLY the affected value or
  * inserting ONLY the new property, preserving all untouched bytes verbatim!
  */
-function spliceJsonUpdate(
+export function spliceJsonUpdate(
   rawJson: string,
   keyParts: string[],
   value: string,
