@@ -51,6 +51,7 @@ export interface ParseFailure {
 }
 
 export interface ScanSourceResult {
+  countCalls?: import("./vue-count.js").CountCall[];
   filesScanned: number;
   hardcodedStrings: HardcodedStringFinding[];
   concatenations: ConcatenationFinding[];

@@ -1,3 +1,4 @@
+import { countCall, type CountCall } from "./vue-count.js";
 import { renderedLiterals } from "./template-literals.js";
 import { scanHtml } from "./html.js";
 import fs from "node:fs";
@@ -286,6 +287,11 @@ export class VueNuxtAdapter implements ScannerAdapter {
     const parseFailures: NonNullable<ScanSourceResult["parseFailures"]> = [];
     const hardcodedStrings: HardcodedStringFinding[] = [];
     const concatenations: ConcatenationFinding[] = [];
+    const countCalls: CountCall[] = [];
+    const onCall = (p: Parameters<typeof countCall>[0]) => {
+      const call = countCall(p);
+      if (call) countCalls.push(call);
+    };
     const usageByKey: Record<string, UsageSite[]> = {};
     const layoutRisks: LayoutRiskFinding[] = [];
     const hardcodedFormatting: HardcodedFormattingFinding[] = [];
@@ -318,7 +324,7 @@ export class VueNuxtAdapter implements ScannerAdapter {
         for (const scriptBlock of [descriptor.scriptSetup, descriptor.script]) {
           if (!scriptBlock?.content) continue;
           const lineOffset = (scriptBlock.loc.start.line ?? 1) - 1;
-          const res = scanJsTsFile(absFile, relFile, scriptBlock.content, { lineOffset, templateModels });
+          const res = scanJsTsFile(absFile, relFile, scriptBlock.content, { lineOffset, templateModels, onCall });
           parseFailures.push(...res.parseFailures);
           hardcodedStrings.push(...res.hardcodedStrings);
           concatenations.push(...res.concatenations);
@@ -329,7 +335,7 @@ export class VueNuxtAdapter implements ScannerAdapter {
           }
         }
       } else {
-        const res = scanJsTsFile(absFile, relFile, source);
+        const res = scanJsTsFile(absFile, relFile, source, { onCall });
         parseFailures.push(...res.parseFailures);
         hardcodedStrings.push(...res.hardcodedStrings);
         concatenations.push(...res.concatenations);
@@ -343,6 +349,7 @@ export class VueNuxtAdapter implements ScannerAdapter {
 
     return {
       filesScanned: files.length,
+      countCalls,
       hardcodedStrings,
       concatenations,
       usageByKey,

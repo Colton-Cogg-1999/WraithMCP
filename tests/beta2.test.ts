@@ -123,3 +123,15 @@ it("recognizes explicitly paired other and others keys as literal i18next keys",
  });
  expect(runCheck({rootDir,gate:"broken"}).outcome).toBe("PASS");
 });
+it("uses proven formatted count aliases only within the matching Vue call pattern",()=>{
+ const {rootDir,write}=app();
+ write("package.json",{dependencies:{vue:"3","vue-i18n":"11"}});
+ fs.renameSync(path.join(rootDir,"messages"),path.join(rootDir,"locales"));
+ write("locales/en.json",{duration:{day:"{n} days"},cost:"{n} euros"});
+ write("locales/de.json",{duration:{day:"{v} Tage"},cost:"{v} Euro"});
+ write("src/Time.ts",'const {t,n:fmt}=useI18n(); function label(n:number,key:string){return t(`duration.${key}`,n,{named:{v:fmt(n,"small")}})}');
+ const errors=()=>runCheck({rootDir,gate:"broken",severity:"error"}).issues.items.map(i=>i.key);
+ expect(errors()).toEqual(["cost"]);
+ write("src/Time.ts",'const {t,n:fmt}=useI18n(); function label(n:number,key:string){return t(`duration.${key}`,n,{named:{v:fmt(42)}})}');
+ expect(errors()).toEqual(["cost","duration.day"]);
+});

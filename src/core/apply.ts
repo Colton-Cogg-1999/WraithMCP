@@ -1,3 +1,4 @@
+import { resolveCount } from "../adapters/vue-count.js";
 import { resolveReferences } from "./placeholders.js";
 import { setContextNotes } from "./context.js";
 import { appendRunEvents } from "./run-log.js";
@@ -135,6 +136,9 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
             ? "i18next"
             : "icu";
 
+  const calls = adapter.id === "vue-nuxt" && options.translations.some(t => t.value.includes("{"))
+    ? adapter.scanSource(store.rootDir, {sourcePaths: config.paths.source, ignore: config.paths.ignore}).countCalls
+    : undefined;
   const errors: ApplyError[] = [];
   const warnings: ApplyError[] = [];
   const validItems: { input: ApplyTranslationInput; sourceFile: string; sourceValue: string; sourcePlurals?: Record<string, string> }[] = [];
@@ -153,7 +157,7 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
     const existingTgtEntry = tgtCatalog.entries.get(item.key);
     const problems = validateTranslationString(
       resolveReferences(detection.i18nLibrary, srcEntry.value, srcCatalog.entries),
-      resolveReferences(detection.i18nLibrary, item.value, tgtCatalog.entries, srcCatalog.entries),
+      resolveCount(calls, item.key, srcEntry.value, resolveReferences(detection.i18nLibrary, item.value, tgtCatalog.entries, srcCatalog.entries)),
       options.targetLocale,
       detection.placeholderSyntaxes,
       {

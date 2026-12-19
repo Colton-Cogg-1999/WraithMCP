@@ -239,6 +239,7 @@ export function scanJsTsFile(
   relFile: string,
   sourceCode: string,
   options?: {
+    onCall?: (call: NodePath<t.CallExpression>) => void;
     lineOffset?: number;
     cssRulesByClass?: Map<string, CssLayoutRuleInfo[]>;
     templateModels?: ReadonlyMap<string, "message" | "label">;
@@ -933,6 +934,7 @@ export function scanJsTsFile(
     },
 
     CallExpression(p) {
+      options?.onCall?.(p);
       const callee = p.node.callee;
       const line = (p.node.loc?.start.line ?? 1) + lineOffset;
 

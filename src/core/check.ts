@@ -1,3 +1,4 @@
+import { resolveCount, type CountCall } from "../adapters/vue-count.js";
 import { resolveReferences } from "./placeholders.js";
 import { isRealPathWithinRoot } from "./security.js";
 import { catalogInventory, selectionCommands } from "./catalog-coverage.js";
@@ -230,6 +231,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
   let unscannedFileTypes: Record<string, number> = {};
 
   let liveUsage: UsageFile = prevUsage;
+  let countCalls: CountCall[] | undefined;
   let scannedUsageByKey: Record<string, import("./types.js").UsageSite[]> | null = null;
   const dynamicNamespaces = new Set<string>();
 
@@ -276,6 +278,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
         ignore: config.paths.ignore,
         i18nLibrary: config.i18nLibrary ?? detection.i18nLibrary,
       });
+      countCalls = scanRes.countCalls;
       filesScanned = scanRes.filesScanned;
       scannedUsageByKey = scanRes.usageByKey;
       if (scanRes.skippedFiles) skippedFiles.push(...scanRes.skippedFiles);
@@ -582,7 +585,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
         // Placeholder, ICU, plural, select, inline tag validation
         const problems = validateTranslationString(
           resolveReferences(detection.i18nLibrary, srcEntry.value, srcCatalog.entries),
-          resolveReferences(detection.i18nLibrary, tgtEntry.value, tgtCatalog.entries, srcCatalog.entries),
+          resolveCount(countCalls, key, srcEntry.value, resolveReferences(detection.i18nLibrary, tgtEntry.value, tgtCatalog.entries, srcCatalog.entries)),
           locale,
           detection.placeholderSyntaxes,
           {
