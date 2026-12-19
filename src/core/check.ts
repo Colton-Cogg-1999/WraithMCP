@@ -1024,11 +1024,15 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
     );
   }
 
+  let undiscovered = false;
   if (!parent) {
+    const discovered = new Set(Object.values(detection.localeFiles).flat());
     const root = fs.realpathSync(store.rootDir);
     for (const file of catalogInventory(root, config.paths.ignore)) {
       if (loaded.has(path.join(root, file))) continue;
-      const reason = "Catalog was not loaded";
+      const known = discovered.has(path.join(root, file));
+      if (!known) undiscovered = true;
+      const reason = known ? "Catalog outside configured targets" : "Catalog was not loaded";
       skippedFiles.push({ file, reason });
       inconclusiveReasons.push(reason + ": " + file);
     }
@@ -1064,7 +1068,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
   }
 
   const outcome: CheckOutcome =
-    errorCount > 0 ? "FAIL" : inconclusiveReasons.length > 0 ? "INCONCLUSIVE" : "PASS";
+    undiscovered ? "INCONCLUSIVE" : errorCount > 0 ? "FAIL" : inconclusiveReasons.length > 0 ? "INCONCLUSIVE" : "PASS";
   const passed = outcome === "PASS";
 
   // Apply user filters for paginated output
