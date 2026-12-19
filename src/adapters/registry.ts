@@ -166,6 +166,35 @@ export function detectProjectAdapter(
     const { localesDir, localeFiles } = match.detection;
     if (localesDir && Object.keys(localeFiles).length && !byRoot.has(localesDir)) byRoot.set(localesDir, match);
   }
+  // Monorepo fallback: inspect workspace sub-packages (e.g. apps/web)
+  const subDirs = localesPathOverride ? [] : findWorkspaceAppDirs(absRoot);
+  const subMatches: Array<{ subDir: string; adapter: ScannerAdapter; detection: FrameworkDetection }> = [];
+  for (const subDir of subDirs) {
+    let subBest: { adapter: ScannerAdapter; detection: FrameworkDetection } | null = null;
+    for (const adapter of adapters) {
+      const det = adapter.detect(subDir, localesPathOverride);
+      if (det && (!subBest || det.confidence > subBest.detection.confidence)) {
+        subBest = { adapter, detection: det };
+      }
+    }
+    if (subBest?.detection.localesDir && Object.keys(subBest.detection.localeFiles).length) {
+      const rel = path.relative(absRoot, subDir).split(path.sep).join("/");
+      const dir = path.posix.join(rel, subBest.detection.localesDir);
+      if (!byRoot.has(dir)) byRoot.set(dir, {
+        adapter: subBest.adapter,
+        detection: { ...subBest.detection, localesDir: dir, notes: [...subBest.detection.notes, "Workspace app " + rel] },
+      });
+    }
+    if (subBest) {
+      subMatches.push({ subDir, ...subBest });
+    }
+  }
+
+  const shared = discoverJsonLocaleFiles(absRoot, ["packages/i18n/locales"]);
+  const next = subMatches.find(m => m.detection.framework === "nextjs");
+  if (shared.localesDir && next && !localesPathOverride) {
+    byRoot.set(shared.localesDir, { adapter: next.adapter, detection: { ...next.detection, ...shared } });
+  }
   if (byRoot.size > 1) {
     const systems = [...byRoot].map(([dir, m]) => ({ framework: m.detection.framework, path: dir }));
     return { adapter: null, detection: {
@@ -177,28 +206,6 @@ export function detectProjectAdapter(
   }
   const best = [...byRoot.values()][0] ?? matches[0];
   if (best) return best;
-
-  // Monorepo fallback: inspect workspace sub-packages (e.g. apps/web)
-  const subDirs = findWorkspaceAppDirs(absRoot);
-  const subMatches: Array<{ subDir: string; adapter: ScannerAdapter; detection: FrameworkDetection }> = [];
-  for (const subDir of subDirs) {
-    let subBest: { adapter: ScannerAdapter; detection: FrameworkDetection } | null = null;
-    for (const adapter of adapters) {
-      const det = adapter.detect(subDir, localesPathOverride);
-      if (det && (!subBest || det.confidence > subBest.detection.confidence)) {
-        subBest = { adapter, detection: det };
-      }
-    }
-    if (subBest) {
-      subMatches.push({ subDir, ...subBest });
-    }
-  }
-
-  const shared = discoverJsonLocaleFiles(absRoot, ["packages/i18n/locales"]);
-  const next = subMatches.find(m => m.detection.framework === "nextjs");
-  if (shared.localesDir && next && !localesPathOverride) {
-    return { adapter: next.adapter, detection: { ...next.detection, ...shared } };
-  }
   if (subMatches.length === 1) {
     const m = subMatches[0];
     const relSub = path.relative(absRoot, m.subDir).replace(/\\/g, "/");
