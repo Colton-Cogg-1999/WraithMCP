@@ -465,7 +465,23 @@ export function validateTranslationString(
 
     const requiredCategories = getPluralCategories(targetLocale, srcPlural.pluralType);
     const tgtOptSet = new Set(tgtPlural.options);
-    const missingCats = requiredCategories.filter((cat) => !tgtOptSet.has(cat));
+    // Use the same integer domain as getPluralCategories. A single =1
+    // covers German one, but cannot cover Russian 21, 31, ... .
+    const uncovered = new Set<string>();
+    if (tgtPlural.options.some(option => option.startsWith("=")) && !/offset\s*:/.test(targetText)) {
+      try {
+        const rules = new Intl.PluralRules(targetLocale.replaceAll("_", "-"), {type: srcPlural.pluralType});
+        for (let n = 0; n <= 100; n++) {
+          if (!tgtOptSet.has("=" + n)) uncovered.add(rules.select(n));
+        }
+      } catch {
+        requiredCategories.forEach(category => uncovered.add(category));
+      }
+    } else {
+      requiredCategories.forEach(category => uncovered.add(category));
+    }
+    const missingCats = requiredCategories.filter(cat =>
+      !tgtOptSet.has(cat) && (cat === "other" || uncovered.has(cat)));
     if (missingCats.length > 0) {
       problems.push({
         code: "missing_plural_category",

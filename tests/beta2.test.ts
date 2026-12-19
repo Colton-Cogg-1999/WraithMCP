@@ -85,3 +85,8 @@ it("does not fall back to English rules for underscore locale IDs",()=>{
   sourcePlurals:{one:"file",other:"files"},targetPlurals:{other:"檔案"},pluralModel:"rails"
  })).toEqual([]);
 });
+it("accepts exact integer selectors only when all everyday values of the category are handled",()=>{
+ const check=(locale:string)=>validateTranslationString("{n, plural, one{one} other{#}}","{n, plural, =1{eins} other{#}}",locale,["icu"]);
+ expect(check("de")).toEqual([]);
+ expect(check("ru").some(p=>p.details?.missing instanceof Array && p.details.missing.includes("one"))).toBe(true);
+});
