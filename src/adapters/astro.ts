@@ -16,6 +16,7 @@ import {
 } from "./types.js";
 import {
   discoverJsonLocaleFiles,
+  findCatalogDirs,
   getAllDependencies,
   inspectLayoutClasses,
   readSourceFile, readPackageJson,
@@ -111,7 +112,7 @@ export class AstroAdapter implements ScannerAdapter {
 
     const discovered = discoverJsonLocaleFiles(
       rootDir,
-      localesPathOverride ? [localesPathOverride] : ["src/i18n", "src/content/i18n", "messages", "locales", "src/locales"]
+      localesPathOverride ? [localesPathOverride] : ["src/i18n", "src/translations", ...findCatalogDirs(rootDir, /\/src\/translations$/), "src/content/i18n", "messages", "locales", "src/locales"]
     );
     return {
       framework: "astro",
