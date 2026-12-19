@@ -1,3 +1,4 @@
+import { spliceJsonUpdate } from "./json.js";
 import fs from "node:fs";
 import path from "node:path";
 import { atomicWriteFileSync } from "../core/security.js";
@@ -108,39 +109,27 @@ export class XcstringsFormatAdapter implements FormatAdapter {
         ? options.sourceFilePath
         : null;
 
-    let catalog: XcStringsCatalog = { sourceLanguage: "en", version: "1.0", strings: {} };
-    let indent = 2;
-    let trailingNewline = true;
-
-    if (sourceToRead) {
-      const raw = fs.readFileSync(sourceToRead, "utf8");
-      trailingNewline = raw.endsWith("\n");
-      const m = raw.match(/\n([ \t]+)"/);
-      if (m) indent = m[1].length;
-      catalog = JSON.parse(raw) as XcStringsCatalog;
-    }
-
-    catalog.strings = catalog.strings ?? {};
-
-    for (const u of updates) {
-      const entry = catalog.strings[u.key] ?? {};
-      entry.localizations = entry.localizations ?? {};
-
-      if (u.plurals && Object.keys(u.plurals).length > 0) {
-        const pluralMap: Record<string, { stringUnit: XcStringUnit }> = {};
-        for (const [qty, val] of Object.entries(u.plurals)) {
-          pluralMap[qty] = { stringUnit: { state: "translated", value: val } };
+    let out = sourceToRead ? fs.readFileSync(sourceToRead, "utf8")
+      : JSON.stringify({ sourceLanguage: "en", version: "1.0", strings: {} }, null, 2) + "\n";
+    const catalog = JSON.parse(out) as XcStringsCatalog;
+    const indent = out.match(/\n([ \t]+)"/)?.[1] ?? "  ";
+    const eol = out.includes("\r\n") ? "\r\n" : "\n";
+    for (const update of updates) {
+      const entry = catalog.strings?.[update.key]?.localizations?.[locale];
+      const base = ["strings", update.key, "localizations", locale];
+      const setUnit = (parts: string[], existing: XcStringUnit | undefined, value: string) => {
+        const unit = [...base, ...parts, "stringUnit"];
+        if (!existing) out = spliceJsonUpdate(out, [...unit, "state"], "translated", indent, eol);
+        out = spliceJsonUpdate(out, [...unit, "value"], value, indent, eol);
+      };
+      if (update.plurals && Object.keys(update.plurals).length) {
+        for (const [qty, value] of Object.entries(update.plurals)) {
+          setUnit(["variations", "plural", qty], entry?.variations?.plural?.[qty]?.stringUnit, value);
         }
-        entry.localizations[locale] = { variations: { plural: pluralMap } };
       } else {
-        entry.localizations[locale] = {
-          stringUnit: { state: "translated", value: u.value },
-        };
+        setUnit([], entry?.stringUnit, update.value);
       }
-      catalog.strings[u.key] = entry;
     }
-
-    const out = JSON.stringify(catalog, null, indent) + (trailingNewline ? "\n" : "");
     if (options?.write !== false) {
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
       atomicWriteFileSync(filePath, out);
