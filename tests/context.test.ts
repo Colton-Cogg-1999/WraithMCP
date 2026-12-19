@@ -69,7 +69,7 @@ function project(de: Record<string, string>, charLimits?: Record<string, number>
   return dir;
 }
 
-const codes = (dir: string, code: string) => runCheck({ rootDir: dir, locale: "de" }).issues.items.filter((i) => i.code === code);
+const codes = (dir: string, code: string) => runCheck({ strictRules: true, rootDir: dir, locale: "de" }).issues.items.filter((i) => i.code === code);
 
 describe("Character Limits", () => {
   it("resolves declared limits by exact key or most specific glob, and sizes heuristic budgets", () => {
@@ -89,6 +89,9 @@ describe("Character Limits", () => {
       { btnSave: "Speichern und schließen", intro: "Veröffentliche dein erstes Update", "checkout.total": "Gesamtbetrag", "checkout.couponHint": "Gutschein?" },
       { "checkout.*": 10 }
     );
+    expect(runCheck({ rootDir: dir }).issues.items).toContainEqual(
+      expect.objectContaining({ code: "char_limit_exceeded", severity: "warning" }));
+    expect(runCheck({ rootDir: dir, strictRules: true }).outcome).toBe("FAIL");
     const declared = codes(dir, "char_limit_exceeded");
     expect(declared.map((i) => i.key)).toEqual(["checkout.total"]);
     expect(declared[0].severity).toBe("error");

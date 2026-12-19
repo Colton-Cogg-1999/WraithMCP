@@ -228,7 +228,9 @@ describe("Milestone 2: React / Next.js End-to-End Pipeline", () => {
     expect(applyRes.appliedCount).toBe(8);
 
     // Step 4: Check catches hardcoded strings, concatenations, orphaned key, AND inconsistent "Post"
-    const check1 = runCheck({ rootDir: dir });
+    expect(runCheck({ rootDir: dir }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "hardcoded_string", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir }).outcome).toBe("FAIL");
+    const check1 = runCheck({ gate: "strict", rootDir: dir });
     expect(check1.passed).toBe(false);
     expect(check1.countsByCode["hardcoded_string"]).toBeGreaterThanOrEqual(5);
     expect(check1.countsByCode["string_concatenation"]).toBeGreaterThanOrEqual(2);

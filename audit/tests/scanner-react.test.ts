@@ -212,7 +212,9 @@ describe("G. Project detection robustness", () => {
       "apps/web/src/Page.tsx": `export default function P(){ return <h1>Welcome back</h1>; }`,
     });
     init(dir, ["fr"]);
-    const res = runCheck({ rootDir: dir });
+    expect(runCheck({ rootDir: dir }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "hardcoded_string", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir }).outcome).toBe("FAIL");
+    const res = runCheck({ gate: "strict", rootDir: dir });
     console.log(`[G1] framework=${res.framework} passed=${res.passed} errors=${res.errorCount}`);
     expect(res.passed).toBe(false);
   });

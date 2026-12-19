@@ -52,7 +52,9 @@ msgstr ""
 `,
     });
     init(dir, ["fr"]);
-    const res = runCheck({ rootDir: dir, limit: 50 });
+    expect(runCheck({ rootDir: dir, limit: 50 }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "missing_key", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir, limit: 50 }).outcome).toBe("FAIL");
+    const res = runCheck({ gate: "strict", rootDir: dir, limit: 50 });
     console.log(`[H1] passed=${res.passed} totalSourceKeys=${res.totalSourceKeys} codes=${JSON.stringify(res.countsByCode)}`);
     expect(res.passed).toBe(false);
   });
@@ -64,7 +66,9 @@ msgstr ""
       "locale/fr/LC_MESSAGES/django.po": FR_PO_HEADER + `\n#, fuzzy\nmsgid "Delete account"\nmsgstr "Supprimer le compte"\n`,
     });
     init(dir, ["fr"]);
-    const res = runCheck({ rootDir: dir, skipScan: true, limit: 50 });
+    expect(runCheck({ rootDir: dir, skipScan: true, limit: 50 }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "fuzzy_translation", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir, skipScan: true, limit: 50 }).outcome).toBe("FAIL");
+    const res = runCheck({ gate: "strict", rootDir: dir, skipScan: true, limit: 50 });
     expect(res.passed).toBe(false);
   });
 

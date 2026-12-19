@@ -292,7 +292,9 @@ export function Panel() {
       const btnItem = prep.items.find((i) => i.key === "btnSave");
       expect(btnItem?.layout?.constraint).toContain("white-space: nowrap");
 
-      const chkBefore = runCheck({ rootDir: dir, locale: "de" });
+      expect(runCheck({ rootDir: dir, locale: "de" }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "layout_budget_exceeded", severity: "warning" })]));
+      expect(runCheck({ gate: "strict", rootDir: dir, locale: "de" }).outcome).toBe("FAIL");
+      const chkBefore = runCheck({ gate: "strict", rootDir: dir, locale: "de" });
       expect(chkBefore.countsByCode["layout_budget_exceeded"]).toBe(1);
       const budgetIssue = chkBefore.issues.items.find((i) => i.code === "layout_budget_exceeded");
       expect(budgetIssue).toMatchObject({ key: "tabBilling", severity: "error" });
@@ -317,7 +319,9 @@ export function Panel() {
         line: 9,
         updatedAt: "2026-01-01T00:00:00.000Z",
       });
-      const chkStrict = runCheck({ rootDir: dir, locale: "de" });
+      expect(runCheck({ rootDir: dir, locale: "de" }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "layout_budget_exceeded", severity: "warning" })]));
+      expect(runCheck({ gate: "strict", rootDir: dir, locale: "de" }).outcome).toBe("FAIL");
+      const chkStrict = runCheck({ gate: "strict", rootDir: dir, locale: "de" });
       expect(chkStrict.errorCount).toBe(1);
       expect(chkStrict.countsByCode).toMatchObject({ layout_budget_exceeded: 1 });
       expect(chkStrict.outcome).toBe("FAIL");

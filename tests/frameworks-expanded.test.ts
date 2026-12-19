@@ -68,7 +68,9 @@ const heading = t("hero.title");
     });
     expect(apply.appliedCount).toBe(2);
 
-    const check = runCheck({ rootDir: dir, locale: "de" });
+    expect(runCheck({ rootDir: dir }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "hardcoded_string", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir, locale: "de" }).outcome).toBe("FAIL");
+    const check = runCheck({ gate: "strict", rootDir: dir, locale: "de" });
     // Only error should be the intentional hardcoded footer note; 0 translation/catalog errors
     expect(check.countsByCode["hardcoded_string"]).toBe(1);
     expect(check.countsByCode["missing_translation"] ?? 0).toBe(0);
@@ -136,7 +138,9 @@ class HomeScreen extends StatelessWidget {
     expect(writtenArb["@@locale"]).toBe("de");
     expect(writtenArb.saveButton).toBe("Speichern");
 
-    const check = runCheck({ rootDir: dir, locale: "de" });
+    expect(runCheck({ rootDir: dir }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "hardcoded_string", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir, locale: "de" }).outcome).toBe("FAIL");
+    const check = runCheck({ gate: "strict", rootDir: dir, locale: "de" });
     // Only error should be the intentional hardcoded footer note; 0 translation/catalog errors
     expect(check.countsByCode["hardcoded_string"]).toBe(1);
     expect(check.countsByCode["missing_translation"] ?? 0).toBe(0);
@@ -198,7 +202,9 @@ class HomeScreen extends StatelessWidget {
     expect(targetXml).toContain('<string name="greeting">¡Hola, %1$s!</string>');
     expect(targetXml).toContain('<string name="save_btn">Guardar</string>');
 
-    const check = runCheck({ rootDir: dir, locale: "es-MX" });
+    expect(runCheck({ rootDir: dir }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "hardcoded_string", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir, locale: "es-MX" }).outcome).toBe("FAIL");
+    const check = runCheck({ gate: "strict", rootDir: dir, locale: "es-MX" });
     expect(check.countsByCode["hardcoded_string"]).toBe(1);
     expect(check.countsByCode["missing_translation"] ?? 0).toBe(0);
     expect(check.countsByCode["placeholder_mismatch"] ?? 0).toBe(0);

@@ -202,7 +202,9 @@ describe("R3-DOC. Content-derived DOCX segment identity", () => {
     f["word/document.xml"] = strToU8(strFromU8(f["word/document.xml"]).replace("Äpfel sind rot.", "Die Äpfel sind rot."));
     fs.writeFileSync(t, zipSync(f));
     fs.writeFileSync(path.join(dir, "d.docx"), docx(["Apples are blue.", "Pears are green."]));
-    const r = chk(dir);
+    expect(chk(dir).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "stale_source", severity: "warning" })]));
+    expect(chk(dir, { gate: "strict" }).outcome).toBe("FAIL");
+    const r = chk(dir, { gate: "strict" });
     console.log(`[DOC-2] outcome=${r.outcome} codes=${JSON.stringify(r.countsByCode)}`);
     expect(r.outcome).not.toBe("PASS");
   });

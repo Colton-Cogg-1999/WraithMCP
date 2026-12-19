@@ -46,7 +46,9 @@ it("aggregates both apps and paginates only after combining results", () => {
   init(rootDir, ["de"]);
   expect(runCheck({ rootDir })).toMatchObject({ outcome: "PASS", totalSourceKeys: 2, coverage: { filesScanned: 2 } });
   fs.writeFileSync(path.join(rootDir, "apps/docs/messages/de.json"), "{}");
-  const check = runCheck({ rootDir, limit: 1 });
+  expect(runCheck({ rootDir, limit: 1 }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "missing_key", severity: "warning" })]));
+  expect(runCheck({ gate: "strict", rootDir, limit: 1 }).outcome).toBe("FAIL");
+  const check = runCheck({ gate: "strict", rootDir, limit: 1 });
   expect(check.outcome).toBe("FAIL");
   expect(check.issues.items[0].message).toContain("apps/docs");
   expect(fs.existsSync(path.join(rootDir, "apps/docs/.wraith"))).toBe(false);

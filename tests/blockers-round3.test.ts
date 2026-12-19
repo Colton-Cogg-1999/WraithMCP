@@ -142,7 +142,9 @@ export function Action() { const t = useTranslations(); return <button>{t("actio
 
       // Day 30: English meaning changes completely AFTER the German edit
       fs.writeFileSync(path.join(dir, "messages/en.json"), JSON.stringify({ action: "Delete account permanently" }) + "\n");
-      const res = runCheck({ rootDir: dir, limit: 100 });
+      expect(runCheck({ rootDir: dir, limit: 100 }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "stale_source", severity: "warning" })]));
+      expect(runCheck({ gate: "strict", rootDir: dir, limit: 100 }).outcome).toBe("FAIL");
+      const res = runCheck({ gate: "strict", rootDir: dir, limit: 100 });
       expect(res.countsByCode["stale_source"] ?? 0).toBe(1);
       expect(res.outcome).toBe("FAIL");
     } finally {

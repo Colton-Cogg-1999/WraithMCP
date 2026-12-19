@@ -52,7 +52,10 @@ describe("P0 Verification Semantics (PASS / FAIL / INCONCLUSIVE & Read-Only)", (
     fs.writeFileSync(path.join(dir, "messages/fr.json"), JSON.stringify({ a: "Bonjour" }));
     initProject({ rootDir: dir, sourceLocale: "en", targetLocales: ["de", "fr"], writeAgentRule: false });
 
-    const res = runCheck({ rootDir: dir, skipScan: true });
+    expect(runCheck({ rootDir: dir, skipScan: true }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "locale_parse_error", severity: "warning" })]));
+    expect(runCheck({ rootDir: dir, skipScan: true }).outcome).toBe("INCONCLUSIVE");
+    expect(runCheck({ gate: "strict", rootDir: dir, skipScan: true }).outcome).toBe("FAIL");
+    const res = runCheck({ gate: "strict", rootDir: dir, skipScan: true });
     expect(res.outcome).toBe("FAIL");
     expect(res.countsByCode["locale_parse_error"]).toBe(1);
     expect(res.coverage.parseFailures.length).toBe(1);

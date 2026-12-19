@@ -199,7 +199,9 @@ describe("O. Glossary propagation & terminology", () => {
     const dir = nextApp({ a: "New post" });
     applyTranslations({ rootDir: dir, targetLocale: "de", translations: [{ key: "a", value: "Neuer Post" }] });
     recordGlossaryTerm(dir, { term: "post", translations: { de: "Beitrag" } });
-    const res = runCheck({ rootDir: dir, skipScan: true });
+    expect(runCheck({ rootDir: dir, skipScan: true }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "glossary_inconsistency", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir, skipScan: true }).outcome).toBe("FAIL");
+    const res = runCheck({ gate: "strict", rootDir: dir, skipScan: true });
     console.log(`[O4] passed=${res.passed} codes=${JSON.stringify(res.countsByCode)}`);
     expect(res.passed).toBe(false);
   });

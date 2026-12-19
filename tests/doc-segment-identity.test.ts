@@ -185,7 +185,9 @@ describe("Document content-derived segment identity (B1, B2, N5)", () => {
     expect(afterEditPrep.segments[1].status).toBe("stale");
     expect(afterEditPrep.segments[1].previousSource).toBe("Welcome to the engineering team.");
 
-    const chkStale = runCheck({ rootDir: dir });
+    expect(runCheck({ rootDir: dir }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "stale_source", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir }).outcome).toBe("FAIL");
+    const chkStale = runCheck({ gate: "strict", rootDir: dir });
     expect(chkStale.outcome).toBe("FAIL");
     expect(chkStale.countsByCode["stale_source"]).toBe(1);
 

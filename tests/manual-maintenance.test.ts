@@ -54,7 +54,9 @@ describe("Manual maintenance and human-override ranking (N2, N3, N4)", () => {
 
     // Import re-baselines 'save' (changed target) while keeping 'delete' stale (unchanged target)
     importAsset(dir, { format: "locales" });
-    const chk = runCheck({ rootDir: dir, limit: 50 });
+    expect(runCheck({ rootDir: dir, limit: 50 }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "stale_source", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir, limit: 50 }).outcome).toBe("FAIL");
+    const chk = runCheck({ gate: "strict", rootDir: dir, limit: 50 });
     expect(chk.outcome).toBe("FAIL");
     expect(chk.countsByCode["stale_source"]).toBe(1);
     const stale = chk.issues.items.filter((i) => i.code === "stale_source");

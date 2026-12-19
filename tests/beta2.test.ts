@@ -168,7 +168,9 @@ it("keeps numeric omissions and nested references advisory without hiding lost n
  write("messages/de.json",{files_one:"Datei",files_other:"Dateien",nested:"$t(other)",person:"Hallo",hint:"{{limit}}}"});
  const errors=(strictRules:boolean)=>runCheck({rootDir,gate:"broken",strictRules,severity:"error"}).issues.items.map(i=>i.key).sort();
  expect(errors(false)).toEqual(["hint","person"]);
- expect(errors(true)).toEqual(["files_other","hint","nested","person"]);
+ expect(errors(true)).toEqual(["files_other","hint","nested","person",undefined]);
+ expect(runCheck({ rootDir, strictRules:true }).issues.items).toContainEqual(
+   expect.objectContaining({code:"hardcoded_string",severity:"error"}));
 });
 it("treats the Forem count omission as a warning without hiding missing map categories",()=>{
  const {rootDir,write}=app();

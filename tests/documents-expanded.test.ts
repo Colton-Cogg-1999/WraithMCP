@@ -296,7 +296,9 @@ Click <b>Save</b> to continue.
     expect(fs.readFileSync(path.join(dir, "docs/intro.de.vtt"), "utf8")).toContain("Hallo Team");
 
     // Before translating deck.pptx and budget.xlsx, check flags the 2 remaining untranslated documents
-    const checkPartial = runCheck({ rootDir: dir, locale: "de" });
+    expect(runCheck({ rootDir: dir, locale: "de" }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "missing_document_translation", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir, locale: "de" }).outcome).toBe("FAIL");
+    const checkPartial = runCheck({ gate: "strict", rootDir: dir, locale: "de" });
     expect(checkPartial.errorCount).toBe(2);
 
     // Translate deck.pptx and budget.xlsx as well -> check returns PASS with 0 errors

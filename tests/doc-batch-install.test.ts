@@ -41,7 +41,9 @@ describe("P0 Document Batch Safety & Pre-Commit Hook", () => {
     initProject({ rootDir: dir, sourceLocale: "en", targetLocales: ["de"], documents: ["docs"], writeAgentRule: false });
 
     // Before translating: check fails (missing_document_translation)
-    expect(runCheck({ rootDir: dir }).passed).toBe(false);
+    expect(runCheck({ rootDir: dir }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "missing_document_translation", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir }).outcome).toBe("FAIL");
+    expect(runCheck({ gate: "strict", rootDir: dir }).passed).toBe(false);
 
     // Batch 1 (first 30 segments)
     const p1 = prepareDocument(dir, { documentPath: "docs/manual.docx", targetLocale: "de", offset: 0 });
@@ -54,7 +56,9 @@ describe("P0 Document Batch Safety & Pre-Commit Hook", () => {
     expect(r1.ok).toBe(true);
 
     // After batch 1 (30/40): check still fails because 10 segments remain untranslated!
-    expect(runCheck({ rootDir: dir }).passed).toBe(false);
+    expect(runCheck({ rootDir: dir }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "missing_document_translation", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir: dir }).outcome).toBe("FAIL");
+    expect(runCheck({ gate: "strict", rootDir: dir }).passed).toBe(false);
 
     // Batch 2 (remaining 10 segments)
     const p2 = prepareDocument(dir, { documentPath: "docs/manual.docx", targetLocale: "de", offset: 30 });

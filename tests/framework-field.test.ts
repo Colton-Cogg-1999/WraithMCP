@@ -32,7 +32,9 @@ it("blocks a clean React catalog when visible shell text remains", () => {
     fs.mkdirSync(path.join(rootDir, "locales"));
     fs.writeFileSync(path.join(rootDir, "locales/en.json"), '{"save":"Save"}');
     fs.writeFileSync(path.join(rootDir, "locales/de.json"), '{"save":"Speichern"}');
-    const result = runCheck({ rootDir });
+    expect(runCheck({ rootDir }).issues.items).toEqual(expect.arrayContaining([expect.objectContaining({ code: "hardcoded_string", severity: "warning" })]));
+    expect(runCheck({ gate: "strict", rootDir }).outcome).toBe("FAIL");
+    const result = runCheck({ gate: "strict", rootDir });
     expect(result.outcome).toBe("FAIL");
     expect(result.countsByCode.hardcoded_string).toBe(1);
   } finally {
