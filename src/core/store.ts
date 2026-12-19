@@ -101,6 +101,16 @@ export class WraithStore {
   readConfig(): WraithConfig {
     const p = this.filePath("config.json");
     if (!fs.existsSync(p)) {
+      // Prefer a sole regional English catalog when no generic English
+      // catalog exists. Explicit project settings always win.
+      const dir = path.join(this.rootDir, "locales");
+      if (fs.existsSync(dir) && fs.lstatSync(dir).isDirectory()) {
+        const names = fs.readdirSync(dir).map(name => name.replace(/\.json$/, ""));
+        const regional = names.filter(name => /^en-[A-Z]{2}$/.test(name));
+        if (!names.includes("en") && regional.length === 1) {
+          return ConfigSchema.parse({ sourceLocale: regional[0] });
+        }
+      }
       return ConfigSchema.parse({});
     }
     let raw: unknown;
