@@ -1,3 +1,4 @@
+import { catalogInventory } from "./catalog-coverage.js";
 import fs from "node:fs";
 import { RTL_BASE_LANGS, scanDirectionalAssets } from "./static-layout.js";
 import path from "node:path";
@@ -152,7 +153,7 @@ function addCounts(into: Record<string, number>, from: Record<string, number>) {
   for (const [key, n] of Object.entries(from)) into[key] = (into[key] ?? 0) + n;
 }
 
-function checkProject(options: CheckOptions, parent?: WraithConfig): CheckSummary {
+function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new Set<string>()): CheckSummary {
   const store = new WraithStore(options.rootDir);
   const config = store.readConfig();
   const initialized = store.exists();
@@ -210,7 +211,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig): CheckSummar
   for (const app of apps ?? []) {
     const result = checkProject({
       rootDir: path.join(store.rootDir, app), scope: options.scope, skipScan: options.skipScan,
-    }, config);
+    }, config, loaded);
     const prefix = (file: string) => path.posix.join(app, file);
     for (const issue of result.issues.items) {
       issues.push({ ...issue, file: issue.file ? prefix(issue.file) : app, message: `[${app}] ${issue.message}` });
@@ -364,6 +365,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig): CheckSummar
         description: u.description,
       });
     }
+    for (const file of srcCatalog.files) loaded.add(file);
     totalSourceKeys = srcCatalog.entries.size;
     if (totalSourceKeys > 0) {
       executedChecks.push("catalog_parity", "placeholders", "plurals", "glossary", "staleness");
@@ -475,6 +477,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig): CheckSummar
       translatedByLocale[locale] = 0;
 
       const tgtFiles = detection.localeFiles[locale] ?? [];
+      for (const file of tgtFiles) loaded.add(file);
       const tgtCatalog = loadLocaleCatalog(adapter, tgtFiles, locale);
       for (const err of tgtCatalog.errors) {
         const rel = path.relative(store.rootDir, err.file).replace(/\\/g, "/");
@@ -1019,6 +1022,16 @@ function checkProject(options: CheckOptions, parent?: WraithConfig): CheckSummar
     inconclusiveReasons.push(
       `Detected ${detection.framework}, but found 0 source keys and scanned 0 source files.`
     );
+  }
+
+  if (!parent) {
+    const root = fs.realpathSync(store.rootDir);
+    for (const file of catalogInventory(root, config.paths.ignore)) {
+      if (loaded.has(path.join(root, file))) continue;
+      const reason = "Catalog was not loaded";
+      skippedFiles.push({ file, reason });
+      inconclusiveReasons.push(reason + ": " + file);
+    }
   }
 
   // Sort deterministically: error > warning > info, then code, locale, file, key

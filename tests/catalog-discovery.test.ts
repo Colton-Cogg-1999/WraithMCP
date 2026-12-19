@@ -29,3 +29,9 @@ it("loads source namespaces before generated Paraglide output",()=>{
  expect([...loadSourceCatalog(adapter!,detection,"en").entries.keys()].sort()).toEqual(["admin.login.title","auth.login.title"]);
  expect(runCheck({rootDir,scope:"translations"}).countsByCode.placeholder_mismatch).toBe(1);
 });
+it("cannot pass with unexamined catalogs even when the selected messages match",()=>{
+ const rootDir=project({"package.json":{dependencies:{react:"19"}},"locales/en.json":{title:"title"},"locales/de.json":{title:"Titel"},"public/locales/en/common.json":{x:"x"},"public/locales/de/common.json":{x:"y"}});
+ const result=runCheck({rootDir,scope:"translations"});
+ expect(result.outcome).toBe("INCONCLUSIVE");
+ expect(result.inconclusiveReasons.join(" ")).toContain("public/locales/de/common.json");
+});
