@@ -93,3 +93,28 @@ it("enumerates Rails and separate Vue roots",()=>{
  const r=runCheck({rootDir,scope:"translations"});
  for(const name of ["rails","config/locales","vue","dashboard/i18n/locale","widget/i18n/locale"]) expect(r.inconclusiveReasons.join(" ")).toContain(name);
 });
+it.each([
+ ["next","apps/web/lib/i18n/locales/en/translation.json","apps/web"],
+ ["next","packages/i18n/locales/en/common.json","apps/web"],
+ ["@angular/core","UI/Web/src/assets/langs/en.json","UI/Web"],
+ ["@angular/core","packages/ui-core/i18n/assets/i18n/en.json","."],
+ ["electron","public/locales/en/gamepage.json","."],
+ ["astro","packages/starlight/src/translations/en.json","."],
+ ["vue","vue3/src/locales/en.json","vue3"],
+])("discovers %s catalogs at %s", (dep,file,app)=>{
+ const root=project({[app+"/package.json"]:{dependencies:{[dep]:"1"}},[file]:{save:"Save"}});
+ expect(detectProjectAdapter(root).detection.localeFiles.en).toContain(path.join(root,file));
+});
+it("finds nested Django domains",()=>{
+ const root=project({"manage.py":"","src/project/locale/de/LC_MESSAGES/django.po":"msgid \"A\"\nmsgstr \"B\""});
+ expect(detectProjectAdapter(root).detection.localeFiles.de).toHaveLength(1);
+});
+it("finds Android resource modules outside app",()=>{
+ const root=project({"ui/i18n/src/main/res/values/strings.xml":"<resources/>"});
+ expect(detectProjectAdapter(root).detection.localeFiles.en).toHaveLength(1);
+});
+it("uses an available regional source for react-i18next",()=>{
+ const rootDir=project({"package.json":{dependencies:{react:"19","react-i18next":"1"}},"locales/en-US/ui.json":{title:"Ready"},"locales/de-DE/ui.json":{title:"Fertig"}});
+ expect(runCheck({rootDir,scope:"translations"}).sourceLocale).toBe("en-US");
+ expect(initProject({rootDir,writeAgentRule:false}).config.sourceLocale).toBe("en-US");
+});
