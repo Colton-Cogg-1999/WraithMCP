@@ -939,6 +939,34 @@ export function scanJsTsFile(
       const callee = p.node.callee;
       const line = (p.node.loc?.start.line ?? 1) + lineOffset;
 
+      // Inline catalogs supplied to createTranslator bypass the project's locale files.
+      if (p.get("callee").referencesImport("next-intl", "createTranslator")) {
+        const options = p.node.arguments[0];
+        if (t.isObjectExpression(options)) {
+          const pending: t.ObjectExpression[] = [];
+          for (const prop of options.properties) {
+            if (!t.isObjectProperty(prop) || prop.computed || !t.isObjectExpression(prop.value)) continue;
+            if (t.isIdentifier(prop.key, { name: "messages" }) || t.isStringLiteral(prop.key, { value: "messages" })) {
+              pending.push(prop.value);
+            }
+          }
+          for (const group of pending) {
+            for (const prop of group.properties) {
+              if (!t.isObjectProperty(prop)) continue;
+              const value = prop.value;
+              if (t.isObjectExpression(value)) pending.push(value);
+              if (!t.isStringLiteral(value) || !isLikelyUserFacingText(value.value)) continue;
+              const row = value.loc?.start.line ?? 1;
+              hardcodedStrings.push({
+                file: relFile, line: row + lineOffset, column: value.loc?.start.column ?? 0,
+                text: normalizeWhitespace(value.value), kind: "attribute", attribute: "messages",
+                component: findEnclosingComponent(p), snippet: getSnippet(row),
+              });
+            }
+          }
+        }
+      }
+
       if (t.isMemberExpression(callee) && t.isIdentifier(callee.property, { name: "setAttribute" })) {
         const [attr, value] = p.node.arguments;
         if (t.isStringLiteral(attr) && isUserFacingPropName(attr.value) && t.isExpression(value)) {

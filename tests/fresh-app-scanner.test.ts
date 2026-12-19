@@ -145,3 +145,17 @@ it("finds static template text on both sides of an inline link", () => {
   expect(found).toContain("for more options.");
   expect(found).not.toContain("grow");
 });
+
+it("reports embedded next-intl messages separately from identifiers and options", () => {
+  const dir = mkProject({
+    "package.json": JSON.stringify({ dependencies: { react: "19", "next-intl": "4" } }),
+    "src/Date.tsx": `
+      import {createTranslator as translate} from 'next-intl';
+      const t = translate({locale: 'en', messages: {Time: {label: 'Time remaining'}}});
+      export const Clock = () => <span>{t('Time.label')}</span>;
+      function unrelated(translate) { translate({messages: {label: 'Unrelated text'}}) }
+    `,
+  });
+  const found = scanProject({ rootDir: dir }).hardcodedStrings.items.map(h => h.text);
+  expect(found).toEqual(["Time remaining"]);
+});
