@@ -1,3 +1,4 @@
+import { contentWarnings } from "./content-warnings.js";
 import { singleton } from "./singletons.js";
 import { suffixContext } from "./placeholders.js";
 import { resolveCount, type CountCall } from "../adapters/vue-count.js";
@@ -26,7 +27,7 @@ import {
 
 const unfinished = new Set<CheckIssueCode>(["missing_key", "untranslated", "fuzzy_translation", "stale_source", "missing_document_translation"]);
 const strictRuleCodes = new Set<CheckIssueCode>([
-  "hardcoded_string",
+  "hardcoded_string", "mojibake",
   "placeholder_mismatch", "icu_syntax_error", "missing_plural_category", "plural_structure_mismatch",
   "inline_tag_mismatch", "locale_parse_error", "source_parse_error", "extra_plural_category",
 ]);
@@ -586,6 +587,19 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
         }
 
         translatedByLocale[locale]++;
+
+        const values = new Set([tgtEntry.value, ...Object.values(tgtEntry.plurals ?? {})]);
+        const reported = new Set<CheckIssueCode>();
+        for (const value of values) {
+          for (const warning of contentWarnings(value)) {
+            if (reported.has(warning.code)) continue;
+            reported.add(warning.code);
+            issues.push({
+              code: warning.code, severity: "warning", advisory: true, locale, key,
+              message: `[${locale}] ${key}: ${warning.message}`,
+            });
+          }
+        }
 
         // Placeholder, ICU, plural, select, inline tag validation
         const problems = validateTranslationString(
