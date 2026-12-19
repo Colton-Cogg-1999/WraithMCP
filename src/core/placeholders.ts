@@ -66,7 +66,7 @@ const PYTHON_NAMED_PRINTF_RE =
  * a space flag followed by an alphabetic word (like `% off`).
  */
 const PYTHON_POS_PRINTF_RE =
-  /(?<!%)%(?:[#0\-+]*(?:\d+)?(?:\.\d+)?[diouxXeEfFgGcrsa]| (?:\d+(?:\.\d+)?|\.\d+)?[diouxXeEfFgG](?![a-zA-Z]))/g;
+  /(?<!%)%(?:[#0\-+]*(?:\d+)?(?:\.\d+)?[diouxXeEfFgGcrsa]| (?:\d+(?:\.\d+)?|\.\d+)?[diouxXeEfFgG](?![a-zA-Z]|['’][a-zA-Z]))/g;
 const SINGLE_BRACE_RE = /(?<!\{)\{([a-zA-Z0-9_.-]+)\}(?!\})/g;
 const VUE_LINKED_RE = /@(?:\.[a-zA-Z]+)?:\(?([a-zA-Z0-9_.'-]+)\)?/g;
 
