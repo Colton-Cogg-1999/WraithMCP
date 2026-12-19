@@ -1,13 +1,14 @@
-## 0.1.0-beta.2 (unreleased)
+# Changelog
 
+## 0.1.0-beta.2 (2026-12-19)
+
+- Text written directly in your pages is a warning by default; use `--strict-rules` or `extract --fail-on-unextracted` to make it fail. The library, CLI and MCP now share the same default.
 - The default check blocks eight structural checks. Missing numbers in plural forms warn by default, including Ukrainian one. Unreadable input prevents a clean pass.
 - Detect mismatched JSON interpolation braces. Noisy structural checks now warn in the default CLI and MCP gate. Use `--strict-rules` to make those warnings fail.
 - The CLI and MCP check now separate broken translations from unfinished work. Use `--strict` to block unfinished translations or `--new-only` to compare with the initial snapshot.
 - Wraith reports uncovered catalogs, lists setup commands for separate trees and checks generated Paraglide messages against the editable files.
 - Edits follow locale and namespace ownership and verify the written value. Readback and ambiguous target failures block the edit.
 - Improved plural checks for regional locales, exact selectors, untranslated families and individual variants. Added checks for both price bugs in the pinned Linkwarden application.
-
-# Changelog
 
 ## 0.1.0-beta.1
 

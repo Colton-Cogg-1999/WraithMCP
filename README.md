@@ -13,7 +13,7 @@ STALE     The English shipping offer changed after translation.
 APPROVED  The reviewed German offer now includes the €50 threshold.
 ```
 
-> **Local release candidate 0.1.0-beta.2.** Unpublished. Tested locally on Linux. See [known gaps](docs/KNOWN_GAPS.md).
+> **[Wraith 0.1.0-beta.2](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.2)** is available on GitHub Releases. Tested on Linux. [Verify the downloads](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.2/SHA256SUMS). See [known gaps](docs/KNOWN_GAPS.md).
 
 ## What blocks a check?
 
@@ -26,16 +26,18 @@ APPROVED  The reviewed German offer now includes the €50 threshold.
 | **Warning** | Other structural checks, including ICU syntax, argument types, nested references and Vue plural branches. | These checks can mistake valid framework syntax for a defect. |
 | **Warning** | Missing, unfinished or stale translations, terminology drift and source scanning findings. | Teams decide when this work is due. |
 
+Text written directly in your pages is a warning by default; use `--strict-rules` or `extract --fail-on-unextracted` to make it fail.
+
 If Wraith cannot read or cover the catalog, it reports **INCONCLUSIVE** unless another error already fails the check. A parse warning alone cannot produce PASS.
 
 Wraith **doesn't judge whether a translation is fluent or correct in meaning**. A passing check means no blocking structural defects were found in the files it covers. Pair it with human review or the agent-driven [QE review](docs/QE_REVIEW.md).
 
 ## Quickstart
 
-Requires Node.js 20+. Start in the directory containing the candidate tarball. From a source checkout, run `npm ci && npm run build && npm pack` to create it.
+Requires Node.js 20+.
 
 ```sh
-npm install -g ./wraith-mcp-0.1.0-beta.2.tgz
+npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.2/wraith-mcp-0.1.0-beta.2.tgz
 ```
 
 Run these commands in your app directory.
@@ -50,7 +52,7 @@ wraith check                               # exit 0 PASS · 1 FAIL · 2 INCONCLU
 
 Review warnings even on PASS. The [beta.2 audit](eval/precision/CORE.md) explains the limits of these checks.
 
-Use `wraith check --strict-rules` to fail on advisory structural rules, or `wraith check --strict` to also fail on unfinished work. The write path still checks all structural problems. Use `wraith check --new-only` to compare diagnostics against `.wraith/check-baseline.json` from the first init. Repeating init preserves that snapshot. The MCP arguments are `strictRules`, `strict` and `newOnly`. Library callers can pass `gate: "broken"` or `gate: "strict"` to runCheck. Omitting gate keeps the original library policy.
+Use `wraith check --strict-rules` to fail on advisory structural rules, or `wraith check --strict` to also fail on unfinished work. The write path still checks all structural problems. Use `wraith check --new-only` to compare diagnostics against `.wraith/check-baseline.json` from the first init. Repeating init preserves that snapshot. The MCP arguments are `strictRules`, `strict` and `newOnly`. Library callers can pass `gate: "broken"` or `gate: "strict"` to runCheck. Omitting `gate` uses the same default as the CLI and MCP.
 
 Then ask your agent to try a small batch.
 
@@ -59,7 +61,7 @@ Then ask your agent to try a small batch.
 ### See a failure first
 
 ```sh
-git clone https://github.com/Colton-Cogg-1999/WraithMCP.git
+git clone --depth 1 --branch v0.1.0-beta.2 https://github.com/Colton-Cogg-1999/WraithMCP.git
 cd WraithMCP/examples/quickstart
 wraith init --targets de --no-agent-rule
 wraith check      # placeholder_mismatch, exit 1
@@ -75,7 +77,7 @@ From the built source checkout, run `npm run demo` for the checkout regression a
 |---|---|
 | Claude Code | `wraith init --mcp-config`, then restart and approve the server |
 | Codex | `codex mcp add wraith -- wraith mcp` |
-| MCPB-capable clients | Install the local `wraith-mcp-0.1.0-beta.2.mcpb` bundle and choose the app directory |
+| MCPB-capable clients | Install the [MCPB bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.2/wraith-mcp-0.1.0-beta.2.mcpb) and choose the app directory |
 | Other clients using `mcpServers` | `{ "mcpServers": { "wraith": { "command": "wraith", "args": ["--cwd", "/path/to/app", "mcp"] } } }` |
 
 The server exposes 12 tools.
@@ -92,10 +94,10 @@ Agent playbooks in [`skills/`](skills/) include `i18n-prep`, `localize-pr`, `qe-
 - uses: actions/checkout@v4
 - uses: actions/setup-node@v4
   with: { node-version: 20 }
-- uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.1
+- uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.2
 ```
 
-The hosted action below still uses beta.1 and its original policy. Add these steps to a pull request job to run `extract` and `check`. Grant the job `pull-requests: write` to post the report as a sticky comment. The gate makes no model calls and needs no custom secrets. With the answer job enabled, reply to open questions by commenting `/wraith answer Q1 <answer>`. See [GitHub CI](docs/GITHUB_CI.md) for the answer job and an optional agent-driven `/localize` workflow.
+Add these steps to a pull request job to run `extract` and `check`. Grant the job `pull-requests: write` to post the report as a sticky comment. The gate makes no model calls and needs no custom secrets. With the answer job enabled, reply to open questions by commenting `/wraith answer Q1 <answer>`. See [GitHub CI](docs/GITHUB_CI.md) for the answer job and an optional agent-driven `/localize` workflow.
 
 ## Supported formats
 

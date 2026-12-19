@@ -240,7 +240,7 @@ Six portable Markdown playbooks constrain agent behavior with explicit tool sequ
 6. `tms-roundtrip` — Generic TMS handoff over XLIFF 2.0 + TMX 1.4b + TBX-Basic + failure crops.
 
 ### 7.3 GitHub Action (`action.yml`) & CI Workflows
-- **Composite GitHub Action (`Colton-Cogg-1999/WraithMCP@v1`):**
+- **Composite GitHub Action (`Colton-Cogg-1999/WraithMCP@v0.1.0-beta.2`):**
   - `command: gate` (default): Zero-token PR gate running `extract` + `check`, writing the full Wraith report to `$GITHUB_STEP_SUMMARY` and updating one sticky PR comment (degrading gracefully on read-only fork PR tokens while still enforcing pass/fail).
   - `command: answer`: Triggered on `/wraith answer Q1 …` or `/wraith answer A2 …` PR comments from `OWNER`/`MEMBER`/`COLLABORATOR`; passes comment text safely as argv after `--` (never through a shell), commits updated `.wraith/questions.json` / `assumptions.json`, and replies on the PR.
 - **Full App Workflow Template (`examples/workflows/wraith.yml`):** Adds Playwright `visual-qa` gating, baseline artifact capture on `main`, and on-demand `/localize` agent execution (Claude Code or Codex) with automatic XLIFF artifact export for flagged keys.

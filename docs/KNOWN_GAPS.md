@@ -7,7 +7,7 @@
 - **Documents.** Wraith can distinguish repeated paragraphs after a reorder when each has a distinct unchanged preceding segment and the group matches completely. Otherwise it falls back to occurrence order. Review repeated passages after structural changes.
 - **Human review.** Structural checks do not establish translation accuracy. Layout checks require a running site and Playwright. Document rendering checks require LibreOffice. Third-party hosted TMS integrations have not been verified for this release.
 
-## Local beta.2 candidate
+## Beta.2 limitations
 
 - Several catalog roots require a choice. Doctor prints separate initialization commands. These select one tree at a time. They cannot prove coverage of other trees or add support for an unknown runtime. Generic JSON selections only check compatible catalogs.
 - SvelteKit with i18next or sveltekit-i18n has no dedicated adapter. A mismatched source locale or an uncovered catalog prevents a verified result.
