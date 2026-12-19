@@ -644,9 +644,10 @@ export function validateTranslationString(
     // Validate per-variant placeholders against source plural variants!
     const srcOther = options.sourcePlurals.other ?? sourceText;
     const srcOtherPh = extractPlaceholders(srcOther, syntaxes);
-    const srcOne = options.sourcePlurals.one;
-    const srcOnePh = srcOne !== undefined ? extractPlaceholders(srcOne, syntaxes) : null;
-    const allAllowedPh = new Set([...srcOtherPh.names, ...(srcOnePh?.names ?? [])]);
+    const byVariant = new Map(Object.entries(options.sourcePlurals).map(
+      ([variant, value]) => [variant, extractPlaceholders(value, syntaxes).names]
+    ));
+    const allAllowedPh = new Set([...srcOtherPh.names, ...Array.from(byVariant.values()).flat()]);
 
     for (const [variant, variantText] of Object.entries(options.targetPlurals)) {
       const vPh = extractPlaceholders(variantText, syntaxes);
@@ -659,9 +660,7 @@ export function validateTranslationString(
           details: { variant, unexpected },
         });
       }
-      // Missing required placeholders: compare 'one' against source 'one' if present, other variants against source 'other'
-      const expectedForVariant =
-        variant === "one" && srcOnePh ? srcOnePh.names : srcOtherPh.names;
+      const expectedForVariant = byVariant.get(variant) ?? srcOtherPh.names;
       const missingInVariant = expectedForVariant.filter((n) => !vPh.names.includes(n));
       if (missingInVariant.length > 0) {
         problems.push({

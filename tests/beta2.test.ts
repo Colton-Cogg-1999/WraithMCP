@@ -65,3 +65,12 @@ it("distinguishes unfinished plural families and unrelated _other keys from part
  write("messages/de.json",{reason_other:"Sonstiger Grund",files_other:"{{count}} Dateien"});
  expect(runCheck({rootDir,gate:"broken"})).toMatchObject({outcome:"FAIL",countsByCode:{missing_plural_category:1}});
 });
+import { validateTranslationString } from "../src/index.js";
+it("matches a zero branch against its actual source branch, retaining named arguments",()=>{
+ const validate=(zero:string)=>validateTranslationString("%{count} files","%{count} Dateien","de",["percent-brace"],{
+   pluralModel:"rails",sourcePlurals:{zero:"None for %{user}",one:"One",other:"%{count} files"},
+   targetPlurals:{zero,one:"Eine",other:"%{count} Dateien"}
+ });
+ expect(validate("Keine für %{user}")).toEqual([]);
+ expect(validate("Keine").some(p=>p.code==="placeholder_mismatch")).toBe(true);
+});
