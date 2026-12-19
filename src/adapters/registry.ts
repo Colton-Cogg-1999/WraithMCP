@@ -82,6 +82,19 @@ function findWorkspaceAppDirs(absRoot: string): string[] {
       }
     }
   }
+  // Standalone clients are not necessarily declared as npm workspaces.
+  for (const entry of fs.readdirSync(absRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith(".") || ["node_modules","vendor","dist","build"].includes(entry.name)) continue;
+    const dir = path.join(absRoot, entry.name);
+    if (fs.existsSync(path.join(dir, "package.json"))) candidates.push(dir);
+    if (/^(ui|clients?|frontend)$/i.test(entry.name)) {
+      for (const child of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (child.isDirectory() && fs.existsSync(path.join(dir, child.name, "package.json"))) {
+          candidates.push(path.join(dir, child.name));
+        }
+      }
+    }
+  }
   return [...new Set(candidates.map(dir => path.resolve(dir)))]
     .filter(dir => dir !== absRoot && isRealPathWithinRoot(absRoot, dir) && !fs.lstatSync(dir).isSymbolicLink());
 }
