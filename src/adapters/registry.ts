@@ -4,7 +4,7 @@ import { FrameworkName } from "../core/types.js";
 import { LocaleEntry } from "../formats/types.js";
 import { AndroidAdapter } from "./android.js";
 import { AngularAdapter } from "./angular.js";
-import { isRealPathWithinRoot } from "../core/security.js";
+import { canonicalizeLocaleTag, isRealPathWithinRoot } from "../core/security.js";
 import { AstroAdapter } from "./astro.js";
 import { DjangoAdapter } from "./django.js";
 import { ElectronAdapter } from "./electron.js";
@@ -227,9 +227,11 @@ export function loadLocaleCatalog(
     if (!fs.existsSync(file)) continue;
     try {
       const data = adapter.format.readFile(file, locale);
-      const useNamespacePrefix =
-        files.length > 1 && path.basename(path.dirname(file)) === locale;
-      const ns = path.basename(file, path.extname(file));
+      const parts = path.dirname(file).split(path.sep);
+      const index = parts.map(canonicalizeLocaleTag).lastIndexOf(locale);
+      const useNamespacePrefix = file.endsWith(".json") && index >= 0 &&
+        (files.length > 1 || index < parts.length - 1);
+      const ns = [...parts.slice(index + 1), path.basename(file, ".json")].join(".");
 
       for (const [key, entry] of data.entries) {
         const fullKey = useNamespacePrefix && !key.startsWith(`${ns}.`) ? `${ns}.${key}` : key;

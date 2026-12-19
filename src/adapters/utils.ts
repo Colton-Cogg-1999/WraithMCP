@@ -317,11 +317,7 @@ export function discoverJsonLocaleFiles(
         if (localePattern.test(entry.name) || entry.name === "en-x-pseudo" || entry.name === "pseudo") {
           const childDir = path.join(abs, entry.name);
           if (!isRealPathWithinRoot(rootDir, childDir)) continue;
-          const nested = fs
-            .readdirSync(childDir)
-            .filter((f) => f.endsWith(".json"))
-            .sort()
-            .map((f) => path.join(childDir, f));
+          const nested = walkFiles(rootDir, [childDir], [], new Set([".json"]));
           if (nested.length > 0) {
             const canon = entry.name === "en-x-pseudo" || entry.name === "pseudo" ? entry.name : canonicalizeLocaleTag(entry.name);
             localeFiles[canon] = [...(localeFiles[canon] ?? []), ...nested];

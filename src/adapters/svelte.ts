@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parse as parseSvelte } from "svelte/compiler";
 import { HardcodedFormattingFinding } from "../core/formatting-scanner.js";
-import { resolveConfinedPath, validateLocaleTag } from "../core/security.js";
+import { isRealPathWithinRoot, resolveConfinedPath, validateLocaleTag } from "../core/security.js";
 import { UsageSite } from "../core/types.js";
 import { JsonFormatAdapter } from "../formats/json.js";
 import { scanJsTsFile } from "./react.js";
@@ -233,8 +233,26 @@ export class SvelteKitAdapter implements ScannerAdapter {
           ? "svelte-i18n"
           : null;
 
+    const patterns: string[] = [];
+    const settings = path.join(rootDir, "project.inlang/settings.json");
+    if (i18nLibrary === "paraglide" && isRealPathWithinRoot(rootDir, settings)) {
+      try {
+        const plugin = JSON.parse(fs.readFileSync(settings, "utf8"))["plugin.inlang.messageFormat"];
+        const pattern = plugin?.pathPattern;
+        for (const value of [pattern].flat()) {
+          if (typeof value !== "string") continue;
+          const match = /^(.*?)(?:\/)?\{(?:locale|languageTag)\}(?:\.json|\/.*\.json)$/.exec(value);
+          if (!match) continue;
+          const dir = match[1] || ".";
+          // Aggregated builds generate the flat outputs from this tree.
+          patterns.push(path.join(dir, "source"), dir);
+        }
+      } catch { /* malformed settings are handled by the coverage check */ }
+    }
     const candidates = [
       ...(localesPathOverride ? [localesPathOverride] : []),
+      ...patterns,
+      "messages/source",
       "messages",
       "src/lib/i18n/locales",
       "src/lib/i18n",
