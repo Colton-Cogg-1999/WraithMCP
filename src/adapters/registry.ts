@@ -16,7 +16,7 @@ import { SvelteKitAdapter } from "./svelte.js";
 import { FrameworkDetection, ScannerAdapter } from "./types.js";
 import { VueNuxtAdapter } from "./vue.js";
 import { GettextPoFormatAdapter } from "../formats/po.js";
-import { discoverJsonLocaleFiles, jsonCatalogRoots, walkFiles } from "./utils.js";
+import { discoverJsonLocaleFiles, jsonCatalogRoots, walkFiles, findCatalogDirs } from "./utils.js";
 
 const adapters: ScannerAdapter[] = [
   new AngularAdapter(),
@@ -147,6 +147,13 @@ export function detectProjectAdapter(
     const detection = adapter.detect(absRoot, localesPathOverride);
     if (!detection) continue;
     matches.push({ adapter, detection });
+    if (!localesPathOverride && (adapter.id === "angular" || adapter.id === "django")) {
+      const pattern = adapter.id === "angular" ? /\/(?:src|lib|assets)\/i18n$/ : /\/locales?$/;
+      for (const dir of findCatalogDirs(absRoot, pattern)) {
+        const candidate = adapter.detect(absRoot, dir);
+        if (candidate?.localesDir === dir) matches.push({ adapter, detection: candidate });
+      }
+    }
     if (adapter.id === "vue-nuxt" && !localesPathOverride) {
       const roots = new Set<string>();
       for (const file of walkFiles(absRoot, ["app/javascript"], ["node_modules"], new Set([".json"]))) {
