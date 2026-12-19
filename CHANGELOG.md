@@ -1,6 +1,7 @@
 ## 0.1.0-beta.2 (unreleased)
 
-- Added fixed plural forms can leave out the number with a warning. When the matching source form includes the number, leaving it out still blocks the translation. Improved recognition of Vue count aliases, plural branches and literal event fields.
+- Single-value CLDR cardinal forms can omit the count. Repeating categories such as Ukrainian one must keep it. Some apps use different rules at runtime.
+- Detect mismatched JSON interpolation braces. Noisy structural checks now warn in the default CLI and MCP gate. Use `--strict-rules` to make those warnings fail.
 - The CLI and MCP check now separate broken translations from unfinished work. Use `--strict` to block unfinished translations or `--new-only` to compare with the initial snapshot.
 - Wraith reports uncovered catalogs, lists setup commands for separate trees and checks generated Paraglide messages against the editable files.
 - Edits follow locale and namespace ownership and verify the written value. Readback and ambiguous target failures block the edit.

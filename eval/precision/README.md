@@ -1,5 +1,7 @@
 # Beta.2 precision audit, 19 December 2026
 
+See the [subsequent calibration and fresh sample](ROUND4.md) for the latest build.
+
 **Hold publication.** The third review found 45 false alarms in 200 error reports. Even removing the 27 cases where the source explicitly includes a number and the target conveys it grammatically leaves 18 of 200. The 5% goal was missed. Tuning stopped at the three-round limit.
 
 ## Frozen draws and results

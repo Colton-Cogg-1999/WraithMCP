@@ -46,9 +46,9 @@ wraith check                               # exit 0 PASS · 1 FAIL · 2 INCONCLU
 
 `init` records existing translations as the baseline and adds a check rule to your agent instructions (skip with `--no-agent-rule`). `--mcp-config` adds Wraith to `.mcp.json` without touching other servers.
 
-By default, broken placeholders, malformed catalogs, invalid message syntax, broken markup and missing required plural forms block the check. Missing, fuzzy, stale and untranslated entries contribute to the unfinished count. Source scanning and terminology findings remain visible. An incomplete scan can return INCONCLUSIVE. Review the coverage and warnings even on PASS.
+By default, ordinary placeholder mismatches, malformed catalogs, broken markup and missing required plural categories block the check. Some checks, including ICU syntax and Vue plural heuristics, produce warnings. See the [rule audit](eval/precision/ROUND4.md) before using this beta to block merges. Missing, fuzzy, stale and untranslated entries contribute to the unfinished count. Source scanning and terminology findings remain visible. An incomplete scan can return INCONCLUSIVE. Review the coverage and warnings even on PASS.
 
-Use `wraith check --strict` to fail on unfinished work. Use `wraith check --new-only` to compare diagnostics against `.wraith/check-baseline.json` from the first init. Repeating init preserves that snapshot. The MCP arguments are `strict` and `newOnly`. Library callers can pass `gate: "broken"` or `gate: "strict"` to runCheck. Omitting gate keeps the original library policy.
+Use `wraith check --strict-rules` to fail on advisory structural rules, or `wraith check --strict` to also fail on unfinished work. The write path still checks all structural problems. Use `wraith check --new-only` to compare diagnostics against `.wraith/check-baseline.json` from the first init. Repeating init preserves that snapshot. The MCP arguments are `strictRules`, `strict` and `newOnly`. Library callers can pass `gate: "broken"` or `gate: "strict"` to runCheck. Omitting gate keeps the original library policy.
 
 Then ask your agent to try a small batch.
 
