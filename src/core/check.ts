@@ -27,6 +27,7 @@ const structural = new Set<CheckIssueCode>([
 
 export interface CheckOptions {
   /** Omit for the original library severity policy. */
+  newOnly?: boolean;
   gate?: "broken" | "strict";
   onIssue?: (issue: CheckIssue) => void;
   rootDir: string;
@@ -155,6 +156,19 @@ const SEVERITY_RANK: Record<CheckSeverity, number> = {
   info: 2,
 };
 
+function identity({ severity, ...issue }: CheckIssue) {
+  return sha256Short(JSON.stringify(issue), 64);
+}
+
+export function captureBaseline(rootDir: string) {
+  const counts: Record<string, number> = {};
+  runCheck({rootDir, onIssue(issue) {
+    const id = identity(issue);
+    counts[id] = (counts[id] ?? 0) + 1;
+  }});
+  return JSON.stringify({version: 1, counts});
+}
+
 export function runCheck(options: CheckOptions): CheckSummary {
   return checkProject(options);
 }
@@ -184,7 +198,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
     config.paths.locales
   );
 
-  const issues: CheckIssue[] = [];
+  let issues: CheckIssue[] = [];
   const dntTerms = glossary.entries.filter((e) => e.doNotTranslate).map((e) => e.term);
 
   const PSEUDO_TAG_RE = /^(?:en-x-pseudo|pseudo|en-XA|ar-XB|ja-XC|th-XD|de-XE|en-XF)$/i;
@@ -1049,6 +1063,24 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
     }
   }
 
+  if (!parent && options.newOnly) {
+    try {
+      const baseline = JSON.parse(fs.readFileSync(store.filePath("check-baseline.json"), "utf8"));
+      if (baseline?.version !== 1 || !baseline.counts ||
+          Object.values(baseline.counts).some(n => typeof n !== "number" || !Number.isSafeInteger(n) || n < 1)) {
+        throw new Error("Invalid baseline");
+      }
+      issues = issues.filter(issue => {
+        const id = identity(issue);
+        if (!baseline.counts[id]) return true;
+        baseline.counts[id]--;
+        return false;
+      });
+    } catch {
+      undiscovered = true;
+      inconclusiveReasons.push("Missing or invalid check baseline. Run wraith init to create a missing baseline.");
+    }
+  }
   if (!parent && options.gate) {
     for (const issue of issues) {
       if (structural.has(issue.code) || (options.gate === "strict" && unfinished.has(issue.code))) {

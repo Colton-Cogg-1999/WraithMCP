@@ -210,6 +210,7 @@ export function createCli(): Command {
     .option("-l, --locale <locale>", "Filter by target locale")
     .option("--severity <level>", "Filter by severity (error|warning|info)")
     .option("--code <code>", "Filter by check issue code")
+    .option("--new-only", "Only report problems introduced after init", false)
     .option("--strict", "Fail on unfinished translations", false)
     .option("--skip-scan", "Skip source hardcoded-string scanning", false)
     .option("--scope <scope>", "Verification scope: all | translations", "all")
@@ -218,6 +219,7 @@ export function createCli(): Command {
     .action((opts) => {
       const rootDir = program.opts().cwd;
       const res = runCheck({
+        newOnly: opts.newOnly,
         gate: opts.strict ? "strict" : "broken",
         rootDir,
         locale: opts.locale,

@@ -1,3 +1,4 @@
+import { captureBaseline } from "./check.js";
 import fs from "node:fs";
 import path from "node:path";
 import { importExistingLocales } from "./importers.js";
@@ -162,6 +163,11 @@ fi
       fs.chmodSync(hookPath, 0o755);
       hookInstalled = path.relative(store.rootDir, hookPath).replace(/\\/g, "/");
     }
+  }
+
+  const baseline = store.filePath("check-baseline.json");
+  if (!existsOrSymlink(baseline)) {
+    atomicWriteFileSync(baseline, captureBaseline(store.rootDir), 0o600);
   }
 
   const mcpConfigSnippet = {

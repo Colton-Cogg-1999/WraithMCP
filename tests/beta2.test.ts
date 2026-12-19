@@ -29,3 +29,16 @@ it("reports incomplete work without hiding it, keeps strict mode and blocks corr
   write("messages/de.json","{");
   expect(check().outcome).toBe("FAIL");
 });
+it("compares with first init only and never excuses missing coverage",()=>{
+ const {rootDir,write}=app();
+ const check=()=>runCheck({rootDir,gate:"strict",newOnly:true});
+ expect(check().outcome).toBe("INCONCLUSIVE");
+ initProject({rootDir,targetLocales:["de"]});
+ expect(check().outcome).toBe("PASS");
+ write("messages/de.json",{hello:"Hallo"});
+ initProject({rootDir});
+ expect(check().outcome).toBe("FAIL");
+ write("messages/de.json",{hello:"Hallo {name}"});
+ write("locales/fr.json",{hello:"Bonjour"});
+ expect(check().outcome).toBe("INCONCLUSIVE");
+});
