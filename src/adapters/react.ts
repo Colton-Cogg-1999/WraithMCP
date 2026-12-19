@@ -1,3 +1,4 @@
+import { isRealPathWithinRoot } from "../core/security.js";
 import { scanHtml } from "./html.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -1393,7 +1394,12 @@ export class ReactNextAdapter implements ScannerAdapter {
       fs.existsSync(path.join(rootDir, "next.config.ts"));
     const hasReact = Boolean(deps["react"]) || Boolean(deps["react-dom"]);
 
-    if (!hasNext && !hasReact) return null;
+    const shared = ["packages/i18n/src/locales", "src/locales", "locales"].find(dir => {
+      const candidate = path.resolve(rootDir, dir);
+      return isRealPathWithinRoot(rootDir, candidate) && fs.statSync(candidate).isDirectory() &&
+        fs.readdirSync(candidate).some(f => f.endsWith(".i18n.json"));
+    });
+    if (!hasNext && !hasReact && !shared) return null;
 
     let i18nLibrary: string | null = null;
     let placeholderSyntaxes: PlaceholderSyntax[] = ["icu", "double-mustache"];
@@ -1410,6 +1416,7 @@ export class ReactNextAdapter implements ScannerAdapter {
 
     const candidates = [
       ...(localesPathOverride ? [localesPathOverride] : []),
+      ...(shared ? [shared] : []),
       "messages",
       "src/messages",
       "locales",
@@ -1507,7 +1514,9 @@ export class ReactNextAdapter implements ScannerAdapter {
     const dir = path.dirname(confinedSource);
     const base = path.basename(confinedSource);
     let candidate: string;
-    if (base === `${sourceLocale}.json`) {
+    if (base.endsWith(".i18n.json")) {
+      candidate = path.join(dir, `${safeLocale}.i18n.json`);
+    } else if (base === `${sourceLocale}.json`) {
       candidate = path.join(dir, `${safeLocale}.json`);
     } else if (path.basename(dir) === sourceLocale) {
       candidate = path.join(path.dirname(dir), safeLocale, base);

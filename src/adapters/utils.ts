@@ -309,7 +309,7 @@ export function discoverJsonLocaleFiles(
 
     for (const entry of entries) {
       if (entry.isFile() && entry.name.endsWith(".json")) {
-        const stem = entry.name.slice(0, -5);
+        const stem = entry.name.replace(/(?:\.i18n)?\.json$/, "");
         if (localePattern.test(stem) || stem === "en-x-pseudo" || stem === "pseudo") {
           const canon = stem === "en-x-pseudo" || stem === "pseudo" ? stem : canonicalizeLocaleTag(stem);
           localeFiles[canon] = localeFiles[canon] ?? [];

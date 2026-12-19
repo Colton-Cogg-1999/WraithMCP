@@ -73,3 +73,8 @@ it("keeps namespace identity while a target only has one of two files",()=>{
  expect(r.filesWritten).toEqual(["locales/de/game.json"]);
  expect(r.ok).toBe(true);
 });
+it("finds i18n suffixes in shared packages and retains them for new locales",()=>{
+ const rootDir=project({"packages/i18n/src/locales/en.i18n.json":{save:"Save"},"packages/i18n/src/locales/de.i18n.json":{save:"Speichern"}});
+ expect(runCheck({rootDir,scope:"translations"}).totalSourceKeys).toBe(1);
+ expect(applyTranslations({rootDir,targetLocale:"fr",translations:[{key:"save",value:"Enregistrer"}]}).filesWritten).toEqual(["packages/i18n/src/locales/fr.i18n.json"]);
+});
