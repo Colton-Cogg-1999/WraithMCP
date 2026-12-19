@@ -1,3 +1,4 @@
+import { resolveReferences } from "./placeholders.js";
 import { isRealPathWithinRoot } from "./security.js";
 import { catalogInventory, selectionCommands } from "./catalog-coverage.js";
 import fs from "node:fs";
@@ -580,8 +581,8 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
 
         // Placeholder, ICU, plural, select, inline tag validation
         const problems = validateTranslationString(
-          srcEntry.value,
-          tgtEntry.value,
+          resolveReferences(detection.i18nLibrary, srcEntry.value, srcCatalog.entries),
+          resolveReferences(detection.i18nLibrary, tgtEntry.value, tgtCatalog.entries),
           locale,
           detection.placeholderSyntaxes,
           {

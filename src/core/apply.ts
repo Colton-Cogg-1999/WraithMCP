@@ -1,3 +1,4 @@
+import { resolveReferences } from "./placeholders.js";
 import { setContextNotes } from "./context.js";
 import { appendRunEvents } from "./run-log.js";
 import { jsonCatalogRoots } from "../adapters/utils.js";
@@ -151,8 +152,8 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
 
     const existingTgtEntry = tgtCatalog.entries.get(item.key);
     const problems = validateTranslationString(
-      srcEntry.value,
-      item.value,
+      resolveReferences(detection.i18nLibrary, srcEntry.value, srcCatalog.entries),
+      resolveReferences(detection.i18nLibrary, item.value, tgtCatalog.entries),
       options.targetLocale,
       detection.placeholderSyntaxes,
       {

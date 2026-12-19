@@ -90,3 +90,14 @@ it("accepts exact integer selectors only when all everyday values of the categor
  expect(check("de")).toEqual([]);
  expect(check("ru").some(p=>p.details?.missing instanceof Array && p.details.missing.includes("one"))).toBe(true);
 });
+it("resolves Transloco message references before comparing runtime parameters",()=>{
+ const {rootDir,write}=app();
+ write("package.json",{dependencies:{"@angular/core":"19","@jsverse/transloco":"7"}});
+ write("messages/en.json",{common:{title:"Hello {{name}}"},hello:"{{common.title}}"});
+ write("messages/de.json",{common:{title:"Hallo {{name}}"},hello:"Hallo {{name}}"});
+ fs.renameSync(path.join(rootDir,"messages"),path.join(rootDir,"locales"));
+ const check=()=>runCheck({rootDir,gate:"broken",scope:"translations"});
+ expect(check().outcome).toBe("PASS");
+ write("locales/de.json",{common:{title:"Hallo {{name}}"},hello:"Hallo"});
+ expect(check().outcome).toBe("FAIL");
+});

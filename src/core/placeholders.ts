@@ -730,3 +730,20 @@ export function findMissingAdvisoryPluralCategories(
   }
   return notes;
 }
+
+// Transloco allows one message to embed another via {{group.key}}.
+// Keep unresolved variables intact and bound repeated or cyclic expansion.
+export function resolveReferences(library: string | null | undefined, text: string,
+  entries: ReadonlyMap<string, {value: string}>): string {
+  if (library !== "transloco") return text;
+  let remaining = 128;
+  function expand(value: string, depth: number): string {
+    if (!depth || remaining <= 0) return value;
+    return value.replace(/\{\{\s*([\w-]+(?:\.[\w-]+)+)\s*\}\}/g, (match, key) => {
+      const reference = entries.get(key);
+      if (!reference || --remaining < 0 || reference.value.length > 8192) return match;
+      return expand(reference.value, depth - 1);
+    });
+  }
+  return expand(text, 8);
+}
