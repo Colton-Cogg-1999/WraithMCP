@@ -1,0 +1,31 @@
+import { afterEach, expect, it } from "vitest";
+import { initProject, runCheck } from "../src/index.js";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const dirs: string[] = [];
+function app() {
+  const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), "wraith-beta2-"));
+  dirs.push(rootDir);
+  const write = (file: string, data: unknown) => {
+    fs.mkdirSync(path.dirname(path.join(rootDir, file)), {recursive:true});
+    fs.writeFileSync(path.join(rootDir,file), typeof data === "string" ? data : JSON.stringify(data));
+  };
+  write("package.json",{dependencies:{next:"16","next-intl":"4"}});
+  write("src/Home.tsx","export default () => <div>Hello world</div>");
+  write("messages/en.json",{hello:"Hello {name}",bye:"See you soon"});
+  write("messages/de.json",{hello:"Hallo {name}"});
+  return {rootDir,write};
+}
+afterEach(()=>{for(const dir of dirs.splice(0))fs.rmSync(dir,{recursive:true,force:true})});
+it("reports incomplete work without hiding it, keeps strict mode and blocks corrupt text",()=>{
+  const {rootDir,write}=app();
+  const check=()=>runCheck({rootDir,gate:"broken"});
+  expect(check()).toMatchObject({outcome:"PASS",unfinishedCount:1,countsByCode:{missing_key:1,hardcoded_string:1}});
+  expect(runCheck({rootDir,gate:"strict"}).outcome).toBe("FAIL");
+  write("messages/de.json",{hello:"Hallo"});
+  expect(check()).toMatchObject({outcome:"FAIL",countsByCode:{placeholder_mismatch:1}});
+  write("messages/de.json","{");
+  expect(check().outcome).toBe("FAIL");
+});

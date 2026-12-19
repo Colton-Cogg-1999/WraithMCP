@@ -210,6 +210,7 @@ export function createCli(): Command {
     .option("-l, --locale <locale>", "Filter by target locale")
     .option("--severity <level>", "Filter by severity (error|warning|info)")
     .option("--code <code>", "Filter by check issue code")
+    .option("--strict", "Fail on unfinished translations", false)
     .option("--skip-scan", "Skip source hardcoded-string scanning", false)
     .option("--scope <scope>", "Verification scope: all | translations", "all")
     .option("--limit <n>", "Max issues to display", "25")
@@ -217,6 +218,7 @@ export function createCli(): Command {
     .action((opts) => {
       const rootDir = program.opts().cwd;
       const res = runCheck({
+        gate: opts.strict ? "strict" : "broken",
         rootDir,
         locale: opts.locale,
         severity: opts.severity as CheckSeverity | undefined,
@@ -226,6 +228,7 @@ export function createCli(): Command {
         limit: Number.parseInt(opts.limit, 10) || 25,
       });
 
+      if (!opts.json) console.log(`Unfinished translations · ${res.unfinishedCount}`);
       if (opts.json) {
         const { metrics: _m, ...out } = res;
         console.log(JSON.stringify(out, null, 2));

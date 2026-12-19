@@ -19,7 +19,16 @@ import {
   WraithConfig,
 } from "./types.js";
 
+const unfinished = new Set<CheckIssueCode>(["missing_key", "untranslated", "fuzzy_translation", "stale_source", "missing_document_translation"]);
+const structural = new Set<CheckIssueCode>([
+  "placeholder_mismatch", "icu_syntax_error", "missing_plural_category", "plural_structure_mismatch",
+  "inline_tag_mismatch", "locale_parse_error", "source_parse_error",
+]);
+
 export interface CheckOptions {
+  /** Omit for the original library severity policy. */
+  gate?: "broken" | "strict";
+  onIssue?: (issue: CheckIssue) => void;
   rootDir: string;
   locale?: string;
   severity?: CheckSeverity;
@@ -54,6 +63,7 @@ export interface CheckSummary {
   sourceLocale: string;
   targetLocales: string[];
   totalSourceKeys: number;
+  unfinishedCount: number;
   errorCount: number;
   warningCount: number;
   infoCount: number;
@@ -1039,6 +1049,16 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
     }
   }
 
+  if (!parent && options.gate) {
+    for (const issue of issues) {
+      if (structural.has(issue.code) || (options.gate === "strict" && unfinished.has(issue.code))) {
+        issue.severity = "error";
+      } else if (issue.severity === "error" || unfinished.has(issue.code)) {
+        issue.severity = "warning";
+      }
+    }
+  }
+
   // Sort deterministically: error > warning > info, then code, locale, file, key
   issues.sort(
     (a, b) =>
@@ -1056,6 +1076,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
   let infoCount = 0;
 
   for (const iss of issues) {
+    if (!parent) options.onIssue?.(iss);
     countsByCode[iss.code] = (countsByCode[iss.code] ?? 0) + 1;
     if (iss.severity === "error") errorCount++;
     else if (iss.severity === "warning") warningCount++;
@@ -1092,6 +1113,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
     sourceLocale: config.sourceLocale,
     targetLocales,
     totalSourceKeys,
+    unfinishedCount: issues.filter(i => unfinished.has(i.code)).length,
     errorCount,
     warningCount,
     infoCount,

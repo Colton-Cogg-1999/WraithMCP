@@ -252,6 +252,7 @@ export function createWraithMcpServer(options: McpServerOptions = {}): McpServer
         severity: z.enum(["error", "warning", "info"]).optional(),
         code: z.string().optional(),
         file: z.string().optional(),
+        strict: z.boolean().optional(),
         skipScan: z.boolean().optional().default(false),
         scope: z.enum(["all", "translations"]).optional().default("all"),
         offset: z.number().int().nonnegative().optional().default(0),
@@ -260,8 +261,9 @@ export function createWraithMcpServer(options: McpServerOptions = {}): McpServer
       outputSchema: GenericObjectOutputSchema,
       annotations: READ_ONLY_ANNOTATIONS,
     },
-    async ({ rootDir, locale, severity, code, file, skipScan, scope, offset, limit }) => {
+    async ({ rootDir, locale, severity, code, file, strict, skipScan, scope, offset, limit }) => {
       const res = runCheck({
+        gate: strict ? "strict" : "broken",
         rootDir: safeRoot(rootDir),
         locale,
         severity: severity as CheckSeverity | undefined,
