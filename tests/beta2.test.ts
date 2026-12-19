@@ -115,3 +115,11 @@ it("does not prescribe package manifests as English catalog roots",()=>{
  const r=runCheck({rootDir,gate:"broken"});
  expect(r.inconclusiveReasons.join("\n")).not.toContain("--locales-dir widgets/i18n");
 });
+it("recognizes explicitly paired other and others keys as literal i18next keys",()=>{
+ const {rootDir,write}=app();
+ write("package.json",{dependencies:{react:"18","react-i18next":"15"}});
+ for (const locale of ["en","de"]) write("messages/"+locale+".json",{
+   by_author_and_other:"{{count}} other",by_author_and_others:"{{count}} others"
+ });
+ expect(runCheck({rootDir,gate:"broken"}).outcome).toBe("PASS");
+});

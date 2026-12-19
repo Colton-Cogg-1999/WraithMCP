@@ -859,6 +859,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
         const srcPluralBases = new Set<string>();
         for (const k of srcCatalog.entries.keys()) {
           const m = suffixRe.exec(k);
+          if (m?.[2] === "other" && srcCatalog.entries.has(k + "s")) continue;
           if (m && srcCatalog.entries.has(`${m[1]}_other`) &&
               (m[2] !== "other" || /\{\{\s*count\s*\}\}/.test(srcCatalog.entries.get(k)!.value))) {
             srcPluralBases.add(m[1]);
