@@ -5,9 +5,12 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 
-const cases = JSON.parse(fs.readFileSync(new URL("./frameworks.json", import.meta.url), "utf8"));
+const holdout = process.argv.includes("--holdout");
+const manifest = holdout ? "./framework-holdout.json" : "./frameworks.json";
+const cases = JSON.parse(fs.readFileSync(new URL(manifest, import.meta.url), "utf8"));
+const otherBuild = process.argv.slice(2).find(arg => arg !== "--holdout");
 const cache = fileURLToPath(new URL("../cache/frameworks/", import.meta.url));
-const api = await import(process.argv[2] ? pathToFileURL(path.resolve(process.argv[2])).href : "../../dist/index.js");
+const api = await import(otherBuild ? pathToFileURL(path.resolve(otherBuild)).href : "../../dist/index.js");
 api.ensureBootstrapped();
 
 function checkout({ repo, commit, app }) {
@@ -29,10 +32,11 @@ function matches(result, [kind, file, value]) {
   const relevant = item => file.endsWith("/") ? item.file.startsWith(file) : item.file === file;
   switch (kind) {
     case "text": return result.hardcodedStrings.some(i => relevant(i) && i.text === value);
+    case "contains": return result.hardcodedStrings.some(i => relevant(i) && i.text.includes(value));
     case "noText": return !result.hardcodedStrings.some(i => relevant(i) && i.text.includes(value));
     case "key": return !!result.usageByKey[value]?.some(relevant);
     case "concat": return result.concatenations.some(relevant);
-    case "noConcat": return !result.concatenations.some(relevant);
+    case "noConcat": return !result.concatenations.some(i => relevant(i) && (!value || i.expression.includes(value)));
     default: throw new Error("Unknown probe " + kind);
   }
 }
@@ -46,7 +50,10 @@ for (const example of cases) {
   const result = adapter.scanSource(root, {
     sourcePaths: config.paths.source, ignore: config.paths.ignore, i18nLibrary: detection.i18nLibrary,
   });
-  if (!result.filesScanned || result.parseFailures?.length) throw new Error("Incomplete scan of " + root);
+  if (!result.filesScanned || result.parseFailures?.length) {
+    console.error("Incomplete scan", example.repo, result.parseFailures);
+    process.exitCode = 1;
+  }
   try {
     checkCatalog(api, example.framework, root);
     catalogs++;

@@ -16,10 +16,9 @@ import {
 import {
   discoverJsonLocaleFiles,
   getAllDependencies,
-  readPackageJson,
+  readSourceFile, readPackageJson,
   walkFiles,
 } from "./utils.js";
-import fs from "node:fs";
 
 const ELECTRON_EXTS = new Set([".html", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
 
@@ -72,7 +71,7 @@ export class ElectronAdapter implements ScannerAdapter {
 
     for (const filePath of files) {
       const relFile = path.relative(rootDir, filePath).replace(/\\/g, "/");
-      const source = fs.readFileSync(filePath, "utf8");
+      const source = readSourceFile(filePath);
       if (relFile.endsWith(".html")) {
         scanHtml(source, relFile, hardcodedStrings);
         continue;

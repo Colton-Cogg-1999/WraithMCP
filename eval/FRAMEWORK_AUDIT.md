@@ -1,5 +1,7 @@
 # Framework regression audit
 
+See the [independent follow-up](FRAMEWORK_HOLDOUT.md) for results on 13 additional repositories.
+
 The development build passed 47 of 47 selected source checks and 28 of 28 seeded catalog checks on Linux. The published 0.1.0-beta.1 build passed 17 and 24 respectively. The test covers 28 applications from 26 repositories. TodoMVC supplies separate React, Vue and Angular implementations.
 
 These are regression cases chosen while investigating failures. They measure whether specific bugs recur. They cannot estimate the share of all UI text found, the quality of translations or readiness to ship an application.

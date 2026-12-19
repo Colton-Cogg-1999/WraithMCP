@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { listAdapters, runCheck, scanJsTsFile } from "../src/index.js";
 
-function scan(adapterId: string, file: string, code: string) {
+function scan(adapterId: string, file: string, code: string | Buffer) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "wraith-field-"));
   try {
     fs.writeFileSync(path.join(root, file), code);
@@ -119,4 +119,43 @@ it.each([["rails", "view.html.erb"], ["django", "view.html"]])("decodes HTML ent
 it("reads Rails helper options at the correct source line", () => {
   const result = scan("rails", "view.html.erb", '<%= f.text_field :name,\n placeholder: "Your name" %>');
   expect(result.hardcodedStrings).toMatchObject([{ line: 2, text: "Your name" }]);
+});
+
+it("keeps paths relative to a project reached through an alias", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "wraith-alias-"));
+  try {
+    const project = path.join(root, "project");
+    const alias = path.join(root, "alias");
+    fs.mkdirSync(project);
+    fs.symlinkSync(project, alias, "junction");
+    fs.writeFileSync(path.join(project, "view.vue"), "<template><button>Retry</button></template>");
+    const result = listAdapters().find(a => a.id === "vue-nuxt")!.scanSource(alias, { sourcePaths: ["."], ignore: [] });
+    expect(result.hardcodedStrings[0].file).toBe("view.vue");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reads TypeScript assertions and UTF-16 files without hiding syntax errors", () => {
+  expect(scan("vue-nuxt", "state.ts", "const ids = <number[]>[]").parseFailures).toEqual([]);
+  expect(scan("react-nextjs", "page.ts", "const broken = ;").parseFailures).toHaveLength(1);
+  const data = Buffer.from("\uFEFFalert('Welcome back')", "utf16le");
+  for (const bytes of [data, Buffer.from(data).swap16()]) {
+    expect(scan("react-nextjs", "data.ts", bytes).texts).toEqual(["Welcome back"]);
+  }
+});
+
+it("finds Vue form messages and nested menu labels while ignoring unbound objects", () => {
+  const result = scan("vue-nuxt", "view.vue", `<script setup lang="ts">
+    const rules = { user: [{ required: true, message: "请输入用户名", trigger: "blur" }] }
+    const columns = [{ label: "About us", children: [{ label: "Visit us" }] }]
+    const data = { message: "Internal", label: "Identifier" }
+  </script><template><Menu :columns="columns"/><Form :rules="rules"/></template>`);
+  expect(result.texts).toEqual(["请输入用户名", "About us", "Visit us"]);
+});
+
+it("does not treat native Angular i18n blocks as raw prose", () => {
+  const result = scan("angular", "view.html",
+    '<div i18n>{state, select, ok {Ready} other {Waiting}}</div><button>Continue</button>');
+  expect(result.texts).toEqual(["Continue"]);
 });

@@ -2,13 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { canonicalizeLocaleTag, isRealPathWithinRoot } from "../core/security.js";
 
-function resolveRoot(rootDir: string): string {
-  const resolved = path.resolve(rootDir);
-  try {
-    return fs.realpathSync(resolved);
-  } catch {
-    return resolved;
-  }
+export function readSourceFile(file: string): string {
+  const bytes = fs.readFileSync(file);
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return bytes.toString("utf16le", 2);
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder("utf-16be").decode(bytes);
+  return bytes.toString("utf8");
 }
 
 export function walkFiles(
@@ -17,8 +15,10 @@ export function walkFiles(
   ignore: string[],
   extensions: Set<string>
 ): string[] {
+  // Preserve the caller's root spelling for relative paths (e.g. /var on macOS).
+  // Real paths still govern confinement and cycle detection below.
   const ignoreSet = new Set(ignore);
-  const absRoot = resolveRoot(rootDir);
+  const absRoot = path.resolve(rootDir);
   const results: string[] = [];
   const visitedDirs = new Set<string>();
 
@@ -130,7 +130,7 @@ export function detectUnscannedFileTypes(
 } {
   const candidateExts = new Set([...UNSCANNED_TEMPLATE_EXTS, ".md", ".markdown"]);
   const found = walkFiles(rootDir, sourcePaths, ignore, candidateExts);
-  const absRoot = resolveRoot(rootDir);
+  const absRoot = path.resolve(rootDir);
   const unscannedFileTypes: Record<string, number> = {};
   const unscannedTemplateTypes: Record<string, number> = {};
 

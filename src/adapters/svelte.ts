@@ -21,7 +21,7 @@ import {
   inspectLayoutClasses,
   isLikelyUserFacingText,
   normalizeWhitespace,
-  readPackageJson,
+  readSourceFile, readPackageJson,
   USER_FACING_ATTRIBUTES,
   walkFiles,
 } from "./utils.js";
@@ -275,7 +275,7 @@ export class SvelteKitAdapter implements ScannerAdapter {
 
     for (const absFile of files) {
       const relFile = path.relative(rootDir, absFile).replace(/\\/g, "/");
-      const source = fs.readFileSync(absFile, "utf8");
+      const source = readSourceFile(absFile);
 
       if (absFile.endsWith(".svelte")) {
         const componentName = path.basename(absFile, ".svelte");

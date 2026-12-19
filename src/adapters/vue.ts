@@ -22,7 +22,7 @@ import {
   inspectLayoutClasses,
   isLikelyUserFacingText,
   normalizeWhitespace,
-  readPackageJson,
+  readSourceFile, readPackageJson,
   USER_FACING_ATTRIBUTES,
   walkFiles,
 } from "./utils.js";
@@ -38,6 +38,7 @@ interface VueAstNode {
   name?: string;
   value?: { content?: string };
   exp?: { content?: string };
+  arg?: { content?: string };
   loc?: { start: { line: number; column: number } };
 }
 
@@ -47,6 +48,7 @@ function walkVueTemplate(
   componentName: string,
   lines: string[],
   out: {
+    templateModels: Map<string, "message" | "label">;
     hardcoded: HardcodedStringFinding[];
     concats: ConcatenationFinding[];
     usageByKey: Record<string, UsageSite[]>;
@@ -161,6 +163,13 @@ function walkVueTemplate(
       // Directive === 7 (e.g. :placeholder="$t('search')", v-t="'save'")
       if (prop.type === 7 && prop.exp?.content) {
         const expText = prop.exp.content.trim();
+        if (prop.name === "bind" && /^[a-zA-Z_$][\w$]*$/.test(expText)) {
+          const binding = prop.arg?.content;
+          if (binding === "rules") out.templateModels.set(expText, "message");
+          if (binding === "columns" || binding === "items" || binding === "options") {
+            out.templateModels.set(expText, "label");
+          }
+        }
         if (prop.name === "t") {
           const vtMatch = /^['"]([^'"]+)['"]$/.exec(expText) ?? /path\s*:\s*['"]([^'"]+)['"]/.exec(expText);
           if (vtMatch) {
@@ -283,7 +292,7 @@ export class VueNuxtAdapter implements ScannerAdapter {
 
     for (const absFile of files) {
       const relFile = path.relative(rootDir, absFile).replace(/\\/g, "/");
-      const source = fs.readFileSync(absFile, "utf8");
+      const source = readSourceFile(absFile);
       if (relFile.endsWith(".html")) {
         scanHtml(source, relFile, hardcodedStrings);
         continue;
@@ -295,8 +304,10 @@ export class VueNuxtAdapter implements ScannerAdapter {
         const { descriptor, errors } = parseSfc(source, { filename: relFile });
         for (const error of errors) parseFailures.push({ file: relFile, error: String(error) });
 
+        const templateModels = new Map<string, "message" | "label">();
         if (descriptor.template?.ast) {
           walkVueTemplate(descriptor.template.ast as unknown as VueAstNode, relFile, componentName, lines, {
+            templateModels,
             hardcoded: hardcodedStrings,
             concats: concatenations,
             usageByKey,
@@ -307,7 +318,7 @@ export class VueNuxtAdapter implements ScannerAdapter {
         for (const scriptBlock of [descriptor.scriptSetup, descriptor.script]) {
           if (!scriptBlock?.content) continue;
           const lineOffset = (scriptBlock.loc.start.line ?? 1) - 1;
-          const res = scanJsTsFile(absFile, relFile, scriptBlock.content, { lineOffset });
+          const res = scanJsTsFile(absFile, relFile, scriptBlock.content, { lineOffset, templateModels });
           parseFailures.push(...res.parseFailures);
           hardcodedStrings.push(...res.hardcodedStrings);
           concatenations.push(...res.concatenations);

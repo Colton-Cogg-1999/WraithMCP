@@ -32,7 +32,7 @@ import {
   isLikelyUserFacingText,
   isUserFacingPropName,
   normalizeWhitespace,
-  readPackageJson,
+  readSourceFile, readPackageJson,
   walkFiles,
 } from "./utils.js";
 
@@ -237,7 +237,11 @@ export function scanJsTsFile(
   absFile: string,
   relFile: string,
   sourceCode: string,
-  options?: { lineOffset?: number; cssRulesByClass?: Map<string, CssLayoutRuleInfo[]> }
+  options?: {
+    lineOffset?: number;
+    cssRulesByClass?: Map<string, CssLayoutRuleInfo[]>;
+    templateModels?: ReadonlyMap<string, "message" | "label">;
+  }
 ): {
   hardcodedStrings: HardcodedStringFinding[];
   concatenations: ConcatenationFinding[];
@@ -267,7 +271,7 @@ export function scanJsTsFile(
       sourceType: "unambiguous",
       allowReturnOutsideFunction: relFile.endsWith(".astro"),
       plugins: [
-        "jsx",
+        ...(/\.[cm]?ts$/i.test(relFile) ? [] : ["jsx" as const]),
         "typescript",
         "decorators-legacy",
         "classProperties",
@@ -776,7 +780,7 @@ export function scanJsTsFile(
       const { key, value } = p.node;
       if (!t.isStringLiteral(value) || !isLikelyUserFacingText(value.value)) return;
       const name = t.isIdentifier(key) ? key.name : t.isStringLiteral(key) ? key.value : "";
-      if (!isUserFacingPropName(name)) return;
+      if (!isUserFacingPropName(name) && name !== "message") return;
       // Navigation model labels and toast actions are also rendered outside JSX.
       const link = name === "label" && p.parentPath.isObjectExpression() &&
         p.parentPath.node.properties.some(prop => t.isObjectProperty(prop) &&
@@ -786,7 +790,9 @@ export function scanJsTsFile(
       const toast = parent?.isCallExpression() && t.isMemberExpression(parent.node.callee) &&
         t.isIdentifier(parent.node.callee.object, { name: "toast" }) &&
         t.isIdentifier(parent.node.callee.property, { name: "add" });
-      if (!link && !toast && !(parent?.isJSXExpressionContainer() && parent.parentPath.isJSXAttribute())) return;
+      const bound = parent?.isVariableDeclarator() && t.isIdentifier(parent.node.id) &&
+        options?.templateModels?.get(parent.node.id.name) === name;
+      if (!bound && !link && !toast && !(parent?.isJSXExpressionContainer() && parent.parentPath.isJSXAttribute())) return;
       hardcodedStrings.push({
         file: relFile, line: (value.loc?.start.line ?? 1) + lineOffset,
         column: value.loc?.start.column ?? 0, text: normalizeWhitespace(value.value),
@@ -1461,7 +1467,7 @@ export class ReactNextAdapter implements ScannerAdapter {
 
     for (const absFile of files) {
       const relFile = path.relative(rootDir, absFile).replace(/\\/g, "/");
-      const code = fs.readFileSync(absFile, "utf8");
+      const code = readSourceFile(absFile);
       if (relFile.endsWith(".html")) {
         scanHtml(code, relFile, hardcodedStrings);
         continue;

@@ -1,0 +1,301 @@
+[
+  {
+    "framework": "react",
+    "repo": "oldboyxx/jira_clone",
+    "commit": "26a9e77b1789fef9cb43edb5d6018cf1663cf035",
+    "probes": [
+      [
+        "text",
+        "src/shared/components/CopyLinkButton.jsx",
+        "Copy link"
+      ],
+      [
+        "text",
+        "src/shared/components/CopyLinkButton.jsx",
+        "Link Copied"
+      ],
+      [
+        "text",
+        "src/Project/Board/IssueDetails/Title/index.jsx",
+        "Short summary"
+      ]
+    ],
+    "app": "client"
+  },
+  {
+    "framework": "nextjs",
+    "repo": "vercel/nextjs-subscription-payments",
+    "commit": "bdd0813206e47e6b218d42f15a7976c8a0d3c3eb",
+    "probes": [
+      [
+        "text",
+        "components/ui/Navbar/Navlinks.tsx",
+        "Account"
+      ],
+      [
+        "text",
+        "components/ui/AuthForms/EmailSignIn.tsx",
+        "Sign in"
+      ],
+      [
+        "noConcat",
+        "utils/supabase/admin.ts",
+        "Product deletion failed:"
+      ]
+    ],
+    "app": "."
+  },
+  {
+    "framework": "vue",
+    "repo": "lin-xin/vue-manage-system",
+    "commit": "6a7019ec1a74cc05297d18647a5f944c242d468a",
+    "probes": [
+      [
+        "text",
+        "index.html",
+        "vue-manage-system后台管理系统"
+      ],
+      [
+        "text",
+        "src/views/pages/login.vue",
+        "记住密码"
+      ],
+      [
+        "text",
+        "src/views/pages/login.vue",
+        "请输入用户名"
+      ]
+    ],
+    "app": "."
+  },
+  {
+    "framework": "nuxt",
+    "repo": "nuxt-ui-templates/saas",
+    "commit": "ebe1cd2f9bfae99ea1fe5b819e59741e8e114ac4",
+    "probes": [
+      [
+        "text",
+        "app/components/AppHeader.vue",
+        "Pricing"
+      ],
+      [
+        "text",
+        "app/components/AppFooter.vue",
+        "Subscribed!"
+      ],
+      [
+        "text",
+        "app/components/AppFooter.vue",
+        "Help center"
+      ]
+    ],
+    "app": "."
+  },
+  {
+    "framework": "sveltekit",
+    "repo": "huntabyte/shadcn-svelte",
+    "commit": "bca34ee5996de4a66df8be376961b09a1d95cdb2",
+    "probes": [
+      [
+        "text",
+        "src/lib/components/lock-button.svelte",
+        "Unlock"
+      ],
+      [
+        "text",
+        "src/lib/components/lock-button.svelte",
+        "Locked"
+      ],
+      [
+        "text",
+        "src/lib/components/copy-button.svelte",
+        "Copy to Clipboard"
+      ]
+    ],
+    "app": "docs"
+  },
+  {
+    "framework": "astro",
+    "repo": "markhorn-dev/astro-nano",
+    "commit": "66aa017d614828ba5dba02a9e51a1a714850ad31",
+    "probes": [
+      [
+        "contains",
+        "src/components/BackToTop.astro",
+        "Back to top"
+      ],
+      [
+        "contains",
+        "src/components/Footer.astro",
+        "Light theme"
+      ],
+      [
+        "contains",
+        "src/pages/index.astro",
+        "I have a lighthouse scores of 100"
+      ]
+    ],
+    "app": "."
+  },
+  {
+    "framework": "angular",
+    "repo": "angular-university/angular-course",
+    "commit": "53d20adbc9cc6324f74534c98cdb56775d21747c",
+    "probes": [
+      [
+        "text",
+        "src/app/courses/course-card/course-card.component.html",
+        "Edit Title:"
+      ],
+      [
+        "text",
+        "src/app/courses/course-card/course-card.component.html",
+        "Save Course"
+      ],
+      [
+        "noText",
+        "src/app/courses/course-card/course-card.component.html",
+        "BEGINNER {Beginner}"
+      ]
+    ],
+    "app": "."
+  },
+  {
+    "framework": "electron",
+    "repo": "electron/simple-samples",
+    "commit": "3e4372b0273272ce40a267ad4d583cd6201aa540",
+    "probes": [
+      [
+        "text",
+        "index.html",
+        "Hash"
+      ],
+      [
+        "text",
+        "index.html",
+        "Input"
+      ],
+      [
+        "text",
+        "index.html",
+        "Enter text and see it hashed..."
+      ]
+    ],
+    "app": "hash"
+  },
+  {
+    "framework": "flutter",
+    "repo": "flame-engine/flame",
+    "commit": "516f7d8ec17e845b92120fbc5ecac0aa1c712e64",
+    "probes": [
+      [
+        "text",
+        "lib/commons/example_app.dart",
+        "Description"
+      ],
+      [
+        "text",
+        "lib/commons/example_app.dart",
+        "See code"
+      ],
+      [
+        "text",
+        "lib/commons/example_app.dart",
+        "Close"
+      ]
+    ],
+    "app": "examples"
+  },
+  {
+    "framework": "android",
+    "repo": "android/compose-samples",
+    "commit": "924e1b5587f54f1a8b48c39aee0f30c2f503f97d",
+    "probes": [
+      [
+        "text",
+        "app/src/main/java/com/example/reply/ui/components/ReplyEmailThreadItem.kt",
+        "Favorite"
+      ],
+      [
+        "text",
+        "app/src/main/java/com/example/reply/ui/components/ReplyEmailListItem.kt",
+        "Favorite"
+      ],
+      [
+        "key",
+        "app/src/main/java/com/example/reply/ui/EmptyComingSoon.kt",
+        "empty_screen_title"
+      ]
+    ],
+    "app": "Reply"
+  },
+  {
+    "framework": "ios",
+    "repo": "apple/sample-food-truck",
+    "commit": "3954a769e99f3cc53297d94f2b960ceb2665b3d6",
+    "probes": [
+      [
+        "key",
+        "App/Store/StoreSupportView.swift",
+        "Refund purchases"
+      ],
+      [
+        "key",
+        "App/Store/StoreSupportView.swift",
+        "Help with purchases"
+      ],
+      [
+        "key",
+        "App/Truck/TruckView.swift",
+        "Truck"
+      ]
+    ],
+    "app": "."
+  },
+  {
+    "framework": "rails",
+    "repo": "lobsters/lobsters",
+    "commit": "4a13ad12c4519ef361e2871fd79a837f5b6e64d6",
+    "probes": [
+      [
+        "text",
+        "app/views/banned_ips/index.html.erb",
+        "IP address"
+      ],
+      [
+        "text",
+        "app/views/banned_ips/index.html.erb",
+        "Check"
+      ],
+      [
+        "text",
+        "app/views/hat_requests/new.html.erb",
+        "Request Hat"
+      ]
+    ],
+    "app": "."
+  },
+  {
+    "framework": "django",
+    "repo": "django-cms/django-cms",
+    "commit": "2cf87898d5562b319bd905e7789d0fd6b5f99c00",
+    "probes": [
+      [
+        "key",
+        "cms/templates/admin/cms/page/tree/base.html",
+        "List of pages"
+      ],
+      [
+        "key",
+        "cms/templates/admin/cms/page/tree/base.html",
+        "Home"
+      ],
+      [
+        "noText",
+        "cms/templates/admin/cms/page/tree/base.html",
+        "&nbsp;"
+      ]
+    ],
+    "app": "."
+  }
+]

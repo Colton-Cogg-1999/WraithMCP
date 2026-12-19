@@ -18,7 +18,7 @@ import {
   discoverJsonLocaleFiles,
   getAllDependencies,
   inspectLayoutClasses,
-  readPackageJson,
+  readSourceFile, readPackageJson,
   walkFiles,
 } from "./utils.js";
 
@@ -139,7 +139,7 @@ export class AstroAdapter implements ScannerAdapter {
     for (const filePath of files) {
       const relFile = path.relative(rootDir, filePath).replace(/\\/g, "/");
       const ext = path.extname(filePath);
-      const source = fs.readFileSync(filePath, "utf8");
+      const source = readSourceFile(filePath);
 
       const scanScript = (code: string, lineOffset: number) => {
         const res = scanJsTsFile(filePath, relFile, code, { lineOffset });

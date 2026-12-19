@@ -9,7 +9,7 @@ import { ReactNextAdapter } from "./react.js";
 import type { FrameworkDetection, ScannerAdapter, ScanSourceResult } from "./types.js";
 import {
   discoverJsonLocaleFiles, getAllDependencies, isLikelyUserFacingText, normalizeWhitespace,
-  readPackageJson, USER_FACING_ATTRIBUTES, walkFiles,
+  readSourceFile, readPackageJson, USER_FACING_ATTRIBUTES, walkFiles,
 } from "./utils.js";
 
 // Treat Angular expressions as opaque text. Only static translation keys can
@@ -50,6 +50,9 @@ function scanTemplate(html: string, file: string, offset: number, out: ScanSourc
       if (attr.type !== NodeTypes.ATTRIBUTE) continue;
       const value = attr.value?.content ?? "";
       const at = attr.loc.start.line;
+      // Native i18n marks the element body for Angular extraction, including
+      // ICU selectors. Other attributes still need their own marker.
+      if (attr.name === "i18n") translated = true;
       if (attr.name === "translate" || attr.name === "[translate]") {
         translated = true;
         const key = attr.name === "translate" ? value : /^['"]([^'"]+)['"]$/.exec(value)?.[1];
@@ -92,7 +95,7 @@ export class AngularAdapter implements ScannerAdapter {
     for (const abs of files) {
       if (/\.(?:spec|test|d)\.ts$/.test(abs)) continue;
       const file = path.relative(root, abs).split(path.sep).join("/");
-      const code = fs.readFileSync(abs, "utf8");
+      const code = readSourceFile(abs);
       try {
         if (file.endsWith(".html")) {
           scanTemplate(code, file, 0, out);
