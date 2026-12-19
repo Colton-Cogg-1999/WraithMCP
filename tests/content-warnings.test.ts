@@ -31,3 +31,19 @@ it("warns on likely encoding damage while retaining legitimate accented text", (
   expect(result.outcome).toBe("PASS");
   expect(runCheck({ rootDir, strictRules: true }).outcome).toBe("FAIL");
 });
+
+it("warns on twice-escaped HTML and leaves ordinary entities alone", () => {
+  const rootDir = project({
+    named: "Fisch &amp;amp; Chips",
+    numeric: "Links &amp;#8594; rechts",
+    hex: "A &amp;#x2022; B",
+    spaces: "Erste&amp;nbsp;Seite",
+    clean: "Links &amp; rechts &#187; &lt;OK&gt;",
+  });
+  const result = runCheck({ rootDir });
+  const hits = result.issues.items.filter(x => x.code === "double_escaped");
+  expect(hits.map(x => x.key).sort()).toEqual(["hex", "named", "numeric", "spaces"]);
+  expect(hits.every(x => x.severity === "warning")).toBe(true);
+  expect(result.outcome).toBe("PASS");
+  expect(runCheck({ rootDir, strictRules: true }).outcome).toBe("FAIL");
+});

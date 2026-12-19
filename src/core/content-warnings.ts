@@ -28,9 +28,13 @@ SOFTWARE.
 const misdecodedPair = /[ÃÂâÐÑ][\u0080-\u00BF€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]/u;
 
 export function contentWarnings(text: string) {
-  const warnings: { code: "mojibake"; message: string }[] = [];
+  const warnings: { code: "mojibake" | "double_escaped"; message: string }[] = [];
   if (misdecodedPair.test(text)) {
     warnings.push({ code: "mojibake", message: "Possible encoding damage. Check whether UTF-8 was read as Latin-1 or Windows-1252." });
+  }
+  const entity = /&amp;(?:amp|lt|gt|quot|nbsp|#(?:[0-9]+|[xX][a-fA-F0-9]+));/.exec(text);
+  if (entity) {
+    warnings.push({ code: "double_escaped", message: `Possible double escaping. Check whether ${entity[0]} displays as intended.` });
   }
   return warnings;
 }

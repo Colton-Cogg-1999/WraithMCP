@@ -27,7 +27,7 @@ import {
 
 const unfinished = new Set<CheckIssueCode>(["missing_key", "untranslated", "fuzzy_translation", "stale_source", "missing_document_translation"]);
 const strictRuleCodes = new Set<CheckIssueCode>([
-  "hardcoded_string", "mojibake",
+  "hardcoded_string", "mojibake", "double_escaped",
   "placeholder_mismatch", "icu_syntax_error", "missing_plural_category", "plural_structure_mismatch",
   "inline_tag_mismatch", "locale_parse_error", "source_parse_error", "extra_plural_category",
 ]);

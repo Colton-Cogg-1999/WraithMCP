@@ -299,6 +299,7 @@ export type CheckIssueCode =
   | "missing_source_key"
   | "extra_key"
   | "orphaned_key"
+  | "double_escaped"
   | "mojibake"
   | "placeholder_mismatch"
   | "icu_syntax_error"
