@@ -31,6 +31,7 @@ const structural = new Set<CheckIssueCode>([
 export interface CheckOptions {
   /** Omit for the original library severity policy. */
   newOnly?: boolean;
+  strictRules?: boolean;
   gate?: "broken" | "strict";
   onIssue?: (issue: CheckIssue) => void;
   rootDir: string;
@@ -602,6 +603,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
           issues.push({
             code: p.code,
             severity: p.code === "implicit_plural_count" ? "warning" : "error",
+            ...(p.advisory ? { advisory: true } : {}),
             locale,
             key,
             message: `[${locale}] ${key}: ${p.message}`,
@@ -1127,7 +1129,9 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
   }
   if (!parent && options.gate) {
     for (const issue of issues) {
-      if (structural.has(issue.code) || (options.gate === "strict" && unfinished.has(issue.code))) {
+      if (issue.advisory && !options.strictRules && options.gate !== "strict") {
+        issue.severity = "warning";
+      } else if (structural.has(issue.code) || (options.gate === "strict" && unfinished.has(issue.code))) {
         issue.severity = "error";
       } else if (issue.severity === "error" || unfinished.has(issue.code)) {
         issue.severity = "warning";

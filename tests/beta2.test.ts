@@ -141,3 +141,11 @@ it("FAILs Ukrainian one without a number for 21, 31 and beyond",()=>{
  write("messages/uk.json",{days:"{n, plural, one {день} few {# дні} many {# днів} other {# дня}}"});
  expect(runCheck({rootDir,gate:"broken",locale:"uk"}).outcome).toBe("FAIL");
 });
+it("advises on noisy ICU type conversions and supports strict rules without requiring completion",()=>{
+ const {rootDir,write}=app();
+ write("src/Home.tsx","export default () => null");
+ write("messages/en.json",{cost:"{price, number}",todo:"Soon"});
+ write("messages/de.json",{cost:"{price}"});
+ expect(runCheck({rootDir,gate:"broken"})).toMatchObject({outcome:"PASS",errorCount:0,warningCount:2});
+ expect(runCheck({rootDir,gate:"broken",strictRules:true})).toMatchObject({outcome:"FAIL",errorCount:1});
+});

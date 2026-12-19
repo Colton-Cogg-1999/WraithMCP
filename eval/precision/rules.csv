@@ -1,0 +1,19 @@
+Rule,Reviewed,Real,False,Unsure,False share,Default
+ICU argument type,10,1,7,2,70.00%,warning
+ICU categories,9,8,0,1,0.00%,error
+Map categories,48,36,0,12,0.00%,error
+Missing ICU expression,12,1,8,3,66.67%,warning
+Occurrence count,21,12,1,8,4.76%,error
+Placeholder names,216,197,7,12,3.24%,error
+Plural map replaced by scalar,2,2,0,0,0.00%,error
+Variant additions,1,1,0,0,0.00%,error
+Variant omissions,94,8,71,15,75.53%,warning
+Vue branch omissions,35,0,34,1,97.14%,warning
+Vue collapsed plural,23,2,10,11,43.48%,warning
+Vue linked references,4,0,0,4,0.00%,warning
+Vue pipe names,12,0,7,5,58.33%,warning
+Vue stray pipe,9,0,9,0,100.00%,warning
+i18next nesting,1,1,0,0,0.00%,error
+i18next suffix coverage,94,89,1,4,1.06%,error
+icu_syntax_error,6,4,2,0,33.33%,warning
+inline_tag_mismatch,3,3,0,0,0.00%,error

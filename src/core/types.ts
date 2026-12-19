@@ -336,6 +336,7 @@ export type CheckIssueCode =
   | "inconclusive_coverage";
 
 export interface CheckIssue {
+  advisory?: boolean;
   code: CheckIssueCode;
   severity: CheckSeverity;
   locale?: string;

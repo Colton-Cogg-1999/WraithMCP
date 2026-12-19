@@ -44,6 +44,7 @@ export interface ExtractedPlaceholders {
 }
 
 export interface ValidationProblem {
+  advisory?: boolean;
   code:
     | "implicit_plural_count"
     | "icu_syntax_error"
@@ -398,6 +399,7 @@ export function validateTranslationString(
 
   if (tgt.icuError) {
     problems.push({
+      advisory: true,
       code: "icu_syntax_error",
       message: `Invalid ICU MessageFormat syntax: ${tgt.icuError}`,
     });
@@ -416,6 +418,7 @@ export function validateTranslationString(
     if (missing.length > 0) parts.push(`missing {${missing.join("}, {")}}`);
     if (extra.length > 0) parts.push(`unexpected {${extra.join("}, {")}}`);
     problems.push({
+      advisory: options?.pluralModel === "vue" && (src.vuePipeBranches > 1 || tgt.vuePipeBranches > 1),
       code: "placeholder_mismatch",
       message: `Placeholder mismatch: ${parts.join("; ")}.`,
       details: { missing, extra },
@@ -440,6 +443,7 @@ export function validateTranslationString(
       ["number", "date", "time", "plural", "select", "selectordinal"].includes(srcType)
     ) {
       problems.push({
+        advisory: true,
         code: "placeholder_mismatch",
         message: `Placeholder "${argName}" changed ICU format type from "${srcType}" to "${tgtType}".`,
         details: { name: argName, expectedType: srcType, actualType: tgtType },
@@ -486,6 +490,7 @@ export function validateTranslationString(
     if (scalarCardinal(pluralVar)) continue;
     if (!tgtPlural) {
       problems.push({
+        advisory: true,
         code: "missing_plural_category",
         message: `Missing ICU ${srcPlural.pluralType === "ordinal" ? "selectordinal" : "plural"} expression for variable "${pluralVar}".`,
       });
@@ -576,6 +581,7 @@ export function validateTranslationString(
   // 9. vue-i18n linked messages, pipe plurals, and raw '@' syntax errors
   if (JSON.stringify(src.linkedMessages) !== JSON.stringify(tgt.linkedMessages)) {
     problems.push({
+      advisory: true,
       code: "placeholder_mismatch",
       message: `Linked message references mismatch. Expected [${src.linkedMessages.join(", ")}], got [${tgt.linkedMessages.join(", ")}].`,
     });
@@ -584,12 +590,14 @@ export function validateTranslationString(
     const requiredCount = getPluralCategories(targetLocale, "cardinal").length;
     if (src.vuePipeBranches >= 2 && tgt.vuePipeBranches < requiredCount) {
       problems.push({
+        advisory: true,
         code: "missing_plural_category",
         message: `vue-i18n pipe plural collapsed from ${src.vuePipeBranches} branch(es) to ${tgt.vuePipeBranches}; locale "${targetLocale}" needs at least ${requiredCount} plural branches.`,
       });
     }
     if (!expanded && src.vuePipeBranches === 1 && tgt.vuePipeBranches > 1) {
       problems.push({
+        advisory: true,
         code: "placeholder_mismatch",
         message: `Stray '|' pipe character in vue-i18n translation accidentally creates a pluralized message (escape as {'|'}).`,
       });
@@ -661,6 +669,7 @@ export function validateTranslationString(
         if (missingInBranch.size > 0) {
           const list = [...missingInBranch].sort();
           problems.push({
+            advisory: true,
             code: "placeholder_mismatch",
             message: `vue-i18n pipe branch #${i + 1} is missing placeholder(s) {${list.join("}, {")}}.`,
             details: { branch: i, missing: list },
@@ -749,6 +758,7 @@ export function validateTranslationString(
       const missingInVariant = missing.filter(n => !implicit.includes(n));
       if (missingInVariant.length > 0) {
         problems.push({
+          advisory: !missingInVariant.some(numeric),
           code: "placeholder_mismatch",
           message: `Plural variant "${variant}" is missing placeholder(s) {${missingInVariant.join("}, {")}}.`,
           details: { variant, missing: missingInVariant },

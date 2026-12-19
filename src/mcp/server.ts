@@ -254,6 +254,7 @@ export function createWraithMcpServer(options: McpServerOptions = {}): McpServer
         file: z.string().optional(),
         newOnly: z.boolean().optional(),
         strict: z.boolean().optional(),
+        strictRules: z.boolean().optional(),
         skipScan: z.boolean().optional().default(false),
         scope: z.enum(["all", "translations"]).optional().default("all"),
         offset: z.number().int().nonnegative().optional().default(0),
@@ -262,9 +263,10 @@ export function createWraithMcpServer(options: McpServerOptions = {}): McpServer
       outputSchema: GenericObjectOutputSchema,
       annotations: READ_ONLY_ANNOTATIONS,
     },
-    async ({ rootDir, locale, severity, code, file, newOnly, strict, skipScan, scope, offset, limit }) => {
+    async ({ rootDir, locale, severity, code, file, newOnly, strict, strictRules, skipScan, scope, offset, limit }) => {
       const res = runCheck({
         newOnly,
+        strictRules,
         gate: strict ? "strict" : "broken",
         rootDir: safeRoot(rootDir),
         locale,

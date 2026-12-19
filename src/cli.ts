@@ -211,7 +211,8 @@ export function createCli(): Command {
     .option("--severity <level>", "Filter by severity (error|warning|info)")
     .option("--code <code>", "Filter by check issue code")
     .option("--new-only", "Only report problems introduced after init", false)
-    .option("--strict", "Fail on unfinished translations", false)
+    .option("--strict-rules", "Fail on advisory structural rules", false)
+    .option("--strict", "Fail on advisory structural rules and unfinished translations", false)
     .option("--skip-scan", "Skip source hardcoded-string scanning", false)
     .option("--scope <scope>", "Verification scope: all | translations", "all")
     .option("--limit <n>", "Max issues to display", "25")
@@ -220,6 +221,7 @@ export function createCli(): Command {
       const rootDir = program.opts().cwd;
       const res = runCheck({
         newOnly: opts.newOnly,
+        strictRules: opts.strictRules,
         gate: opts.strict ? "strict" : "broken",
         rootDir,
         locale: opts.locale,
