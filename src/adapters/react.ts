@@ -1422,6 +1422,7 @@ export class ReactNextAdapter implements ScannerAdapter {
       "locales",
       "src/locales",
       "public/locales",
+      "lib/i18n/locales",
       "i18n",
       "src/i18n",
       "app/javascript/mastodon/locales",
