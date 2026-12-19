@@ -48,8 +48,8 @@ describe("A. ICU / placeholder validation (next-intl, ICU)", () => {
   });
 
   it("A8 nested select-in-plural with a missing select branch is flagged", () => {
-    const src = "{g, select, female {{n, plural, one {she has # cat} other {she has # cats}}} other {{n, plural, one {they have # cat} other {they have # cats}}}}";
-    const de = "{g, select, other {{n, plural, one {hat # Katze} other {hat # Katzen}}}}";
+    const src = "{g, select, female {{n, plural, one {she filed # request} other {she filed # requests}}} other {{n, plural, one {they filed # request} other {they filed # requests}}}}";
+    const de = "{g, select, other {{n, plural, one {stellte # Anfrage} other {stellte # Anfragen}}}}";
     expect(codes(src, de, "de", ["icu"])).toContain("missing_plural_category");
   });
 
