@@ -379,14 +379,14 @@ export function validateTranslationString(
   // Some i18next messages display editable template tokens such as
   // {Event type title}. Intern only single-brace fields from the source.
   const fields = new Map<string, string>();
-  if (options?.pluralModel === "i18next") {
+  if (options?.pluralModel === "i18next" || syntaxes.includes("double-mustache")) {
     for (const [field] of sourceText.matchAll(/(?<!\{)\{[\p{L}\d_-]+(?: +[\p{L}\d_-]+)+\}(?!\})/gu)) {
       let token = "wraithField" + fields.size;
       while (sourceText.includes(token) || targetText.includes(token)) token += "_";
       fields.set(field, "{" + token + "}");
     }
   }
-  const normalize = (text: string) => options?.pluralModel === "i18next"
+  const normalize = (text: string) => fields.size > 0 || options?.pluralModel === "i18next"
     ? Array.from(fields).reduce((s, [field, token]) => s.replaceAll(field, token), text).replace(/<(\/?)(\d+)(?=\s*\/?>)/g, "<$1component$2")
     : text;
   const src = extractPlaceholders(normalize(sourceText), syntaxes);

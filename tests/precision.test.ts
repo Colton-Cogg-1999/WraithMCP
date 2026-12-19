@@ -34,3 +34,6 @@ it("recognizes unchanged non-ICU event fields with spaces under i18next",()=>{
  expect(check("{Event name} von {Person}")).not.toEqual([]);
  expect(check("{Event name} von {Host")).not.toEqual([]);
 });
+it("handles literal multiword fields when a monorepo reports mixed React syntaxes",()=>{
+ expect(validate("{Event title} by {Host}","{Event title} von {Host}","de",["icu","double-mustache"],{pluralModel:"icu"})).toEqual([]);
+});
