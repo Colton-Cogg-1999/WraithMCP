@@ -13,7 +13,7 @@ STALE     The English shipping offer changed after translation.
 APPROVED  The reviewed German offer now includes the €50 threshold.
 ```
 
-> **Beta.** [0.1.0-beta.1](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.1), installed from GitHub Releases and listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Colton-Cogg-1999%2Fwraith-mcp/versions/latest). Linux, macOS and Windows binaries passed [CI smoke tests](https://github.com/Colton-Cogg-1999/WraithMCP/actions/runs/50429077168). See [known gaps](docs/KNOWN_GAPS.md).
+> **Local release candidate 0.1.0-beta.2.** Unpublished. Linux testing is in progress. See [known gaps](docs/KNOWN_GAPS.md).
 
 ## What it catches
 
@@ -21,7 +21,7 @@ APPROVED  The reviewed German offer now includes the €50 threshold.
 |---|---|
 | `Hello {name}!` becomes `Hallo!` | `apply` rejects the write. The locale file is unchanged. |
 | A required Polish or Arabic plural category is missing | `check` fails with `missing_plural_category`. |
-| A product name marked "do not translate" gets translated | `check` fails with `dnt_violation`. |
+| A product name marked "do not translate" gets translated | `check` warns with `dnt_violation`. |
 | The English source changes after translation | Wraith flags the translation as stale against its recorded baseline. |
 | A glossary term drifts between sessions | Approved terms, prior translations and open questions persist in `.wraith/`. |
 | German overflows a button or an Arabic layout doesn't mirror | Optional rendered checks with Playwright. |
@@ -30,10 +30,10 @@ Wraith **doesn't judge whether a translation is fluent or correct in meaning**. 
 
 ## Quickstart
 
-Requires Node.js 20+.
+Requires Node.js 20+. Start in the directory containing the candidate tarball. From a source checkout, run `npm ci && npm run build && npm pack` to create it.
 
 ```sh
-npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.1/wraith-mcp-0.1.0-beta.1.tgz
+npm install -g ./wraith-mcp-0.1.0-beta.2.tgz
 ```
 
 Run these commands in your app directory.
@@ -46,6 +46,10 @@ wraith check                               # exit 0 PASS · 1 FAIL · 2 INCONCLU
 
 `init` records existing translations as the baseline and adds a check rule to your agent instructions (skip with `--no-agent-rule`). `--mcp-config` adds Wraith to `.mcp.json` without touching other servers.
 
+By default, broken placeholders, malformed catalogs, invalid message syntax, broken markup and missing required plural forms block the check. Missing, fuzzy, stale and untranslated entries contribute to the unfinished count. Source scanning and terminology findings remain visible. An incomplete scan can return INCONCLUSIVE. Review the coverage and warnings even on PASS.
+
+Use `wraith check --strict` to fail on unfinished work. Use `wraith check --new-only` to compare diagnostics against `.wraith/check-baseline.json` from the first init. Repeating init preserves that snapshot. The MCP arguments are `strict` and `newOnly`. Library callers can pass `gate: "broken"` or `gate: "strict"` to runCheck. Omitting gate keeps the original library policy.
+
 Then ask your agent to try a small batch.
 
 > Use Wraith to find missing German translations. Translate the first five with prepare and apply, then run check and explain anything left.
@@ -53,7 +57,7 @@ Then ask your agent to try a small batch.
 ### See a failure first
 
 ```sh
-git clone --depth 1 --branch v0.1.0-beta.1 https://github.com/Colton-Cogg-1999/WraithMCP.git
+git clone https://github.com/Colton-Cogg-1999/WraithMCP.git
 cd WraithMCP/examples/quickstart
 wraith init --targets de --no-agent-rule
 wraith check      # placeholder_mismatch, exit 1
@@ -61,7 +65,7 @@ wraith check      # placeholder_mismatch, exit 1
 
 Change `Hallo!` to `Hallo {name}!` in `messages/de.json` and run `wraith check` again.
 
-For the full checkout regression scenario (block, repair, staleness, simulated Crowdin approval), download [`wraith-demo.mjs`](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.1/wraith-demo.mjs) and run `node wraith-demo.mjs`. Add `--keep` to inspect the files afterward.
+From the built source checkout, run `npm run demo` for the checkout regression and simulated Crowdin review.
 
 ## Connect your agent
 
@@ -69,7 +73,7 @@ For the full checkout regression scenario (block, repair, staleness, simulated C
 |---|---|
 | Claude Code | `wraith init --mcp-config`, then restart and approve the server |
 | Codex | `codex mcp add wraith -- wraith mcp` |
-| MCPB-capable clients | Install the [`.mcpb` bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.1/wraith-mcp-0.1.0-beta.1.mcpb) and choose the app directory |
+| MCPB-capable clients | Install the local `wraith-mcp-0.1.0-beta.2.mcpb` bundle and choose the app directory |
 | Other clients using `mcpServers` | `{ "mcpServers": { "wraith": { "command": "wraith", "args": ["--cwd", "/path/to/app", "mcp"] } } }` |
 
 The server exposes 12 tools.
@@ -89,7 +93,7 @@ Agent playbooks in [`skills/`](skills/) include `i18n-prep`, `localize-pr`, `qe-
 - uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.1
 ```
 
-Add these steps to a pull request job to run `extract` and `check`. Grant the job `pull-requests: write` to post the report as a sticky comment. The gate makes no model calls and needs no custom secrets. With the answer job enabled, reply to open questions by commenting `/wraith answer Q1 <answer>`. See [GitHub CI](docs/GITHUB_CI.md) for the answer job and an optional agent-driven `/localize` workflow.
+The hosted action below still uses beta.1 and its original policy. Add these steps to a pull request job to run `extract` and `check`. Grant the job `pull-requests: write` to post the report as a sticky comment. The gate makes no model calls and needs no custom secrets. With the answer job enabled, reply to open questions by commenting `/wraith answer Q1 <answer>`. See [GitHub CI](docs/GITHUB_CI.md) for the answer job and an optional agent-driven `/localize` workflow.
 
 ## Supported formats
 
