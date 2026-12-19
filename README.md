@@ -20,6 +20,8 @@ npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v
 wraith --version
 ```
 
+For clients that accept MCP bundles, [download Wraith MCPB](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.1/wraith-mcp-0.1.0-beta.1.mcpb) and choose the app directory Wraith may read and edit. This installs the server in the client. For terminal commands, use the CLI installation above.
+
 In your app directory, run `wraith doctor` to inspect coverage without writing files. Use `wraith init --interactive` to choose languages or run the following command to configure German and French.
 
 ```sh
@@ -135,6 +137,12 @@ Global option: `-C, --cwd <dir>` (project root). Gates exit `0` PASS · `1` FAIL
 | `wraith mcp` | start the MCP server (stdio) | |
 
 Exit codes for `visual-qa`: `1` regression, `2` no Playwright/server/baseline. `qe` exits `1` if any string is flagged and `2` if any is unreviewed. `extract --fail-on-unextracted` exits `1` while hardcoded strings or concatenations remain.
+
+## Crowdin review
+
+The [crowdin-sync skill](skills/crowdin-sync/SKILL.md) connects Wraith to the Crowdin CLI. Wraith exports XLIFF 1.2 with translator notes, placeholders and required length limits. The Crowdin CLI handles authentication, uploads and approved downloads. Wraith validates the returned files and records approved edits in translation memory.
+
+Follow the skill to configure locale mappings and download only approved translations. See [the format guide](docs/TMS.md) for details.
 
 ## Glossary rules by language
 

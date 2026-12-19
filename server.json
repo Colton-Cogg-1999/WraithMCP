@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Colton-Cogg-1999/wraith-mcp",
+  "title": "Wraith MCP",
+  "description": "Localize apps and documents with translation memory, glossary rules and deterministic checks.",
+  "repository": {
+    "url": "https://github.com/Colton-Cogg-1999/WraithMCP",
+    "source": "github"
+  },
+  "version": "0.1.0-beta.1",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.1/wraith-mcp-0.1.0-beta.1.mcpb",
+      "fileSha256": "237e34f1d7a1c2e503d55997831e1ec3799d15de3422d0bd783befae77e03bf8",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

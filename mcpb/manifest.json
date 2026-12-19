@@ -1,0 +1,31 @@
+{
+  "manifest_version": "0.3",
+  "name": "wraith-mcp",
+  "display_name": "Wraith MCP",
+  "version": "0.1.0-beta.1",
+  "description": "Localize apps and documents with translation memory, glossary rules and deterministic checks.",
+  "author": { "name": "Colton Coggins", "url": "https://github.com/Colton-Cogg-1999" },
+  "repository": { "type": "git", "url": "https://github.com/Colton-Cogg-1999/WraithMCP" },
+  "homepage": "https://github.com/Colton-Cogg-1999/WraithMCP",
+  "license": "MIT",
+  "keywords": ["localization", "i18n", "translation", "crowdin", "xliff"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/bin.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/dist/bin.js", "--cwd", "${user_config.project}", "mcp"]
+    }
+  },
+  "user_config": {
+    "project": {
+      "type": "directory",
+      "title": "Project directory",
+      "description": "Choose the app folder Wraith may read and edit. Select the smallest project directory you need.",
+      "required": true
+    }
+  },
+  "compatibility": { "runtimes": { "node": ">=20.0.0" } },
+  "tools_generated": true,
+  "prompts_generated": true
+}

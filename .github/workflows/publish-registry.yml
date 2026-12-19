@@ -1,0 +1,47 @@
+name: Publish MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the GitHub release bundle
+        run: |
+          set -euo pipefail
+          version=$(jq -r .version server.json)
+          test "$version" = "$(jq -r .version package.json)"
+          test "$version" = "$(jq -r .version mcpb/manifest.json)"
+          url=$(jq -r '.packages[0].identifier' server.json)
+          test "$url" = "https://github.com/$GITHUB_REPOSITORY/releases/download/v$version/wraith-mcp-$version.mcpb"
+          curl -fsSL "$url" -o release.mcpb
+          echo "$(jq -r '.packages[0].fileSha256' server.json)  release.mcpb" | sha256sum -c -
+          diff <(jq -S . mcpb/manifest.json) <(unzip -p release.mcpb manifest.json | jq -S .)
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Verify the official publisher
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          url="https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER_VERSION/$archive"
+          curl -fsSL "$url" -o "$archive"
+          curl -fsSL "$url.sigstore.json" -o "$archive.sigstore.json"
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$PUBLISHER_VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com "$archive"
+          tar xzf "$archive" mcp-publisher
+      - name: Publish server.json with GitHub OIDC
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
