@@ -203,10 +203,16 @@ export function detectProjectAdapter(
     byRoot.set(shared.localesDir, { adapter: next.adapter, detection: { ...next.detection, ...shared } });
   }
   if (byRoot.size > 1) {
+    // Independent apps using the same framework and library can still be
+    // checked together. Writes at the parent always require a selection.
+    const kinds = new Set([...byRoot.values()].map(({ detection: d }) => d.framework + "/" + d.i18nLibrary));
+    const workspaceApps = kinds.size === 1 && subMatches.length === byRoot.size &&
+      subMatches.every(m => m.detection.localesDir && Object.keys(m.detection.localeFiles).length)
+      ? subMatches.map(m => path.relative(absRoot, m.subDir).split(path.sep).join("/")) : undefined;
     const systems = [...byRoot].map(([dir, m]) => ({ framework: m.detection.framework, path: dir }));
     return { adapter: null, detection: {
       framework: "unknown", i18nLibrary: null, confidence: 0, localesDir: null,
-      localeFiles: {}, placeholderSyntaxes: [], systems,
+      localeFiles: {}, placeholderSyntaxes: [], systems, workspaceApps,
       notes: ["Multiple localization systems. Choose one with wraith init --framework <name> --locales-dir <path>. " +
         systems.map(s => s.framework + " " + s.path).join(", ")],
     }};
