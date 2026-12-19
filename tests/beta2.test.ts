@@ -47,3 +47,12 @@ it("never passes scanned source when only regional catalogs exist",()=>{
  fs.renameSync(path.join(rootDir,"messages/en.json"),path.join(rootDir,"messages/en-US.json"));
  expect(runCheck({rootDir,gate:"broken"}).outcome).toBe("INCONCLUSIVE");
 });
+it("prints runnable selections for uncovered JSON and nested gettext trees",()=>{
+ const {rootDir,write}=app();
+ write("Server/I18N/en.json",{x:"Name"});
+ write("cookbook/locale/tr/id/LC_MESSAGES/django.po",'msgid "Name"\nmsgstr "Nama"\n');
+ const r=runCheck({rootDir,gate:"broken"});
+ expect(r.outcome).toBe("INCONCLUSIVE");
+ expect(r.inconclusiveReasons.join("\n")).toContain("wraith init --framework react --locales-dir Server/I18N");
+ expect(r.inconclusiveReasons.join("\n")).toContain("wraith init --framework django --locales-dir cookbook/locale/tr");
+});

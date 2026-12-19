@@ -1,4 +1,4 @@
-import { catalogInventory } from "./catalog-coverage.js";
+import { catalogInventory, selectionCommands } from "./catalog-coverage.js";
 import fs from "node:fs";
 import { RTL_BASE_LANGS, scanDirectionalAssets } from "./static-layout.js";
 import path from "node:path";
@@ -1055,15 +1055,25 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
   let undiscovered = false;
   if (!parent) {
     const discovered = new Set(Object.values(detection.localeFiles).flat());
+    const missed: string[] = [];
     const root = fs.realpathSync(store.rootDir);
     for (const file of catalogInventory(root, config.paths.ignore)) {
       if (loaded.has(path.join(root, file))) continue;
       const known = discovered.has(path.join(root, file));
-      if (!known) undiscovered = true;
+      if (!known) {
+        undiscovered = true;
+        missed.push(file);
+      }
       const reason = known ? "Catalog outside configured targets" : "Catalog was not loaded";
       skippedFiles.push({ file, reason });
       inconclusiveReasons.push(reason + ": " + file);
     }
+    const choices = [...(detection.systems ?? [])];
+    if (adapter && !totalSourceKeys && detection.localesDir && discovered.size) {
+      choices.push({framework: detection.framework, path: detection.localesDir});
+      missed.push(...Array.from(discovered, file => path.relative(root, file).split(path.sep).join("/")));
+    }
+    if (inconclusiveReasons.length) inconclusiveReasons.unshift(...selectionCommands(choices, missed));
   }
 
   if (!parent && options.newOnly) {
