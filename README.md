@@ -13,18 +13,20 @@ STALE     The English shipping offer changed after translation.
 APPROVED  The reviewed German offer now includes the €50 threshold.
 ```
 
-> **Local release candidate 0.1.0-beta.2.** Unpublished. Linux testing is in progress. See [known gaps](docs/KNOWN_GAPS.md).
+> **Local release candidate 0.1.0-beta.2.** Unpublished. Tested locally on Linux. See [known gaps](docs/KNOWN_GAPS.md).
 
-## What it catches
+## What blocks a check?
 
-| Problem | What Wraith does |
-|---|---|
-| `Hello {name}!` becomes `Hallo!` | `apply` rejects the write. The locale file is unchanged. |
-| A required Polish or Arabic plural category is missing | `check` fails with `missing_plural_category`. |
-| A product name marked "do not translate" gets translated | `check` warns with `dnt_violation`. |
-| The English source changes after translation | Wraith flags the translation as stale against its recorded baseline. |
-| A glossary term drifts between sessions | Approved terms, prior translations and open questions persist in `.wraith/`. |
-| German overflows a button or an Arabic layout doesn't mirror | Optional rendered checks with Playwright. |
+| Default result | What Wraith finds | Why |
+|---|---|---|
+| **Error** | A regular placeholder is missing, renamed, added or repeated the wrong number of times. Braces are broken, as in `{{name}`. | The app may show a broken label or lose a value. |
+| **Error** | An inline tag is missing, unbalanced or changed. | A link or formatting may disappear. |
+| **Error** | A required i18next suffix, plural map category or ICU plural category is missing. A plural map became a single string. | The app may have no matching text for a quantity. |
+| **Warning** | A plural form omits the number, even when the language can use that form for several numbers. | The app may use different plural rules or express the quantity in words. |
+| **Warning** | Other structural checks, including ICU syntax, argument types, nested references and Vue plural branches. | These checks can mistake valid framework syntax for a defect. |
+| **Warning** | Missing, unfinished or stale translations, terminology drift and source scanning findings. | Teams decide when this work is due. |
+
+If Wraith cannot read or cover the catalog, it reports **INCONCLUSIVE** unless another error already fails the check. A parse warning alone cannot produce PASS.
 
 Wraith **doesn't judge whether a translation is fluent or correct in meaning**. A passing check means no blocking structural defects were found in the files it covers. Pair it with human review or the agent-driven [QE review](docs/QE_REVIEW.md).
 
@@ -46,7 +48,7 @@ wraith check                               # exit 0 PASS · 1 FAIL · 2 INCONCLU
 
 `init` records existing translations as the baseline and adds a check rule to your agent instructions (skip with `--no-agent-rule`). `--mcp-config` adds Wraith to `.mcp.json` without touching other servers.
 
-By default, ordinary placeholder mismatches, malformed catalogs, broken markup and missing required plural categories block the check. Some checks, including ICU syntax and Vue plural heuristics, produce warnings. See the [rule audit](eval/precision/ROUND4.md) before using this beta to block merges. Missing, fuzzy, stale and untranslated entries contribute to the unfinished count. Source scanning and terminology findings remain visible. An incomplete scan can return INCONCLUSIVE. Review the coverage and warnings even on PASS.
+Review warnings even on PASS. The [beta.2 audit](eval/precision/CORE.md) explains the limits of these checks.
 
 Use `wraith check --strict-rules` to fail on advisory structural rules, or `wraith check --strict` to also fail on unfinished work. The write path still checks all structural problems. Use `wraith check --new-only` to compare diagnostics against `.wraith/check-baseline.json` from the first init. Repeating init preserves that snapshot. The MCP arguments are `strictRules`, `strict` and `newOnly`. Library callers can pass `gate: "broken"` or `gate: "strict"` to runCheck. Omitting gate keeps the original library policy.
 
