@@ -208,6 +208,8 @@ export function detectProjectAdapter(
 export interface LoadedLocaleCatalog {
   entries: Map<string, LocaleEntry>;
   keyToFile: Map<string, string>;
+  localKeys?: Map<string, string>;
+  ambiguous?: Set<string>;
   files: string[];
   errors: Array<{ file: string; locale: string; error: string }>;
   unsupportedConstructs: Array<{ file: string; key?: string; description: string }>;
@@ -218,6 +220,8 @@ export function loadLocaleCatalog(
   files: string[],
   locale: string
 ): LoadedLocaleCatalog {
+  const localKeys = new Map<string, string>();
+  const ambiguous = new Set<string>();
   const entries = new Map<string, LocaleEntry>();
   const keyToFile = new Map<string, string>();
   const errors: Array<{ file: string; locale: string; error: string }> = [];
@@ -235,6 +239,8 @@ export function loadLocaleCatalog(
 
       for (const [key, entry] of data.entries) {
         const fullKey = useNamespacePrefix && !key.startsWith(`${ns}.`) ? `${ns}.${key}` : key;
+        if (entries.has(fullKey)) ambiguous.add(fullKey);
+        localKeys.set(fullKey, key);
         entries.set(fullKey, { ...entry, key: fullKey, file });
         keyToFile.set(fullKey, file);
       }
@@ -252,7 +258,7 @@ export function loadLocaleCatalog(
     }
   }
 
-  return { entries, keyToFile, files, errors, unsupportedConstructs };
+  return { entries, keyToFile, localKeys, ambiguous, files, errors, unsupportedConstructs };
 }
 
 /**

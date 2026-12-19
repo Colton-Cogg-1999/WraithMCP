@@ -1,11 +1,12 @@
 import { setContextNotes } from "./context.js";
 import { appendRunEvents } from "./run-log.js";
+import fs from "node:fs";
 import path from "node:path";
 import { detectProjectAdapter, loadLocaleCatalog, loadSourceCatalog } from "../adapters/registry.js";
 import { FormatWriteUpdate } from "../formats/types.js";
 import { checkGlossaryCompliance } from "./glossary.js";
 import { PluralValidationContext, validateTranslationString } from "./placeholders.js";
-import { resolveConfinedPath, SecurityBoundaryError, validateLocaleTag, withWorkspaceLock } from "./security.js";
+import { atomicWriteFileSync, resolveConfinedPath, SecurityBoundaryError, validateLocaleTag, withWorkspaceLock } from "./security.js";
 import { computeContextFingerprint, WraithStore, sha256Short } from "./store.js";
 import { MemoryEntry, RecordOrigin, UsageFile } from "./types.js";
 
@@ -201,25 +202,25 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
     { sourceFile: string; updates: FormatWriteUpdate[] }
   >();
 
+  const refuse = (key: string, code: string, message: string): ApplyResult => ({
+    ok: false, appliedCount: 0, rejectedCount: options.translations.length,
+    targetLocale: options.targetLocale, filesWritten: [], warnings,
+    errors: [...errors, { key, code, message }],
+  });
   for (const v of validItems) {
-    const targetFile = resolveConfinedPath(
-      store.rootDir,
-      adapter.resolveTargetLocaleFile(
-        store.rootDir,
-        config.sourceLocale,
-        options.targetLocale,
-        v.sourceFile
-      ),
-      { label: "targetLocaleFile" }
-    );
-    const useNamespacePrefix =
-      srcFiles.length > 1 && path.basename(path.dirname(v.sourceFile)) === config.sourceLocale;
-    const ns = path.basename(v.sourceFile, path.extname(v.sourceFile));
-    const localKey =
-      useNamespacePrefix && v.input.key.startsWith(`${ns}.`)
-        ? v.input.key.slice(ns.length + 1)
-        : v.input.key;
-
+    const key = v.input.key;
+    const existing = tgtCatalog.keyToFile.get(key);
+    if (srcCatalog.ambiguous?.has(key) || tgtCatalog.ambiguous?.has(key) ||
+        (!existing && tgtFiles.length > 1 && srcFiles.length === 1 && adapter.format.extensions.includes(".json"))) {
+      return refuse(key, "ambiguous_target", "Multiple catalog locations for " + key + ". Select a unique namespace.");
+    }
+    const targetFile = resolveConfinedPath(store.rootDir, existing ??
+      adapter.resolveTargetLocaleFile(store.rootDir, config.sourceLocale, options.targetLocale, v.sourceFile),
+      { label: "targetLocaleFile" });
+    const localKey = tgtCatalog.localKeys?.get(key) ?? srcCatalog.localKeys?.get(key) ?? key;
+    if (tgtCatalog.errors.some(e => e.file === targetFile)) {
+      return refuse(key, "locale_parse_error", "Cannot safely update malformed catalog " + targetFile);
+    }
     const bucket = updatesByTargetFile.get(targetFile) ?? {
       sourceFile: v.sourceFile,
       updates: [],
@@ -233,12 +234,36 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
   }
 
   const filesWritten: string[] = [];
-  for (const [targetFile, bucket] of updatesByTargetFile) {
-    adapter.format.applyUpdates(targetFile, options.targetLocale, bucket.updates, {
-      sourceFilePath: bucket.sourceFile,
-      write: true,
-    });
-    filesWritten.push(path.relative(store.rootDir, targetFile).replace(/\\/g, "/"));
+  // Serialize the entire batch first. Never record a translation until the file
+  // that owns the key has yielded the requested value through its own reader.
+  const staged = Array.from(updatesByTargetFile, ([file, bucket]) => ({
+    file, updates: bucket.updates,
+    before: fs.existsSync(file) ? fs.readFileSync(file) : null,
+    content: adapter.format.applyUpdates(file, options.targetLocale, bucket.updates, {
+      sourceFilePath: bucket.sourceFile, write: false,
+    }),
+  }));
+  const touched: typeof staged = [];
+  try {
+    for (const entry of staged) {
+      atomicWriteFileSync(entry.file, entry.content);
+      touched.push(entry);
+      const actual = adapter.format.readFile(entry.file, options.targetLocale).entries;
+      for (const update of entry.updates) {
+        const read = actual.get(update.key);
+        const matches = update.plurals && Object.keys(update.plurals).length
+          ? Object.entries(update.plurals).every(([form, text]) => read?.plurals?.[form] === text)
+          : read?.value === update.value;
+        if (!matches) throw new Error("Readback mismatch for " + update.key + " in " + entry.file);
+      }
+      filesWritten.push(path.relative(store.rootDir, entry.file).split(path.sep).join("/"));
+    }
+  } catch (error) {
+    for (const entry of touched.reverse()) {
+      if (entry.before === null) fs.unlinkSync(entry.file);
+      else atomicWriteFileSync(entry.file, entry.before);
+    }
+    return refuse("*", "write_integrity_error", String(error));
   }
 
   // Record provenance & memory automatically (unless pseudo)

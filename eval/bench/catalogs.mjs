@@ -27,6 +27,13 @@ function run(rootDir,c,id,r) {
   const result=check();
   Object.assign(r,{root:result.outcome,keys:result.totalSourceKeys,errors:result.errorCount});
   if(c.unsupported) return assert.equal(result.outcome,'INCONCLUSIVE');
+  if(id===16) {
+    api.initProject({rootDir,targetLocales:['de'],framework:'electron',localesPath:'public/locales',writeAgentRule:false});
+    const value='Wraith Heroic trial';
+    const edit=api.applyTranslations({rootDir,targetLocale:'de',translations:[{key:'gamepage.box.cancel',value}]});
+    assert.deepEqual(edit.filesWritten,['public/locales/de/gamepage.json']);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(rootDir,c.expected))).box.cancel,value);
+  }
   if(id===9) {
     api.initProject({rootDir,targetLocales:['pl'],framework:'sveltekit',localesPath:'messages/source',writeAgentRule:false});
     const file=path.join(rootDir,'messages/source/pl/auth/login.json');

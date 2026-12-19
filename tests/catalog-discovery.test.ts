@@ -35,3 +35,22 @@ it("cannot pass with unexamined catalogs even when the selected messages match",
  expect(result.outcome).toBe("INCONCLUSIVE");
  expect(result.inconclusiveReasons.join(" ")).toContain("public/locales/de/common.json");
 });
+import {applyTranslations,initProject} from "../src/index.js";
+it("refuses ambiguous locale aliases before changing either file",()=>{
+ const rootDir=project({"package.json":{dependencies:{react:"19"}},"locales/en.json":{a:"A"},"locales/de-DE.json":{a:"B"},"locales/de_DE.json":{a:"C"}});
+ const r=applyTranslations({rootDir,targetLocale:"de-DE",translations:[{key:"a",value:"D"}]});
+ expect(r.errors[0]?.code).toBe("ambiguous_target");
+ expect(r.filesWritten).toEqual([]);
+});
+it("checks readback before recording an edit and restores the target on mismatch",()=>{
+ const rootDir=project({"package.json":{dependencies:{react:"19"}},"locales/en.json":{a:"A"},"locales/de.json":{a:"B"}});
+ const format=detectProjectAdapter(rootDir).adapter!.format;
+ const save=format.applyUpdates;
+ try {
+  format.applyUpdates=()=> "wrong";
+  const result=applyTranslations({rootDir,targetLocale:"de",translations:[{key:"a",value:"C"}]});
+  expect(result.errors[0]?.code).toBe("write_integrity_error");
+  expect(result.appliedCount).toBe(0);
+  expect(fs.readFileSync(path.join(rootDir,"locales/de.json"),"utf8")).toBe('{"a":"B"}');
+ } finally { format.applyUpdates=save; }
+});
