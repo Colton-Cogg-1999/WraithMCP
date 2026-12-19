@@ -51,6 +51,7 @@
     "test:package": "node scripts/smoke-package.mjs",
     "test:watch": "vitest",
     "dev": "tsx src/bin.ts",
+    "demo": "node examples/wraith-demo.mjs",
     "check:licenses": "node scripts/check-licenses.mjs",
     "prepublishOnly": "npm run typecheck && npm run build && npm test"
   },

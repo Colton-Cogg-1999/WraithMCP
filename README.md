@@ -11,9 +11,30 @@ Your agent translates. Wraith finds text in the code, shows the agent where each
 | A new agent session starts | Recover approved terms, previous translations and open questions from `.wraith/`. |
 | German labels overflow or Arabic layouts break | Test rendered pages with optional Playwright checks. |
 
+## Try a checkout regression
+
+Yesterday the shop offered free shipping. Today the offer applies only above €50. The German translation still promises it to everyone.
+
+[Download the offline demo](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.1/wraith-demo.mjs) after installing the CLI below. Run it with Node.js from the download directory.
+
+```sh
+node wraith-demo.mjs
+```
+
+The demo launches the actual MCP server against a temporary Next.js fixture. It submits sample translations, restarts the server to test its memory and simulates a Crowdin reviewer’s approval. It checks each result and exits with an error if a safeguard fails.
+
+```text
+BLOCKED   Missing {name}. German file unchanged.
+PASS      The repaired translation keeps the customer’s name.
+STALE     The English shipping offer changed after translation.
+APPROVED  The reviewed German offer now includes the €50 threshold.
+```
+
+Use `node wraith-demo.mjs --keep` to inspect the catalogs, XLIFF files and saved decisions afterward. From a built source checkout, run `npm run demo`.
+
 ## Install the GitHub beta
 
-Use Node.js 20 or newer. This release is distributed through [GitHub Releases](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.1).
+Find [Wraith in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Colton-Cogg-1999%2Fwraith-mcp/versions/latest). Use Node.js 20 or newer. This release is distributed through [GitHub Releases](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.1).
 
 ```sh
 npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.1/wraith-mcp-0.1.0-beta.1.tgz
