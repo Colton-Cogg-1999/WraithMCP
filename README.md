@@ -153,6 +153,14 @@ npm ci && npm run build && npm test
 npm link   # puts `wraith` on PATH
 ```
 
+### Run the pinned catalog benchmark
+
+Run `npm run test:catalogs` after `npm ci` to build Wraith and test the [30 pinned public repositories](eval/bench/catalogs.json). Git downloads the checkouts into `eval/cache/frameworks/` on first use. Allow disk space for the upstream code and a disposable working copy. The largest applications can take several minutes. To run only the Ord and Heroic regressions, use `npm run test:catalogs -- 9 16`.
+
+The benchmark runs a translation check at each root and tests catalog edits in disposable copies. It installs no application dependencies. A passing benchmark means the coverage and edit assertions held. Check the `root` field for each project's own catalog result. Open WebUI and cobalt are unsupported-library controls.
+
+When Wraith finds multiple localization systems, `wraith doctor` lists the choices. Select the intended framework and catalog directory at initialization. Check the list of uncovered files before relying on a result for an entire repository.
+
 ## License
 
 MIT. All runtime dependencies use permissive licenses (`npm run check:licenses`).
