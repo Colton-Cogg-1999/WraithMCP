@@ -1,14 +1,14 @@
 import {expect,it} from "vitest";
 import {validateTranslationString as validate} from "../src/index.js";
 
-it("advises on implicit numbers only in fixed variants lacking a corresponding source count",()=>{
+it("advises on implicit numbers in fixed variants even with a corresponding source count",()=>{
  const check=(two?:string)=>validate("%{count} files for %{name}","%{count} ملفات %{name}","ar",["percent-brace"],{
   sourcePlurals:{one:"%{count} file for %{name}",other:"%{count} files for %{name}",...(two?{two}:{})},
   targetPlurals:{zero:"لا ملفات %{name}",one:"ملف %{name}",two:"ملفان",few:"ملفات %{name}",many:"%{count} ملفات %{name}",other:"%{count} ملفات %{name}"}
  });
- expect(check().filter(p=>p.code==="implicit_plural_count").map(p=>p.details?.variant)).toEqual(["zero","two"]);
- expect(check().filter(p=>p.code==="placeholder_mismatch").map(p=>p.details?.missing)).toEqual([["count"],["name"],["count"]]);
- expect(check("%{count} %{name}").filter(p=>p.code==="implicit_plural_count")).toHaveLength(1);
+ expect(check().filter(p=>p.code==="implicit_plural_count").map(p=>p.details?.variant)).toEqual(["zero","one","two"]);
+ expect(check().filter(p=>p.code==="placeholder_mismatch").map(p=>p.details?.missing)).toEqual([["name"],["count"]]);
+ expect(check("%{count} %{name}").filter(p=>p.code==="implicit_plural_count")).toHaveLength(3);
 });
 it("keeps literal Catalan percentages distinct from Python printf",()=>{
  expect(validate("Tax at {rate} % tax","Impost al {rate} % d'impostos","ca",["python-printf","single-brace"])).toEqual([]);
@@ -43,4 +43,22 @@ it("compares Vue count placeholders per complete target branch for positional an
  expect(check("{0} followers","لا أحد|{0}|{0}|{0}|{0}|{0}","ar")).toEqual([]);
  expect(check("{n}y","0 anys|1 any|anys","ca")).not.toEqual([]);
  expect(check("{n}y","0 anys|1 any|{n} {n} anys","ca")).not.toEqual([]);
+});
+
+it("uses CLDR singleton sets, including fractions, regional rules and repeating one",()=>{
+ for(const [locale,variant,fixed] of [
+   ["ar","zero",true],["ar","two",true],["en","one",true],["uk","one",false],
+   ["ru","one",false],["sl","two",false],["fr","one",false],["cy","few",true],
+   ["pt-BR","one",false],["pt-PT","one",true],["he","one",false],
+ ] as const){
+  const problems=validate("%{count} files","%{count} files",locale,["percent-brace"],{
+   sourcePlurals:{one:"one file",other:"%{count} files"},
+   targetPlurals:{[variant]:"file",other:"%{count} files"}
+  });
+  expect(problems.some(p=>p.code==="placeholder_mismatch" && p.details?.variant===variant),locale).toBe(!fixed);
+ }
+});
+it("requires the count in Ukrainian ICU one even when English spells it out",()=>{
+ const src="{n, plural, one {one day} other {# days}}";
+ expect(validate(src,"{n, plural, one {день} few {# дні} many {# днів} other {# дня}}","uk",["icu"])).toContainEqual(expect.objectContaining({code:"placeholder_mismatch"}));
 });

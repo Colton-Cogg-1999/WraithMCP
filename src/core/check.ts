@@ -589,6 +589,9 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
           locale,
           detection.placeholderSyntaxes,
           {
+            suffixCategory: detection.placeholderSyntaxes.includes("double-mustache") &&
+              srcCatalog.entries.has(key.replace(/_(zero|one|two|few|many|other)$/, "_other"))
+              ? /_(zero|one|two|few|many|other)$/.exec(key)?.[1] : undefined,
             sourcePlurals: srcEntry.plurals,
             targetPlurals: tgtEntry.plurals,
             pluralModel,

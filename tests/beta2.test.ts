@@ -135,3 +135,9 @@ it("uses proven formatted count aliases only within the matching Vue call patter
  write("src/Time.ts",'const {t,n:fmt}=useI18n(); function label(n:number,key:string){return t(`duration.${key}`,n,{named:{v:fmt(42)}})}');
  expect(errors()).toEqual(["cost","duration.day"]);
 });
+it("FAILs Ukrainian one without a number for 21, 31 and beyond",()=>{
+ const {rootDir,write}=app();
+ write("messages/en.json",{days:"{n, plural, one {one day} other {# days}}"});
+ write("messages/uk.json",{days:"{n, plural, one {день} few {# дні} many {# днів} other {# дня}}"});
+ expect(runCheck({rootDir,gate:"broken",locale:"uk"}).outcome).toBe("FAIL");
+});

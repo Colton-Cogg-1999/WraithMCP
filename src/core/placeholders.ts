@@ -1,3 +1,4 @@
+import { singleton } from "./singletons.js";
 import { ANDROID_FORMAT, APPLE_FORMAT, countNativeArguments } from "./native-printf.js";
 import {
   parse as parseIcu,
@@ -11,6 +12,7 @@ export interface ExtractedPluralInfo {
   pluralType: "cardinal" | "ordinal";
   options: string[];
   otherUsesCount: boolean;
+  counted: string[];
 }
 
 export interface ExtractedPlaceholders {
@@ -179,6 +181,7 @@ function walkIcuAst(
         plurals[el.value] = {
           pluralType,
           options: Object.keys(el.options).sort(),
+          counted: Object.keys(el.options).filter(k => branchContainsCount(el.options[k]!.value, el.value)),
           otherUsesCount: otherClause ? branchContainsCount(otherClause.value, el.value) : false,
         };
         for (const opt of Object.values(el.options)) {
@@ -334,6 +337,7 @@ export function extractPlaceholders(
 }
 
 export interface PluralValidationContext {
+  suffixCategory?: string;
   sourcePlurals?: Record<string, string>;
   targetPlurals?: Record<string, string>;
   /** Framework plural model: 'icu' | 'gettext' | 'rails' | 'i18next' | 'vue' */
@@ -403,7 +407,8 @@ export function validateTranslationString(
   // 2. Placeholder names
   const srcSet = new Set(src.names);
   const tgtSet = new Set(tgt.names);
-  const missing = src.names.filter((n) => !tgtSet.has(n));
+  const missing = src.names.filter((n) => !tgtSet.has(n) &&
+    !(n === "count" && options?.suffixCategory && singleton(targetLocale, options.suffixCategory)));
   const extra = tgt.names.filter((n) => !srcSet.has(n));
 
   if (missing.length > 0 || extra.length > 0) {
@@ -519,6 +524,16 @@ export function validateTranslationString(
       });
     }
 
+    if (srcPlural.pluralType === "cardinal" && srcPlural.otherUsesCount) {
+      for (const variant of tgtPlural.options) {
+        if (variant === "other" || singleton(targetLocale, variant) || tgtPlural.counted.includes(variant)) continue;
+        problems.push({
+          code: "placeholder_mismatch",
+          message: `Plural "${pluralVar}" branch "${variant}" covers multiple values and needs the count.`,
+          details: { variable: pluralVar, branch: variant },
+        });
+      }
+    }
     // Check that 'other' branch retains the count (# or {var}) when the source 'other' branch displays it
     if (srcPlural.otherUsesCount && !tgtPlural.otherUsesCount) {
       problems.push({
@@ -631,7 +646,10 @@ export function validateTranslationString(
             if ((tb.counts[name] ?? 0) === 0) missingInBranch.add(name);
           }
         }
-        if (expanded && i < (tgt.vuePipeBranches === 6 ? 3 : 2)) {
+        const category = tgt.vuePipeBranches === 6 ? ["zero","one","two","few","many","other"][i]
+          : tgt.vuePipeBranches === 3 ? ["=0","one","other"][i]
+          : tgt.vuePipeBranches === 2 ? ["one","other"][i] : undefined;
+        if (category && singleton(targetLocale, category)) {
           for (const name of ["n", "count", "0"]) {
             if (missingInBranch.delete(name)) problems.push({
               code: "implicit_plural_count",
@@ -713,13 +731,14 @@ export function validateTranslationString(
           details: { variant, unexpected },
         });
       }
-      const expectedForVariant = byVariant.get(variant) ?? srcOtherPh.names;
-      const missing = expectedForVariant.filter(n => !vPh.names.includes(n));
-      // A new fixed form may express the quantity grammatically. Never
-      // excuse a count present in the matching source form or a named object.
-      const implicit = !byVariant.has(variant) && ["zero","one","two"].includes(variant)
-        ? missing.filter(n => /^(?:count|num|number|n|%\d+\$(?:ll|l)?[diu])$/.test(n))
-        : [];
+      const numeric = (name: string) => /^(?:count|num|number|n|%\d+\$(?:ll|l)?[diu])$/.test(name);
+      const expected = new Set(byVariant.get(variant) ?? srcOtherPh.names);
+      // An English "one" with no number may correspond to 1, 21, 31... in Ukrainian.
+      if (!singleton(targetLocale, variant) && getPluralCategories(targetLocale).includes(variant as Intl.LDMLPluralRule)) {
+        for (const name of srcOtherPh.names) if (numeric(name)) expected.add(name);
+      }
+      const missing = [...expected].filter(n => !vPh.names.includes(n));
+      const implicit = singleton(targetLocale, variant) ? missing.filter(numeric) : [];
       if (implicit.length) {
         problems.push({
           code: "implicit_plural_count",

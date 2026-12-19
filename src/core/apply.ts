@@ -161,6 +161,9 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
       options.targetLocale,
       detection.placeholderSyntaxes,
       {
+        suffixCategory: detection.placeholderSyntaxes.includes("double-mustache") &&
+              srcCatalog.entries.has(item.key.replace(/_(zero|one|two|few|many|other)$/, "_other"))
+              ? /_(zero|one|two|few|many|other)$/.exec(item.key)?.[1] : undefined,
         sourcePlurals: srcEntry.plurals,
         targetPlurals: item.plurals,
         pluralModel,
