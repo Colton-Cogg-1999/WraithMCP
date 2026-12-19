@@ -558,7 +558,8 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
 
       for (const [key, srcEntry] of srcCatalog.entries) {
         const tgtEntry = tgtCatalog.entries.get(key);
-        if (!tgtEntry || tgtEntry.value.trim() === "") {
+        if (!tgtEntry || (tgtEntry.value.trim() === "" &&
+            !Object.values(tgtEntry.plurals ?? {}).some(form => form.trim()))) {
           missingByLocale[locale]++;
           issues.push({
             code: "missing_key",

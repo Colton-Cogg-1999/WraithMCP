@@ -741,7 +741,9 @@ export function validateTranslationString(
       return problems;
     }
 
-    const tgtKeys = Object.keys(options.targetPlurals);
+    // Once any variant has been translated, an empty required slot is missing.
+    const tgtKeys = Object.entries(options.targetPlurals)
+      .filter(([, value]) => value.trim()).map(([key]) => key);
     const tgtKeySet = new Set(tgtKeys);
 
     if (options.pluralModel === "gettext" && options.gettextNplurals !== undefined) {
