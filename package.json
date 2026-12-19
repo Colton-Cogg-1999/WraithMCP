@@ -50,6 +50,7 @@
     "test": "vitest run",
     "test:package": "node scripts/smoke-package.mjs",
     "test:frameworks": "node eval/bench/frameworks.mjs",
+    "test:catalogs": "npm run build && node eval/bench/catalogs.mjs",
     "test:frameworks:browser": "node eval/bench/framework-browser.mjs",
     "test:watch": "vitest",
     "dev": "tsx src/bin.ts",
