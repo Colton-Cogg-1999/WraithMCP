@@ -1,3 +1,4 @@
+import type { BlockingRule } from "./types.js";
 import { singleton } from "./singletons.js";
 import { ANDROID_FORMAT, APPLE_FORMAT, countNativeArguments } from "./native-printf.js";
 import {
@@ -44,6 +45,7 @@ export interface ExtractedPlaceholders {
 }
 
 export interface ValidationProblem {
+  blockingRule?: BlockingRule;
   advisory?: boolean;
   code:
     | "implicit_plural_count"
@@ -396,7 +398,7 @@ export function validateTranslationString(
   const tgtInline = extractInlineTags(targetText);
   if (!tgtInline.balanced) {
     problems.push({
-      code: "inline_tag_mismatch",
+      blockingRule: "inlineTags", code: "inline_tag_mismatch",
       message: tgtInline.error ?? "Unbalanced inline <g> tags in translation.",
     });
   }
@@ -405,7 +407,7 @@ export function validateTranslationString(
     JSON.stringify(srcInline.paired) !== JSON.stringify(tgtInline.paired)
   ) {
     problems.push({
-      code: "inline_tag_mismatch",
+      blockingRule: "inlineTags", code: "inline_tag_mismatch",
       message: `Inline tags do not match source. Expected self-closing [${srcInline.selfClosing.join(", ")}] and paired [${srcInline.paired.join(", ")}], got [${tgtInline.selfClosing.join(", ")}] and [${tgtInline.paired.join(", ")}].`,
       details: { expected: srcInline, actual: tgtInline },
     });
@@ -431,6 +433,7 @@ export function validateTranslationString(
   if (syntaxes.some(s => s === "double-mustache" || s === "single-brace" || s === "icu")) {
     const field = braceMismatch(sourceText, targetText);
     if (field) problems.push({
+      blockingRule: "braces",
       code: "placeholder_mismatch",
       message: `Incorrect interpolation braces around "${field}". Match the source delimiters.`,
       details: { field },
@@ -460,7 +463,11 @@ export function validateTranslationString(
     if (missing.length > 0) parts.push(`missing {${missing.join("}, {")}}`);
     if (extra.length > 0) parts.push(`unexpected {${extra.join("}, {")}}`);
     problems.push({
-      advisory: options?.pluralModel === "vue" && (src.vuePipeBranches > 1 || tgt.vuePipeBranches > 1),
+      // Only ordinary name mismatches block. A lost non-count name still
+      // blocks when the same translation also omitted a plural count.
+      ...(options?.pluralModel === "vue" && (src.vuePipeBranches > 1 || tgt.vuePipeBranches > 1)
+        || options?.suffixCategory && !extra.length && missing.every(name => name === "count")
+        ? { advisory: true } : { blockingRule: "placeholderNames" as const }),
       code: "placeholder_mismatch",
       message: `Placeholder mismatch: ${parts.join("; ")}.`,
       details: { missing, extra },
@@ -509,6 +516,7 @@ export function validateTranslationString(
     if (isVuePipePlural) continue;
     if (tgt.counts[name] !== undefined && tgt.counts[name] !== src.counts[name]) {
       problems.push({
+        blockingRule: "placeholderCounts",
         code: "placeholder_mismatch",
         message: `Placeholder "${name}" appears ${tgt.counts[name]} time(s), expected ${src.counts[name]}.`,
         details: { name, expected: src.counts[name], actual: tgt.counts[name] },
@@ -520,7 +528,7 @@ export function validateTranslationString(
   if (JSON.stringify(src.inlineTags.paired) !== JSON.stringify(tgt.inlineTags.paired)) {
     if (!problems.some((p) => p.code === "inline_tag_mismatch")) {
       problems.push({
-        code: "inline_tag_mismatch",
+        blockingRule: "inlineTags", code: "inline_tag_mismatch",
         message: `Rich-text tags mismatch. Expected [${src.inlineTags.paired.join(", ")}], got [${tgt.inlineTags.paired.join(", ")}].`,
       });
     }
@@ -560,6 +568,7 @@ export function validateTranslationString(
       !tgtOptSet.has(cat) && (cat === "other" || uncovered.has(cat)));
     if (missingCats.length > 0) {
       problems.push({
+        blockingRule: "icuCategories",
         code: "missing_plural_category",
         message: `Locale "${targetLocale}" requires ${srcPlural.pluralType} plural categor${missingCats.length === 1 ? "y" : "ies"} [${missingCats.join(", ")}] for "${pluralVar}".`,
         details: {
@@ -725,6 +734,7 @@ export function validateTranslationString(
   if (options?.sourcePlurals) {
     if (!options.targetPlurals || Object.keys(options.targetPlurals).length === 0) {
       problems.push({
+        blockingRule: "mapToScalar",
         code: "missing_plural_category",
         message: `Source key is a plural map; refusing scalar string overwrite. Supply structured plural variants for "${targetLocale}".`,
       });
@@ -739,6 +749,7 @@ export function validateTranslationString(
       const nplurals = options.gettextNplurals;
       if (tgtKeys.length < nplurals) {
         problems.push({
+          blockingRule: "mapCategories",
           code: "missing_plural_category",
           message: `PO Plural-Forms declares nplurals=${nplurals}, but only ${tgtKeys.length} plural form(s) were provided.`,
           details: { nplurals, actual: tgtKeys.length },
@@ -756,6 +767,7 @@ export function validateTranslationString(
       const missingCats = requiredCategories.filter((cat) => !tgtKeySet.has(cat));
       if (missingCats.length > 0) {
         problems.push({
+          blockingRule: "mapCategories",
           code: "missing_plural_category",
           message: `Locale "${targetLocale}" requires plural subkeys [${missingCats.join(", ")}].`,
           details: { missing: missingCats, required: requiredCategories },

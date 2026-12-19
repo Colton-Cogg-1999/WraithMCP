@@ -27,7 +27,7 @@ import {
 const unfinished = new Set<CheckIssueCode>(["missing_key", "untranslated", "fuzzy_translation", "stale_source", "missing_document_translation"]);
 const structural = new Set<CheckIssueCode>([
   "placeholder_mismatch", "icu_syntax_error", "missing_plural_category", "plural_structure_mismatch",
-  "inline_tag_mismatch", "locale_parse_error", "source_parse_error",
+  "inline_tag_mismatch", "locale_parse_error", "source_parse_error", "extra_plural_category",
 ]);
 
 export interface CheckOptions {
@@ -603,7 +603,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
           issues.push({
             code: p.code,
             severity: p.code === "implicit_plural_count" ? "warning" : "error",
-            ...(p.advisory ? { advisory: true } : {}),
+            ...(p.blockingRule ? { blockingRule: p.blockingRule } : { advisory: true }),
             locale,
             key,
             message: `[${locale}] ${key}: ${p.message}`,
@@ -884,6 +884,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
           );
           if (missingSuffixes.length > 0) {
             issues.push({
+              blockingRule: "i18nextSuffixes",
               code: "missing_plural_category",
               severity: "error",
               locale,
@@ -908,7 +909,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
             const suffix = suffixContext(key, srcCatalog.entries, detection.placeholderSyntaxes);
             if (text.trim() && suffix.familyCount && suffix.suffixCategory &&
                 !singleton(locale, suffix.suffixCategory) && !/\{\{\s*count\s*\}\}/.test(text)) {
-              issues.push({ code: "placeholder_mismatch", severity: "error", key, locale,
+              issues.push({ code: "placeholder_mismatch", advisory: true, severity: "error", key, locale,
                 message: `[${locale}] ${key}: plural branch covers multiple quantities and needs {{count}}.`,
                 details: {missing: ["count"], variant: suffix.suffixCategory} });
             }
@@ -1117,6 +1118,9 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
     if (inconclusiveReasons.length) inconclusiveReasons.unshift(...selectionCommands(choices, missed));
   }
 
+  if (!parent && options.gate && parseFailures.length) {
+    inconclusiveReasons.push("Unable to verify files that failed to parse. See the parse warnings.");
+  }
   if (!parent && options.newOnly) {
     try {
       const baseline = JSON.parse(fs.readFileSync(store.filePath("check-baseline.json"), "utf8"));
@@ -1137,9 +1141,9 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
   }
   if (!parent && options.gate) {
     for (const issue of issues) {
-      if (issue.advisory && !options.strictRules && options.gate !== "strict") {
-        issue.severity = "warning";
-      } else if (structural.has(issue.code) || (options.gate === "strict" && unfinished.has(issue.code))) {
+      const strictRules = options.strictRules || options.gate === "strict";
+      if (issue.blockingRule || (strictRules && structural.has(issue.code)) ||
+          (options.gate === "strict" && unfinished.has(issue.code))) {
         issue.severity = "error";
       } else if (issue.severity === "error" || unfinished.has(issue.code)) {
         issue.severity = "warning";

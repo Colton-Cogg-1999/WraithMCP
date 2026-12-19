@@ -335,7 +335,12 @@ export type CheckIssueCode =
   | "missing_document_translation"
   | "inconclusive_coverage";
 
+/** Opt-in list for the default CLI and MCP gate. New diagnostics have no blocking rule. */
+export type BlockingRule = "placeholderNames" | "i18nextSuffixes" | "mapCategories" |
+  "icuCategories" | "placeholderCounts" | "inlineTags" | "mapToScalar" | "braces";
+
 export interface CheckIssue {
+  blockingRule?: BlockingRule;
   advisory?: boolean;
   code: CheckIssueCode;
   severity: CheckSeverity;
