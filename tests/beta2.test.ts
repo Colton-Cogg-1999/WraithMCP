@@ -80,3 +80,8 @@ it("checks numeric React Trans tags as markup rather than ICU arguments",()=>{
  expect(validate("Bitte <3>anmelden</3>.<br />Weiter")).toEqual([]);
  expect(validate("Bitte <4>anmelden</4>.<br />Weiter").some(p=>p.code==="inline_tag_mismatch")).toBe(true);
 });
+it("does not fall back to English rules for underscore locale IDs",()=>{
+ expect(validateTranslationString("files","檔案","zh_TW",["percent-brace"],{
+  sourcePlurals:{one:"file",other:"files"},targetPlurals:{other:"檔案"},pluralModel:"rails"
+ })).toEqual([]);
+});

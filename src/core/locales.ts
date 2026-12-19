@@ -89,7 +89,7 @@ export function getCldrPluralCategories(
   type: "cardinal" | "ordinal" = "cardinal"
 ): Intl.LDMLPluralRule[] {
   try {
-    const pr = new Intl.PluralRules(locale, { type });
+    const pr = new Intl.PluralRules(locale.replaceAll("_", "-"), { type });
     const cats = pr.resolvedOptions().pluralCategories;
     return cats.length > 0 ? cats : ["one", "other"];
   } catch {
@@ -110,7 +110,7 @@ export function getPluralCategories(
   type: "cardinal" | "ordinal" = "cardinal"
 ): Intl.LDMLPluralRule[] {
   try {
-    const pr = new Intl.PluralRules(locale, { type });
+    const pr = new Intl.PluralRules(locale.replaceAll("_", "-"), { type });
     const seen = new Set<Intl.LDMLPluralRule>(["other"]);
     for (let n = 0; n <= 100; n++) {
       seen.add(pr.select(n));
