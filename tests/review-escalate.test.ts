@@ -223,7 +223,12 @@ describe("Milestone 4: Cross-Model Review, Human Escalation, Advisory Memory, La
     expect(prompts.prompts.some((p) => p.name === "localize")).toBe(true);
 
     // Call check (skipScan=true to isolate catalog pagination) on 150 missing keys -> default pagination caps returned issues at 25!
-    const checkRes = await client.callTool({ name: "check", arguments: { rootDir: dir, skipScan: true } });
+    const normal = await client.callTool({ name: "check", arguments: { rootDir: dir, skipScan: true } });
+    const summary = JSON.parse((normal.content as Array<{text: string}>)[0].text);
+    expect(summary).toMatchObject({errorCount: 0, unfinishedCount: 150, warningCount: 150});
+    expect(summary.issues.items).toHaveLength(25);
+    expect(summary.issues.hasMore).toBe(true);
+    const checkRes = await client.callTool({ name: "check", arguments: { rootDir: dir, skipScan: true, strict: true } });
     const text = (checkRes.content as Array<{ type: string; text: string }>)[0].text;
     const parsed = JSON.parse(text);
     expect(parsed.errorCount).toBe(150);
