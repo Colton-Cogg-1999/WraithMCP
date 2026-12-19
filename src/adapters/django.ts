@@ -18,6 +18,7 @@ import {
   normalizeWhitespace,
   USER_FACING_ATTRIBUTES,
   walkFiles,
+  findCatalogDirs,
 } from "./utils.js";
 
 const DJANGO_EXTS = new Set([".html", ".py"]);
@@ -282,6 +283,7 @@ export class DjangoAdapter implements ScannerAdapter {
       ...(localesPathOverride ? [localesPathOverride] : []),
       "locale",
       "locales",
+      ...findCatalogDirs(rootDir, /\/locales?$/),
     ];
     let localesDir: string | null = null;
     const localeFiles: Record<string, string[]> = {};
