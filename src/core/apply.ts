@@ -164,12 +164,11 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
       }
     );
 
-    if (problems.length > 0) {
-      for (const p of problems) {
-        errors.push({ key: item.key, code: p.code, message: p.message });
-      }
-      continue;
+    for (const p of problems) {
+      const destination = p.code === "implicit_plural_count" ? warnings : errors;
+      destination.push({ key: item.key, code: p.code, message: p.message });
     }
+    if (problems.some(p => p.code !== "implicit_plural_count")) continue;
 
     if (!options.isPseudo) {
       const glossaryViolations = checkGlossaryCompliance(

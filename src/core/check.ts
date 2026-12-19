@@ -595,7 +595,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
         for (const p of problems) {
           issues.push({
             code: p.code,
-            severity: "error",
+            severity: p.code === "implicit_plural_count" ? "warning" : "error",
             locale,
             key,
             message: `[${locale}] ${key}: ${p.message}`,

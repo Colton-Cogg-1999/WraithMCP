@@ -302,6 +302,7 @@ export type CheckIssueCode =
   | "placeholder_mismatch"
   | "icu_syntax_error"
   | "missing_plural_category"
+  | "implicit_plural_count"
   | "advisory_plural_category"
   | "extra_plural_category"
   | "plural_structure_mismatch"

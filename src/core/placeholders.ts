@@ -43,6 +43,7 @@ export interface ExtractedPlaceholders {
 
 export interface ValidationProblem {
   code:
+    | "implicit_plural_count"
     | "icu_syntax_error"
     | "placeholder_mismatch"
     | "missing_plural_category"
@@ -681,7 +682,20 @@ export function validateTranslationString(
         });
       }
       const expectedForVariant = byVariant.get(variant) ?? srcOtherPh.names;
-      const missingInVariant = expectedForVariant.filter((n) => !vPh.names.includes(n));
+      const missing = expectedForVariant.filter(n => !vPh.names.includes(n));
+      // A new fixed form may express the quantity grammatically. Never
+      // excuse a count present in the matching source form or a named object.
+      const implicit = !byVariant.has(variant) && ["zero","one","two"].includes(variant)
+        ? missing.filter(n => /^(?:count|num|number|n|%\d+\$(?:ll|l)?[diu])$/.test(n))
+        : [];
+      if (implicit.length) {
+        problems.push({
+          code: "implicit_plural_count",
+          message: `Plural variant "${variant}" omits ${implicit.join(", ")}. Confirm the wording conveys the quantity.`,
+          details: { variant, missing: implicit },
+        });
+      }
+      const missingInVariant = missing.filter(n => !implicit.includes(n));
       if (missingInVariant.length > 0) {
         problems.push({
           code: "placeholder_mismatch",
