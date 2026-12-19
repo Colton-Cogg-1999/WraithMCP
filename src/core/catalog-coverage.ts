@@ -28,7 +28,7 @@ export function selectionCommands(
     const json = file.match(/^(.*?\b(?:locales?|translations|messages|i18n|langs))\/([a-z]{2,3}(?:[-_][a-z0-9]+)*)(?:\/.*|(?:\.i18n)?\.json)$/i);
     if (!json) continue;
     const [, dir, language] = json;
-    if (!choices.has(dir) && !systems.some(s => file.startsWith(s.path + "/"))) choices.set(dir, "react");
+    if (/^en($|[-_])/i.test(language) && !choices.has(dir) && !systems.some(s => file.startsWith(s.path + "/"))) choices.set(dir, "react");
     const locale = language.replace("_", "-");
     if (/^en($|-)/i.test(locale) && (!sources.has(dir) || locale === "en" || locale === "en-US")) {
       if (sources.get(dir) !== "en") sources.set(dir, locale);

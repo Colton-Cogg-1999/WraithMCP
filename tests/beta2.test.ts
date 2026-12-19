@@ -109,3 +109,9 @@ it("compares an unchanged Transloco link with the fallback when its local defini
  fs.renameSync(path.join(rootDir,"messages"),path.join(rootDir,"locales"));
  expect(runCheck({rootDir,gate:"broken",scope:"translations"})).toMatchObject({outcome:"PASS",unfinishedCount:1});
 });
+it("does not prescribe package manifests as English catalog roots",()=>{
+ const {rootDir,write}=app();
+ write("widgets/i18n/ng-package.json",{"$schema":"ng-packagr"});
+ const r=runCheck({rootDir,gate:"broken"});
+ expect(r.inconclusiveReasons.join("\n")).not.toContain("--locales-dir widgets/i18n");
+});
