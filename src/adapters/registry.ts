@@ -147,6 +147,12 @@ export function detectProjectAdapter(
     const detection = adapter.detect(absRoot, localesPathOverride);
     if (!detection) continue;
     matches.push({ adapter, detection });
+    if (adapter.id === "android" && !localesPathOverride) {
+      for (const dir of findCatalogDirs(absRoot, /\/(?:composeResources|src\/main\/res)$/)) {
+        const candidate = adapter.detect(absRoot, dir);
+        if (candidate?.localesDir === dir) matches.push({ adapter, detection: candidate });
+      }
+    }
     if (!localesPathOverride && (adapter.id === "angular" || adapter.id === "django")) {
       const pattern = adapter.id === "angular" ? /\/(?:src|lib|assets)\/i18n$/ : /\/locales?$/;
       for (const dir of findCatalogDirs(absRoot, pattern)) {
