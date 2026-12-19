@@ -1,13 +1,26 @@
 name: Release Binaries
 
 on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/release.yml"
+      - "scripts/build*.mjs"
   push:
+    branches: [main]
+    paths:
+      - ".github/workflows/release.yml"
+      - "scripts/build*.mjs"
     tags:
       - "v*"
+
+permissions:
+  contents: read
 
 jobs:
   build-binaries:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
@@ -23,18 +36,27 @@ jobs:
         with:
           node-version: "26"
       - run: npm ci
+      # The hook integration test launches dist/bin.js in a temporary Git repo.
+      - run: npm run build
       - run: npm test
       - run: npx vitest run --config audit/vitest.config.ts
       - run: npm run check:licenses
-      - run: npm run build
       - run: npm run test:package
       - run: npm run build:sea
       - name: Smoke test standalone binary
         shell: bash
         run: |
-          BIN=$(ls release/wraith-* | head -n 1)
-          "$BIN" --version
+          set -euo pipefail
+          BIN="release/wraith-${{ matrix.target }}"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then BIN="$BIN.exe"; fi
+          test "$("$BIN" --version)" = "$(node -p "require('./package.json').version")"
+          status=0
+          "$BIN" --cwd examples/quickstart check > check.txt || status=$?
+          cat check.txt
+          test "$status" -eq 1
+          grep -q placeholder_mismatch check.txt
       - uses: actions/upload-artifact@v4
         with:
           name: wraith-${{ matrix.target }}
           path: release/wraith-*
+          if-no-files-found: error
