@@ -1,0 +1,3492 @@
+{
+  "seed": "Wraith-20261219-precision-v1-round-4",
+  "total": {
+    "2": 8,
+    "3": 503,
+    "8": 50,
+    "16": 173,
+    "19": 21,
+    "22": 40,
+    "23": 43,
+    "25": 10,
+    "26": 171,
+    "27": 785,
+    "28": 200
+  },
+  "eligible": {
+    "2": 3,
+    "3": 390,
+    "8": 29,
+    "16": 93,
+    "19": 9,
+    "22": 28,
+    "23": 29,
+    "25": 7,
+    "26": 167,
+    "27": 592,
+    "28": 53
+  },
+  "allocation": {
+    "2": 1,
+    "3": 40,
+    "8": 9,
+    "16": 31,
+    "19": 2,
+    "22": 9,
+    "23": 9,
+    "25": 2,
+    "26": 40,
+    "27": 40,
+    "28": 17
+  },
+  "sample": [
+    {
+      "repo": 2,
+      "index": 1,
+      "id": "fdf4981679869ebb7eed29a6a03713d5f7a2639655c716e507eda02894f67a36",
+      "code": "inline_tag_mismatch",
+      "severity": "error",
+      "locale": "pt-BR",
+      "key": "pwa_install_prompt",
+      "message": "inline_tag_mismatch"
+    },
+    {
+      "repo": 3,
+      "index": 323,
+      "id": "4d7e08d02831d5faf50be34189bdf88c6e72bd528937b0cb30b5369691c77703",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "cs",
+      "key": "migrating_teams_count",
+      "message": "placeholder_mismatch",
+      "details": {
+        "name": "count",
+        "expected": 1,
+        "actual": 3
+      }
+    },
+    {
+      "repo": 3,
+      "index": 490,
+      "id": "945c459bb655689edab360ea14e790a91477ee79eddf604a0f53fefee0d6df95",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "zh-CN",
+      "key": "cal_provide_jitsi_meeting_url",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "appName"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 462,
+      "id": "52ee0c6ead3daca71ca6c440061a89f26415680a0ab1a4a0a95091b7f7fe66e4",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sk-SK",
+      "key": "you_are_being_redirected",
+      "message": "i18next nest"
+    },
+    {
+      "repo": 3,
+      "index": 448,
+      "id": "0fc8c7fb34ae16c4f61bb50c54b1a05752cd7a277391459ae20c7485e9eb027b",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ru",
+      "key": "at_least_characters_one",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "count"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 3,
+      "index": 379,
+      "id": "5400fa97b6b5a44f71c18952dbb8f20569d2c8bdef4e84ceefb179a4787bb4b1",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "it",
+      "key": "cal_provide_jitsi_meeting_url",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "appName"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 446,
+      "id": "6719b6ea788bfbcd9292cf41ca997a530e5a6e9dbc95f5c4ef0ea618b093690f",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ro",
+      "key": "team_is_unpublished_description",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "entity"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 426,
+      "id": "633b72a91d4408166dbfa8532e3f108dc4ce9139a2f2f0734bc372b688bde518",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pl",
+      "key": "team_is_unpublished_description",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "entity"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 17,
+      "id": "29b9f757c56c350f186f7214d13d29855aeaf6ddd589dd9aaade74f2e898c8e9",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "ar",
+      "key": "managed_event_dialog_information",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "managed_event_dialog_information",
+        "missing": [
+          "zero",
+          "two",
+          "few",
+          "many"
+        ],
+        "required": [
+          "zero",
+          "one",
+          "two",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 401,
+      "id": "442f3b4c68f02900a1d98e2d924b6c8d44795f24f21dd9c236f69ed86fecf13f",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "lv",
+      "key": "signing_up_terms",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "appName"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 3,
+      "index": 343,
+      "id": "0397f205571d42e80055da1358731b4c34fd4d522e027cad11ec40ef2729f845",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "es",
+      "key": "invalid_credential",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "appName"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 3,
+      "index": 431,
+      "id": "9e1b7aec4cfff2f5015844b6ce63538632bfd21401fe3eb2f8750422fe5ccd07",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "signing_up_terms",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "appName"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 3,
+      "index": 473,
+      "id": "86a509b22a6b8fed518d2544f52230ed0124778d5decad7c7ec5fb616080ea26",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sv",
+      "key": "signing_up_terms",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "appName"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 3,
+      "index": 330,
+      "id": "48924a7ded59cfe1b62bde75a2f04557cd667854ce6fc3cd1899265f9d6a349e",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "cs",
+      "key": "you_are_being_redirected",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "seconds"
+        ],
+        "extra": [
+          "s"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 11,
+      "id": "fa7569b5d3bc79ab734249fab38914f5884df59ee7e7fa3972ccd7e0836898f0",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "ar",
+      "key": "event_remaining",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "event_remaining",
+        "missing": [
+          "zero",
+          "two",
+          "few",
+          "many"
+        ],
+        "required": [
+          "zero",
+          "one",
+          "two",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 402,
+      "id": "ae6338fdc292b48964db4ff7ce756d241b44bcf72f0325dd6a9c47c8520e7bb9",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "nl",
+      "key": "availability_updated_successfully",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "scheduleName"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 3,
+      "index": 129,
+      "id": "ff28400414a40922264dc2671478ba180085c60ed5baf8c3c85cded48228a112",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "pl",
+      "key": "location_applied_to_hosts",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "location_applied_to_hosts",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 474,
+      "id": "fec2f399be04e30135ca5f77cada6f3591ecd2fdde55a0be767505b0b8d68eff",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sv",
+      "key": "team_is_unpublished_description",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "entity"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 197,
+      "id": "6fcdae984f81b92a7aec8ed9119917a8fe4e4e04099ba1e0712f10d075e62ff1",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "ru",
+      "key": "nr_event_type",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "nr_event_type",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 195,
+      "id": "d445e9e8ea9b1dcc50fba1af1af5bb4aa2d9a93433c42edce56a80c9cf145382",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "ru",
+      "key": "minute",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "minute",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 409,
+      "id": "ef2f4bc4c2d208e1d70476f472a2e87942deebdd88567b9d614ee05e536e0c2e",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "nl",
+      "key": "max_limit_allowed_hint",
+      "message": "placeholder_mismatch",
+      "details": {
+        "field": "limit"
+      }
+    },
+    {
+      "repo": 3,
+      "index": 78,
+      "id": "8c3adb06ea61c2ee03d874b1e6462a94ad3b76b948a46768dd6d036b1f49c153",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "he",
+      "key": "at_least_characters",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "at_least_characters",
+        "missing": [
+          "two"
+        ],
+        "required": [
+          "one",
+          "two",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 264,
+      "id": "1d2a8479c86497ae559e0aa4064009e515d14e9027d33463f6188860c0aa89a5",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "sr",
+      "key": "repeats_up_to",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "repeats_up_to",
+        "missing": [
+          "few"
+        ],
+        "required": [
+          "one",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 65,
+      "id": "70fb6b93345794220e194de82fc11a215a2e10bc8aed0b3ceb65031006ed4ce7",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "da",
+      "key": "installed",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "installed",
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 489,
+      "id": "25696ef2b6a1f91dfba4417ce785048cfb891745af1ec6ae46d587fc2dfd0797",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "zh-CN",
+      "key": "at_least_characters_one",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "count"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 3,
+      "index": 109,
+      "id": "9dbb4b4a7c0b70315fb38832abc73a90ad6bfac0ea4248a106f0b1a232590c89",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "hu",
+      "key": "installed",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "installed",
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 352,
+      "id": "9efe27abc5adce3fce295927c48f12a25f2b5a832459295552a333c7ce109e7d",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "et",
+      "key": "edit_users_availability",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "username"
+        ],
+        "extra": [
+          "kasutajanimi"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 222,
+      "id": "6dcdb5dce548115453b0a83e3df4465ceef32d7c3830d9071d4ffb210939b28e",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "sk-SK",
+      "key": "installed",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "installed",
+        "missing": [
+          "one",
+          "few"
+        ],
+        "required": [
+          "one",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 48,
+      "id": "7f69e1812e139969982bab36208981bed3c66ed30cb72547b22567109ffa9607",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "cs",
+      "key": "installed",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "installed",
+        "missing": [
+          "one",
+          "few"
+        ],
+        "required": [
+          "one",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 24,
+      "id": "b45a33863e7636703649393ae291549c1cb37a3b6edafafe0fa5a244a1cbc9fd",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "ar",
+      "key": "number_member",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "number_member",
+        "missing": [
+          "zero",
+          "two",
+          "few",
+          "many"
+        ],
+        "required": [
+          "zero",
+          "one",
+          "two",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 270,
+      "id": "6b2ccea4877b7d6988dd6a4124395c24147a38b5683a749429478fd550e1139f",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "tr",
+      "key": "installed",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "installed",
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 64,
+      "id": "60dde6906b29162e5e6ca2932f590b20a2c28fbe0cd146b74df7a4f48a9f537d",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "cs",
+      "key": "yearly",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "yearly",
+        "missing": [
+          "few"
+        ],
+        "required": [
+          "one",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 472,
+      "id": "81bc9d32101aba310c1c7fd85df12e3aa8753cfd51108e947fb5831dcccd3b76",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sv",
+      "key": "share_event",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "appName"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 363,
+      "id": "6f2a27de398332253a3ebca4801b76002f88d79539da13ed85843fcdabe1432b",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "eu",
+      "key": "scheduler",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "Scheduler"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 3,
+      "index": 454,
+      "id": "f96ef5eeb9d403fb542639e10acb18dc44cac427a56d2a53f82c5e3b202064d4",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ru",
+      "key": "team_is_unpublished_description",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "entity"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 439,
+      "id": "550bac557da33e55c06d8d155b55db6d2d79ddc601acf9769cbebf8f67700650",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ro",
+      "key": "accept_our_license",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "agree"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 3,
+      "index": 347,
+      "id": "57295959e732d096d0814b40d977ccc1d94f3eab77ff75811db4bfe7b4ff23ee",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "es",
+      "key": "team_is_unpublished_description",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "entity"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 35,
+      "id": "e9f6e66e312f6e3547c40b3ff6e618e5e71835a014ad58790fc713db952ea80b",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "cs",
+      "key": "active_install",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "active_install",
+        "missing": [
+          "few"
+        ],
+        "required": [
+          "one",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 463,
+      "id": "a4a5a704f77d94901a40a09ea22381b44e41793fd787a4a86a12a5474401132d",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sr",
+      "key": "at_least_characters_one",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "count"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 3,
+      "index": 4,
+      "id": "84bd86c4e35425fca673f53481096a81118a99e1f0a13a4c06c73e5221b075ad",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "ar",
+      "key": "and_more_holidays_with_conflicts",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "and_more_holidays_with_conflicts",
+        "missing": [
+          "zero",
+          "two",
+          "few",
+          "many"
+        ],
+        "required": [
+          "zero",
+          "one",
+          "two",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 3,
+      "index": 353,
+      "id": "07a04d2f540fccf38af39591140704f487789e7f03c05ead45b7803c9b683315",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "et",
+      "key": "field_identifiers_as_variables_with_example",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "variable"
+        ],
+        "extra": [
+          "muutuja"
+        ]
+      }
+    },
+    {
+      "repo": 8,
+      "index": 35,
+      "id": "034fa16918fbc76cd02cd8f3a4b2ef9ec57c36bb6ac81151e1179d5767b044d5",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "nl-NL",
+      "key": "menu.hide_reblogs",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "0"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 8,
+      "index": 48,
+      "id": "807d63c0a845a75b56eb787fdc9cc01e4c2618a3c79c7c0b7af3b15ed2f41853",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "zh-CN",
+      "key": "confirm.unfollow.description",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "0"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 8,
+      "index": 24,
+      "id": "ee7a32c7505d90a88fa92fed1de44c911015039111303e9183aafa71c37166e9",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr-FR",
+      "key": "confirm.unfollow.description",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "0"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 8,
+      "index": 42,
+      "id": "0b747a7a4564539531d9a06189d1c776018a20df39cca63ecacb5270b457a4fe",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "th-TH",
+      "key": "confirm.unfollow.description",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "0"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 8,
+      "index": 28,
+      "id": "8947c84fda1b0ac332341cd4996cadb8d27403047137aa18670d79ec22838d69",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "id-ID",
+      "key": "confirm.unfollow.description",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "0"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 8,
+      "index": 13,
+      "id": "731850897813cc92e5e0bd6b29c78f626fb6aa58ecdaa54cf9c73c31a5bc9c61",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "es-419",
+      "key": "settings.profile.appearance.profile_metadata_desc",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "0"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 8,
+      "index": 44,
+      "id": "2a5a9d8062828b4ee2e7762300eafece73e3f4982d3ddb2008c6c3637b23ddc6",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "tr-TR",
+      "key": "confirm.unfollow.description",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "0"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 8,
+      "index": 43,
+      "id": "fbd8be3c1e3cc8ebb3d09179849778c8b337e43b404587c865d310bc7cbcc27e",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "th-TH",
+      "key": "polls.option_placeholder",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "current",
+          "max"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 8,
+      "index": 46,
+      "id": "21e3deeb4ebbc32e5ebbdf25bbf3db1b84a0be5201ce8bcea951651d4d650f2c",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "uk-UA",
+      "key": "state.attachments_limit_error",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "0"
+        ]
+      }
+    },
+    {
+      "repo": 16,
+      "index": 58,
+      "id": "32f041b15437314b6303046cae652a69a96f512ea2d3f094904aec45e8bdc5fd",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "az",
+      "key": "translation.accessibility.actions_font_family_default",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "fontFamily"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 172,
+      "id": "802b5754a8b3f40734c1cce76fa2399ce0a70eddc31e6f63b07abb9150aec147",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "zh-Hant",
+      "key": "translation.login.logout_confirm.message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "store"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 25,
+      "id": "47e9ac8ab922538c3eebe61c24014e0aace41fbead074be8e5db75cbf23f0936",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "pl",
+      "key": "translation.header.categories_selected",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "translation.header.categories_selected",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 16,
+      "index": 15,
+      "id": "c267dda028b5870351c9d443625b0595989eb5347b3dc240900e6df970000f0c",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "cs",
+      "key": "translation.import-export.step6.wineSummary",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "translation.import-export.step6.wineSummary",
+        "missing": [
+          "few"
+        ],
+        "required": [
+          "one",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 16,
+      "index": 91,
+      "id": "b5137f9129a585bfa50ebf507aa0997ea69eb0ee08014523564bb7705012ab39",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fa",
+      "key": "translation.login.logout_confirm.message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "store"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 154,
+      "id": "9388c06ba02a1ec03ee067f2636f763ec5b094a264529129ee537652ab7c8086",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sr",
+      "key": "translation.notify.finished.remove.steam.corrupt",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "game"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 32,
+      "id": "e2c40439338e73218588ba5e0a94bbd283e0cf8f4d77ee4bd682adf87c9acdcb",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "pl",
+      "key": "translation.import-export.step6.prefixPathsSummary",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "translation.import-export.step6.prefixPathsSummary",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 16,
+      "index": 115,
+      "id": "a99ab2ef67bdc2267466df87070bc1067ad82715bec35f585b71f785f0dfb379",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ja",
+      "key": "translation.error.version-caption",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "version"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 51,
+      "id": "a6d2f8fca531457322b078ebcbf459508b493c5d32ccb801fb47076e0c0b418a",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "uk",
+      "key": "translation.import-export.step6.wineSummary",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "translation.import-export.step6.wineSummary",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 16,
+      "index": 62,
+      "id": "a0ec9f77fb243cd7b5bed0ddd2ac1067207e5923bf8ff25c38448f66110af54f",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "be",
+      "key": "translation.accessibility.content_font_family_default",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "fontFamily"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 169,
+      "id": "d961500273554a63cfda489d43430659afe77f0ae44f165a4f7cfe1c6eccaa8e",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "zh-Hant",
+      "key": "translation.accessibility.actions_font_family_default",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "fontFamily"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 144,
+      "id": "1265eee1098bb4c78d847b1dd3ca9c703c96098964bb6693b8119ab201c439ae",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sk",
+      "key": "translation.login.logout_confirm.message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "store"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 124,
+      "id": "87f2fdb6c5117b7cc1d6080b102c21825cb182f28543b87f8c49f86091524fbc",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ml",
+      "key": "gamepage.box.uninstall.dlc",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "title"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 95,
+      "id": "1652b0581e44992191f269ccfee4ce16416cefb5861b5a214c6f18007ae38ac3",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "translation.error.version-caption",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "version"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 43,
+      "id": "6d36dc99dac05f00ef888cacb94f3e7fbb74ad8220bdbff13344afbdbf3bade9",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "uk",
+      "key": "translation.header.categories_selected",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "translation.header.categories_selected",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 16,
+      "index": 47,
+      "id": "accacda56a4d714078b9d318af943faf240c8f07350e290c03b4c76d8eafd648",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "uk",
+      "key": "translation.import-export.step3.playtime",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "translation.import-export.step3.playtime",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 16,
+      "index": 161,
+      "id": "ef08ae7b13041dc288f0774cc10879e13579579cccfe3f16b3f8619bb8a22913",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ta",
+      "key": "translation.error.version-caption",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "version"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 164,
+      "id": "1a1d9f35eb8d28a202376d875ae31b910e0ed2268ac69dd442a4daa4a3b79b19",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "tr",
+      "key": "translation.error.version-caption",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "version"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 105,
+      "id": "41c1dc1a96b0b3869d6562d7f8fce9e9a9d7bcc2200d116495b88652fabe2f1d",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "hr",
+      "key": "translation.accessibility.actions_font_family_default",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "fontFamily"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 30,
+      "id": "5513e28a4c9eed9c76605615a76c58f9beab3b7c3a7596e770891fe14cc1c703",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "pl",
+      "key": "translation.import-export.step6.installedOKSummary",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "translation.import-export.step6.installedOKSummary",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 16,
+      "index": 7,
+      "id": "cd3c400c11332548983dc2fa2e20c22995c6e1997cdb560bf784aceb0d8b1b7c",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "cs",
+      "key": "translation.header.categories_selected",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "translation.header.categories_selected",
+        "missing": [
+          "few"
+        ],
+        "required": [
+          "one",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 16,
+      "index": 99,
+      "id": "75a499e65e0381b527017e0bffd73992be36532b900f15c5bde37923d0645010",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "he",
+      "key": "translation.accessibility.content_font_family_default",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "fontFamily"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 69,
+      "id": "7b49226cfedb086cc15c6ce76f134aa475dc945a8d34e18650db8c9f22f7e3a2",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "bs",
+      "key": "translation.accessibility.actions_font_family_default",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "fontFamily"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 39,
+      "id": "13f623234b4ff2f010978babc73f96e489c62565489c8479a3eb53e696335532",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "uk",
+      "key": "translation.cloudSync.count.conflicts",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "translation.cloudSync.count.conflicts",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 16,
+      "index": 72,
+      "id": "f3d8aadb4897cc1bdd20c013f5db11867483370ec54dd4c271c5c696623fd380",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "bs",
+      "key": "translation.login.logout_confirm.message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "store"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 101,
+      "id": "03df1eefc58e78466dfd45f771676e2173259c5eab4291c52d164bd0455514e8",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "he",
+      "key": "translation.login.logout_confirm.message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "store"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 146,
+      "id": "8f08aafafb248144272cb70c26e2ca2a5bf48c546f4e857273252319b6ce360b",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sr",
+      "key": "gamepage.box.uninstall.message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "title"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 106,
+      "id": "3048654819e18a7f448e43ee9d02a3d25b53b4b84928b123cb95e63341acbdbe",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "hr",
+      "key": "translation.accessibility.content_font_family_default",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "fontFamily"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 67,
+      "id": "1da11f34f87a3a53676952e0cc9824ef3c6b4d3f3af7dc91e682d414fd4744e1",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "bs",
+      "key": "gamepage.box.uninstall.dlc",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "title"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 157,
+      "id": "dc91297f6d860ebd438299b535bb66aede639c72dd91475cc2544f05863d96f6",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sr",
+      "key": "translation.setting.eosOverlay.currentVersion",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "version"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 16,
+      "index": 13,
+      "id": "109d55aed6fbb8088c5cfb600e7cd70c8396c9bd7b6677e7afc26a7c2e63e681",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "cs",
+      "key": "translation.import-export.step6.installPathsSummary",
+      "message": "missing_plural_category",
+      "details": {
+        "base": "translation.import-export.step6.installPathsSummary",
+        "missing": [
+          "few"
+        ],
+        "required": [
+          "one",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 19,
+      "index": 20,
+      "id": "09be5fe12ad6b544247b417d6533ae758f7a40f03cc43a52a5f4d7b513c8e50b",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "zh-Hant",
+      "key": "confirmDelete",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "toDelete"
+        ]
+      }
+    },
+    {
+      "repo": 19,
+      "index": 3,
+      "id": "433e0cdbc5437accf450a70a233d028e94a170e1c88550c85ec4a5e95b20c484",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "pl",
+      "key": "contributeExerciseWarning",
+      "message": "missing_plural_category",
+      "details": {
+        "variable": "days",
+        "pluralType": "cardinal",
+        "missing": [
+          "few",
+          "many"
+        ],
+        "required": [
+          "one",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 22,
+      "index": 3,
+      "id": "d9999410a743c4bb6f7245eb584d5f4dcc496489b32279977d795388ff147b28",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "zh-CN",
+      "key": "statistics_episodes_total",
+      "message": "Source key is a plural map"
+    },
+    {
+      "repo": 22,
+      "index": 12,
+      "id": "4010bd2a842b4e277f4dadb973701ddfbb40d8c8b78b8386f54223b806d97007",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "iw",
+      "key": "deleted_episode_message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$d"
+        ]
+      }
+    },
+    {
+      "repo": 22,
+      "index": 36,
+      "id": "bdea468b4f0f8f08a286d0b55cb5603d00d051f9abf1d53c76d9b4641f106cfb",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ru",
+      "key": "new_episode_notification_message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$d"
+        ]
+      }
+    },
+    {
+      "repo": 22,
+      "index": 28,
+      "id": "80c0094f4c01ce1e10979b9ab65e1bb41a1b86ecfa4eca437a481e407f8a54a1",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "iw",
+      "key": "removed_from_queue_message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$d"
+        ]
+      }
+    },
+    {
+      "repo": 22,
+      "index": 6,
+      "id": "3b59e635983e5064104f2d2d5e986d3bdc98bd67e62f4f1e0cb7307174ed1613",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fa",
+      "key": "new_episode_notification_message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$d"
+        ]
+      }
+    },
+    {
+      "repo": 22,
+      "index": 19,
+      "id": "c00f6076ac2ecca90824b1541f99f33118b24396d765a35ac742e66dd6c60f60",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "iw",
+      "key": "marked_as_unplayed_message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$d"
+        ]
+      }
+    },
+    {
+      "repo": 22,
+      "index": 25,
+      "id": "63974c912113819d8c5c6c42f02b41f46ef4a687bb2c50ff76ce60d9acac689f",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "iw",
+      "key": "num_subscriptions",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$d"
+        ]
+      }
+    },
+    {
+      "repo": 22,
+      "index": 0,
+      "id": "df9ee70d9b8c3438de2c7606ee34ef5c3039c4f64f212e6be9777ca93abd9d3f",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "zh-CN",
+      "key": "mobile_download_notice",
+      "message": "Source key is a plural map"
+    },
+    {
+      "repo": 22,
+      "index": 34,
+      "id": "1f1fdc5d9bbdccaf5e87c9003ab236a834e3eb5ed4052aae41dbc75d2e5de55c",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "new_episode_notification_message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$d"
+        ]
+      }
+    },
+    {
+      "repo": 23,
+      "index": 25,
+      "id": "8d106cbfd20cb0553d062be67231531d2288fe8ab8cdb0d0e01d0e425aef9cda",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "hi",
+      "key": "sha256:8a4562ac715bcfda6b033b392b11b7cffec791607e6831d34077ef7e2d5a3670",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$lld"
+        ]
+      }
+    },
+    {
+      "repo": 23,
+      "index": 1,
+      "id": "1acc4e2255d59e13c2c100d20db489752091d636ecf7114b901e6cd6bef7972b",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "de",
+      "key": "sha256:5216bedfc862b2b33fb22c042262527191eb777221e4588e65f87102c1bb6568",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 23,
+      "index": 31,
+      "id": "2152b981b52f65a74059550fed0ec9474823b3468ec57c53759e5fda71c2c618",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "FolderFind.FileResult.truncated.label",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$lld"
+        ]
+      }
+    },
+    {
+      "repo": 23,
+      "index": 21,
+      "id": "3f81f1f355a2255b32d4a32dc35bd76c5918fa1ddc7ca08e9cafaa53d0804582",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "sha256:8a4562ac715bcfda6b033b392b11b7cffec791607e6831d34077ef7e2d5a3670",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$lld"
+        ]
+      }
+    },
+    {
+      "repo": 23,
+      "index": 8,
+      "id": "00cdc42009de5a5133775c04cab26652e4a1719ac1256e2ee411c56056a787c2",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "hu",
+      "key": "FindResult.replace.message",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 23,
+      "index": 19,
+      "id": "5e5793a769d14034470632dbd3f14ef086e48655b48c81009122d4088aae5ef4",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "sha256:e2752235957737de19fbe147d33e8032dac62f51b0654b5e4ca017f0671aba68",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "%1$lld"
+        ]
+      }
+    },
+    {
+      "repo": 23,
+      "index": 9,
+      "id": "7ed0249416b1c8fd3117b9c0220ccc16a8c7d065a2269676da42c1562d8c8f52",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "hu",
+      "key": "MoveToTrashConfirmation.title.many",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 23,
+      "index": 42,
+      "id": "7fee6dc2a56d40d678a3ed0ae101dd07a5eb8b355c1966d9f2778de82625415b",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "zh-HK",
+      "key": "FolderFind.Metrics.message.truncated",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "%1$#@matches@",
+          "%2$#@files@"
+        ],
+        "extra": [
+          "%1$#@files@",
+          "%2$#@matches@"
+        ]
+      }
+    },
+    {
+      "repo": 23,
+      "index": 35,
+      "id": "ffb401d9977375d655cdb91d46059435226e7fd3f6539f663d9488fb6a6c6f90",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "tr",
+      "key": "FolderFind.Metrics.message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "%1$#@matches@",
+          "%2$#@files@"
+        ],
+        "extra": [
+          "%1$#@files@",
+          "%2$#@matches@"
+        ]
+      }
+    },
+    {
+      "repo": 25,
+      "index": 8,
+      "id": "47d1de8af54048e8aefb4400ce4954ee454e33aed780b867bcb115017f338c2d",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ru",
+      "key": "sha256:8fbdff993609918b817d28b2bb0f0e2cda33c84936130bb384ce4149a3e5eccd",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "%1$@"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 25,
+      "index": 2,
+      "id": "f410135762f79c88cbac2009c3e528927b5097f4bf9a2469208122237ba9a384",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "es",
+      "key": "sha256:8fbdff993609918b817d28b2bb0f0e2cda33c84936130bb384ce4149a3e5eccd",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "%1$@"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 26,
+      "index": 83,
+      "id": "d54a625e54e931cec6ce940ff2d3c7d8f4b86d148e5f27d0779f8be664ea737c",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.tags.search.results_count",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 11,
+      "id": "cd135401e12b1a293437d8207189f7a4b04926bbd329eb869a234e0cd6435eba",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "datetime.distance_in_words_ago.x_years",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 81,
+      "id": "165949df3d05ffb7537eca1365d893be49d974f87c56f188be1ec5cd4818cc24",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.subforems.sidebar.published",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 132,
+      "id": "638de5633f54313f0e7f8a5885d0684cdb7876fb189abbcc156c0f3fe7bf18c5",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "views.admin.events.index.nested_collapsed",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 110,
+      "id": "5aa2439d9a5ee5b50fa1e9f4620d43c581cf292c2b731ca6e60e77e29e85fb0c",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "datetime.expired_ago.x_months",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 162,
+      "id": "a0e6eb4ff34a96e5f31158eec0d94dcfc5094d8fe61cdbe522e4b71f3b8f577d",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "views.organizations.side.post.text",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 42,
+      "id": "ab390dd2222034dedd3d9d7174ba61e8a972f20c688f79fada5e51fe8b36d1ae",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.admin.events.errors",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 2,
+      "id": "cedfac722500810d1459448a60cd405efe7bc6fb6a557adf5b4bdee0c793b549",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "datetime.distance_in_words_ago.about_x_years",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 107,
+      "id": "14ee537eb9c661aa9955cd6e3d84ed4dff1e89d35c7db1364f68454550b4d128",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "datetime.expired_ago.over_x_years",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 112,
+      "id": "7dcc77fae1808edc547a8edaba02d42b2f14f883fae92282598d62c4cd5ba0f0",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "datetime.expired_ago.x_years",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 149,
+      "id": "43d638fe1e76782be09b0e7f4867c18a71db21fd2dea2ab81e3f9d7ff460b8ed",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "views.events.hierarchy.archive_subtitle",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 6,
+      "id": "ad275d42b7f410fca12ebedb5a7ccc29bbe4f861e382c3015bc4c2e2e3d72096",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "datetime.distance_in_words_ago.over_x_years",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 91,
+      "id": "cfc356b659a540bcc72af4b2faeef24a89db059076eb613adac6a1f01e15d0ae",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "datetime.distance_in_words_ago.about_x_years",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 61,
+      "id": "7eea0229264a76a6354d0e49870e0dfd00c794061092726cb3920b88da51abe0",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.events.hierarchy.archive_subtitle",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 140,
+      "id": "ebdb80522112181f5e1365d7a46d465f4ef19c931cbc52a1a2e4b013b3bbf0f6",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "views.articles.series.inbetween.text",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 67,
+      "id": "5497ba69c4de8ab469e637bdecf977b71d6ddb246e5e74472a10bf5aa8055cad",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.events.hierarchy.sessions_count",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 15,
+      "id": "93e037307ef35365675857a782dc4f26e263b8a9b8b07b9e41ba3a68ba1ec51b",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "datetime.expired_ago.almost_x_years",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 64,
+      "id": "614d03cebcd843d682ab253b994ebf958b6abb992896ea37d7df0c22b4fd53a1",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.events.hierarchy.live_count",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 170,
+      "id": "d6873bffc4f9e90b8ec78cc0c130cb495c9ee3ecdf0e18cc3b15ff1cd57bfdd6",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "views.tags.sidebar.published",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 152,
+      "id": "be406af8a024c8d52e739d668e638a14b2188768d5d4799a19891ed95275fadc",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "views.events.hierarchy.live_count",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 84,
+      "id": "1a9d26952076358f6a955a9250a4be982ede57354b0b7ce0929b0e7e9feb44d5",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.tags.sidebar.published",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 139,
+      "id": "2e3ef2b4f7def236c58a4381b040c69ec9db648140c4e9bc97928953dfc7f82a",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "views.articles.reading_time",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 164,
+      "id": "5df9b35b63c3fbd356372509f1c25400ee04a4215998c8338fb3f1b033d36af9",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "views.sidebars.gems_to_give.count",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 34,
+      "id": "0d6926c791c5c4e280cfba8ccb28c68597e18d6678f5d361686c7ff5ea7bd119",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "datetime.expires_in.x_seconds",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 53,
+      "id": "8df413bf72700a7323ae4250573a21f0847153b47e0405f87db3ac03ba846444",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.badges.earned",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 17,
+      "id": "8a8989385786120acfdd9c77698a2b401380f82d7cc9d4e2b638d5cab616a343",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "datetime.expired_ago.less_than_x_seconds",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 161,
+      "id": "428d59ba206763a51f1f9970c7089fe3d993989c66862f86117f94d708dcab31",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "views.organizations.side.member.text",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 63,
+      "id": "a83563fc341b220bbbd669b6dfff0ae80b8f700dec2cc40894f6e3e8994336e8",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.events.hierarchy.full_schedule_cta",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 37,
+      "id": "7ae187bdfd2caeab127db736a50f314746072434b2edc118182e9d464981f74c",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "errors.messages.too_long",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 36,
+      "id": "924e5e17232e9478311fd4ef54b85ba997507c1d91c16c809762d0ea3153e7a9",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "errors.messages.not_saved",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 50,
+      "id": "518f3dff72163f273da9dc48d09971e5d09135f150e803522af50149415218f6",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.articles.reading_time",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 29,
+      "id": "3bdba2ed4b9c12e2e157c5246022166552dd206d7d317601fc616a199004d9c6",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "datetime.expires_in.less_than_x_seconds",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 60,
+      "id": "44e788a2ba9cfc7c2d8f3b338d817ad21d098e6b232f03a3f028b82d9179cbe7",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.events.duration.minutes",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 98,
+      "id": "b191753d93f3db20dd5bf163e59bd58396180d3a8817f4d297dc3e5a512a42fa",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "datetime.distance_in_words_ago.x_months",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 79,
+      "id": "3d5efa74ac60ce7afa0ba3d86d3d75a29040ef3a931dbeab6a5ffad44ae775d9",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.sidebars.gems_to_give.curator.count",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 163,
+      "id": "53985e584268f2288e905ed6d2dccc21ae8e83d83194093ab309fb78a8bac3c4",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "views.podcasts.form.errors",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 111,
+      "id": "f84ba7d3ac1d597940e5e31e3692cfbad3835fe72d058c12490515c1a4be6f24",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "datetime.expired_ago.x_seconds",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 122,
+      "id": "0a744481da81476d7836a686b972d6e5e492dcfb91508a9683e80a4e676d3e3a",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt",
+      "key": "datetime.expires_in.x_months",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 78,
+      "id": "11defb5d1eb20d246dea59ae04ce2af3c36ccd937d55b8f7ff36cef6c3748250",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.sidebars.gems_to_give.count",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 26,
+      "index": 80,
+      "id": "a4502fb19e1d6d410742850a25752c3dc444a22bae11fe3545b6060ffc4af6c5",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "views.subforems.published",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 352,
+      "id": "5c66f55ed5e6c42937331f3e7b9ac2e1af49f2fe92e79fa9dd20a0129980d802",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ca",
+      "key": "devise.failure.invalid",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "authentication_keys"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 94,
+      "id": "1c3123ccbdf1b74f512077755183be860c813c0f017b13ab0cf837f147f8a7c6",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "es",
+      "key": "javascripts.timeago.minutes",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 420,
+      "id": "cc8ba73bba9c53efd39faf3d768e38392a19539e6ffce895986869b500a87cd4",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "en_valspeak",
+      "key": "report.post_label",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "content"
+        ],
+        "extra": [
+          "title"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 162,
+      "id": "fd46b649a2f7f1675186b0afef00b59c40101640ea59bef4d698f9832e208bb7",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "he",
+      "key": "notifications.liked_post_deleted",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "two"
+        ],
+        "required": [
+          "one",
+          "two",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 230,
+      "id": "0072326f6de0261b5f280b68a0df9f6f8c34b443f59c07fd9e40893e912b09b2",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "nds",
+      "key": "javascripts.timeago.days",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 265,
+      "id": "e48b4b1e3e9c14f8eedb695ddfb96727ad517ca058a636f41e0220bd2ed05d37",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "sl",
+      "key": "javascripts.timeago.days",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one",
+          "two",
+          "few"
+        ],
+        "required": [
+          "one",
+          "two",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 701,
+      "id": "9fda58b2bbaf62248fa857916df2e103e4aa96dc395bf6fbaf1f7d7c7627275a",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pl",
+      "key": "notifier.report_email.body",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "reason"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 366,
+      "id": "0443d7b2f317f18960e626bafec30c6ab9a2d478f8efdc52b7339573aaa5ea2c",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "da",
+      "key": "errors.messages.not_saved",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 163,
+      "id": "e16afac3218e684c998f34628b03f70ab76822e0057140d4c9502d29011fec60",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "he",
+      "key": "notifications.mentioned",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "two"
+        ],
+        "required": [
+          "one",
+          "two",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 517,
+      "id": "ca27e9a3aa8b0a642e2f9dfc85603a52c6eda729cbdfd9ab9dd02853e1be19ff",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "he",
+      "key": "devise.failure.invalid",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "authentication_keys"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 73,
+      "id": "4b780e7b3a3a6c57b4fec4023cf7329cc1600723d1f1745108567af32f05b4fb",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "en_1337",
+      "key": "javascripts.timeago.minutes",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 47,
+      "id": "b9193dcb59db04c0fb6f2ba07f948178fb100580fb298ae0ce89f7832fb3fc09",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "br",
+      "key": "shared.aspect_dropdown.toggle",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "two",
+          "few"
+        ],
+        "required": [
+          "one",
+          "two",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 581,
+      "id": "a1ce436ee2af782a6da74bb0486d6b08537e599eb65f041550bf069ddf8b862f",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ka",
+      "key": "invitations.create.sent",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "emails"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 211,
+      "id": "37b80e11cab3db0cd32883c642ed5bd18c1753f682fc54c5d17ffd8fe087e98d",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "ka",
+      "key": "javascripts.timeago.minutes",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 660,
+      "id": "0eae9227e31806f6d50815a6cb699dfea5de269e6ebf14577f217c85259a2b95",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "nds",
+      "key": "invitations.create.rejected",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "emails"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 535,
+      "id": "f5c36dcce270e86ddecc0dbbc6abdd9781cba182ca17c3161b0fc10434205f68",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "hye",
+      "key": "report.unreviewed_reports",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 67,
+      "id": "08f906f316431f03584c3f3eeb50e4157844b1504495d4a302918a3e7fce3933",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "el",
+      "key": "javascripts.timeago.hours",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 271,
+      "id": "b5f67cd722473d867456e20a5689c4309361341f9e64e9bf7775cec14c9579e6",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "sr",
+      "key": "javascripts.timeago.hours",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one",
+          "few"
+        ],
+        "required": [
+          "one",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 619,
+      "id": "524f2e0dbe8eab4b56d08d855f729a8e5ce0b876b10cdb378de1960894d89803",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "mk",
+      "key": "posts.show.photos_by",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 326,
+      "id": "74be7607f089cf33cb95c849b5d267e41ec1f0a5e74f232dc9477239e6124558",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "br",
+      "key": "admins.user_search.you_currently",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 360,
+      "id": "67644d4b3c1fc2a052039842f4455883bf41eef6bad724b34d416cdde0bd8457",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "cy",
+      "key": "devise.failure.invalid",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "authentication_keys"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 310,
+      "id": "919a297d63597a57803de0c5fdc4bd4aba7a51d2ea4d530df9cf628d90a5a9dc",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "ar",
+      "key": "contacts.index.no_contacts_message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "community_spotlight"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 666,
+      "id": "d0e26cc8246a44c0eefaf15fefd6facf4138859919fa0615d3b2b33cf4e02714",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "nds",
+      "key": "shared.aspect_dropdown.toggle",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 178,
+      "id": "e82b431a96f74b9ad6e65a0d43c031302f377c38234889637253bc6e0788a48e",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "hu",
+      "key": "invitations.new.codes_left",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 749,
+      "id": "9b1edd784fb7a0762780e7beb2312acf75808f71423bb581ce7f80386978852f",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "tr",
+      "key": "aspects.no_contacts_message.try_adding_some_more_contacts",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "invite_link"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 682,
+      "id": "58270e4c8f794b668069e4e181eefaa3c8d915ebe4d86bf447c429cea357ec60",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "nn",
+      "key": "people.index.results_for",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "search_term"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 691,
+      "id": "ea8576b294898aa0528bc97ba4c7a2d7380e0c6e1128e9fc535023b9a0160666",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "oc",
+      "key": "tags.show.tagged_people",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 709,
+      "id": "c606b2cfcd1cdfa5605502ce668af4cedf9f55aebf273108cade899690eea951",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt-BR",
+      "key": "tags.show.tagged_people",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 431,
+      "id": "eeaa20d18793e76cc4806111c30ef0f2f7a075ce824ecef1ccfb90b98a4f98c8",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "es",
+      "key": "devise.failure.not_found_in_database",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "authentication_keys"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 404,
+      "id": "d396a8d0e2cc49f35085f0c9d907301a5df89bf7d747bd24ba99e69241095c9d",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "en_pirate",
+      "key": "notifier.invite.message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "name": "diaspora_id",
+        "expected": 1,
+        "actual": 2
+      }
+    },
+    {
+      "repo": 27,
+      "index": 33,
+      "id": "5ac7bb1716bb0082dd745e70e5212eda1ca8ce4fd6005f3b52042cac1b9899a8",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "br",
+      "key": "javascripts.timeago.years",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one",
+          "two",
+          "few"
+        ],
+        "required": [
+          "one",
+          "two",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 740,
+      "id": "dbff3f5fb437880b02bcf05aa09fb3f9315ae0eab3c45d211d086afd2519e62a",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sr",
+      "key": "invitations.create.rejected",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "emails"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 85,
+      "id": "b57c61c3c5fbd357fee1aaa5af9b47b1db3d62fa2ecf2b6178110e9ad37474f6",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "en_valspeak",
+      "key": "javascripts.timeago.years",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 462,
+      "id": "78284365f06c627266ec3ec8710dd7423c6e41acd18497fee97f9a4277bcc22b",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "es-MX",
+      "key": "notifier.invite.message",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "diaspora_id",
+          "diasporafoundation_url",
+          "user"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 75,
+      "id": "4bdb3a2a30836ccfe99097fbec016b4485fdbbd3b906e1a6d2de8d2dfac10c21",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "en_1337",
+      "key": "javascripts.timeago.years",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 321,
+      "id": "a65a671b5d14587cbe3e038d1894268b2c74a806ea0e9c2f6dd5ec7196979e58",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "bg",
+      "key": "invitations.create.sent",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "emails"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 27,
+      "index": 276,
+      "id": "b22285bf28e27cc577e5bbd9b8f09d3358e6277d2eb55baf23c1af27d591c2bb",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "tr",
+      "key": "admins.stats.posts",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 287,
+      "id": "07cc9afa04b84e9d42523c8d32d5e6deaefe5082809656865b5f180d1f55df56",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "tr",
+      "key": "javascripts.timeago.days",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 84,
+      "id": "ee7bd7ae5ce343ce773babdcfa84c3e961fa0b72a4963e032393e1a7865c882c",
+      "code": "missing_plural_category",
+      "severity": "error",
+      "locale": "en_valspeak",
+      "key": "javascripts.timeago.months",
+      "message": "missing_plural_category",
+      "details": {
+        "missing": [
+          "one"
+        ],
+        "required": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "repo": 27,
+      "index": 460,
+      "id": "11ff083263bb280927e17b9b4d78b42a0ad0fc795e24932dc96d159605a1b870",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "es-MX",
+      "key": "devise.failure.not_found_in_database",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "authentication_keys"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "repo": 28,
+      "index": 31,
+      "id": "09fb9d77c0340d3d505b7a073d044857e8602c2ca4c93f71cc24e409115f5061",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "he",
+      "key": "sha256:30a2eb579b8491cd61e45896b1b70317d0424b798ce2609b264a937ed0d6cefb",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "num"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 67,
+      "id": "82597ba68ac0d80a9a01f531cd6499bfad18e689583e8a54bea06f0657c70571",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "hu",
+      "key": "sha256:2c5aa2151d2e730811563e98c337424d5ac9814cf7f48c8347df215fe724d1c0",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "$pos_0_%-o"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 22,
+      "id": "663f7b28179c4232b2f0aafac990701ce9cee81571638bb8ac1f9410ac174c94",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "sha256:8cef6a9332568c4aa493ad15c73a6c503c6708fdf8b2637e196759964de7515b",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 32,
+      "id": "6504fc791e68b8ef44eb6ec3f1cb699bd6cb78e583c9cc7da42eb7a1dc82e964",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "he",
+      "key": "sha256:cb8b7446765d32434ce7711865da5801b1288f19db1881d38cddc7e521475f8c",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 15,
+      "id": "995773146f7795799f99a2b2fc5c0d8c209a6892e1c0189b264d9e3f8f87b371",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "sha256:da669f8917e0ab1e7203ed61df24b2513bf4078a8de99ed3c33a78450805aea1",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "num"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 20,
+      "id": "e01195d36ac01b2d9d590e1ccd105fb7434f98ba71d1d9c337d80b898d43c20a",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "sha256:ebdfebcb7449847f666fc5b7fb39074ef34d66dc4d80f5fb5f219694bbf118d8",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "num"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 29,
+      "id": "17e70eed47dc6c1e2fe373740071d4544416fba43c2f73536028e554aec8e2e3",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "gl",
+      "key": "sha256:a536092c62e816dd6f5a0671536638a31af49af8cde403b6f2857c580c8301df",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "amount"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 14,
+      "id": "d16dbbe5233d1df709c1b6ecb258d1eae211d861bc0e35fae243539d23608def",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "sha256:30a2eb579b8491cd61e45896b1b70317d0424b798ce2609b264a937ed0d6cefb",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "num"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 21,
+      "id": "e5f7006daa1620791e48412814b091fd4fb4df67239e64d11f14dea2f9e9955c",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "sha256:11b8bd03a56486e42c6642ce2d1067e6544eb070fb7f4f251359b04937a992d7",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "num"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 10,
+      "id": "b57ca092f31b43782b4ffca79282b13089e2ff5c41c0fdb261bdd3c088c304d7",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "da",
+      "key": "sha256:fd5c9b4b8d4a9988d74ebf6533b4e5ca20744539aca070c9a6db7cdc8e128f9a",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "num"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 170,
+      "id": "171d352a97ddd5f682d73dbb41b74459d949877f80a32ce5eda4cd94f1234268",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "nb-NO",
+      "key": "sha256:3a451cdded37da478341085d7bf8692ebfb3b5dc73f919b7c7235ba118596356",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "method"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 37,
+      "id": "000ac25f54634fac187d13c8889e48a1b03cfff0d8b868ae8167aeb5a21e4ab4",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "he",
+      "key": "sha256:6471325ae68619d1be0b1029573ab82485b8911c731c77168f97848225a496b6",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 189,
+      "id": "0ab88dea9b32c3a103ea29551f062572a951516f90030a35f1716f227392725c",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "sq",
+      "key": "sha256:48cc0a29277bd425fa238b5dccea311105427473d22539c47d48633ae4e71974",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [
+          "code"
+        ],
+        "extra": [
+          "kodi"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 173,
+      "id": "14ed49ff9c1be5b213359f044f18fb7c8b4f441649233ada95437ef5e4ceecc7",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt-BR",
+      "key": "sha256:30a2eb579b8491cd61e45896b1b70317d0424b798ce2609b264a937ed0d6cefb",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "num"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 68,
+      "id": "c15da464ca63be710e15cc80a8052ad54a6bdd36a7c1b945bde2f21669cf7627",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "hu",
+      "key": "sha256:7a65caf61ec00cb6b978c21624606c361db8e4fbd8ec44a85de0ee96f0d2dd14",
+      "message": "placeholder_mismatch",
+      "details": {
+        "missing": [],
+        "extra": [
+          "$pos_0_%-o"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 17,
+      "id": "32f75f554b931b2bd7b7c22931f789a31cbb8ec0039fa874e263870263deb731",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "fr",
+      "key": "sha256:abb21a811c51e26156de54b535f02546f7b1cb2d75669403c4e54e5f5eebf0f4",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "num"
+        ]
+      }
+    },
+    {
+      "repo": 28,
+      "index": 182,
+      "id": "afa2a3d13e19dcc1b0266c89f32c64dd3fb0d7c2d8d6858a7ee48c6b2ec326ea",
+      "code": "placeholder_mismatch",
+      "severity": "error",
+      "locale": "pt-BR",
+      "key": "sha256:6471325ae68619d1be0b1029573ab82485b8911c731c77168f97848225a496b6",
+      "message": "placeholder_mismatch",
+      "details": {
+        "variant": "one",
+        "missing": [
+          "count"
+        ]
+      }
+    }
+  ]
+}
