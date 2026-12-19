@@ -30,6 +30,20 @@ function run(rootDir,c,id,r,tracked) {
   const skipped=result.coverage.skippedFiles.map(s=>s.file);
   Object.assign(r,{root:result.outcome,keys:result.totalSourceKeys,errors:result.errorCount,
     skipped:skipped.length,systems:initial.systems});
+  // Confirm each real price bug independently. An unrelated FAIL cannot satisfy this.
+  if (c.repo === 'linkwarden/linkwarden') {
+    r.confirmedPriceBugs = [];
+    for (const [locale, typo] of [['es','annualPrice'], ['uk','monthly Price']]) {
+      const key = 'total_monthly_desc';
+      const file = 'apps/web/public/locales/' + locale + '/common.json';
+      assert.ok(JSON.parse(fs.readFileSync(path.join(rootDir, file), 'utf8'))[key].includes('{{'+typo+'}}'));
+      const report = api.runCheck({rootDir, scope:'translations', gate:'broken', locale, code:'placeholder_mismatch'});
+      assert.equal(report.outcome, 'FAIL');
+      assert.ok(report.issues.items.some(issue => issue.locale === locale && issue.key === key &&
+        issue.severity === 'error' && issue.details?.missing?.includes('monthlyPrice')), file + ':91');
+      r.confirmedPriceBugs.push(file + ':91');
+    }
+  }
   if(c.unsupported) return assert.equal(result.outcome,'INCONCLUSIVE');
   const expected=c.expected ?? 'packages/i18n/src/locales/de.i18n.json';
   let key=c.key || '500';
