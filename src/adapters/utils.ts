@@ -316,12 +316,12 @@ export function discoverJsonLocaleFiles(
           localeFiles[canon].push(path.join(abs, entry.name));
         }
       } else if (entry.isDirectory()) {
-        if (localePattern.test(entry.name) || entry.name === "en-x-pseudo" || entry.name === "pseudo") {
+        if (entry.name === "zhtw" || localePattern.test(entry.name) || entry.name === "en-x-pseudo" || entry.name === "pseudo") {
           const childDir = path.join(abs, entry.name);
           if (!isRealPathWithinRoot(rootDir, childDir)) continue;
           const nested = walkFiles(rootDir, [childDir], [], new Set([".json"]));
           if (nested.length > 0) {
-            const canon = entry.name === "en-x-pseudo" || entry.name === "pseudo" ? entry.name : canonicalizeLocaleTag(entry.name);
+            const canon = entry.name === "zhtw" ? "zh-TW" : entry.name === "en-x-pseudo" || entry.name === "pseudo" ? entry.name : canonicalizeLocaleTag(entry.name);
             localeFiles[canon] = [...(localeFiles[canon] ?? []), ...nested];
           }
         }
