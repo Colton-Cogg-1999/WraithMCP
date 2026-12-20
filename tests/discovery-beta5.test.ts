@@ -1,0 +1,28 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { expect, it } from "vitest";
+import { scanProject } from "../src/index.js";
+
+function scan(files: Record<string, string>, framework = "vue") {
+  const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), "wraith-discovery-"));
+  try {
+    fs.writeFileSync(path.join(rootDir, "package.json"), JSON.stringify({ dependencies: { [framework]: "*" } }));
+    for (const [file, source] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(rootDir, file)), { recursive: true });
+      fs.writeFileSync(path.join(rootDir, file), source);
+    }
+    return scanProject({ rootDir, saveUsage: false }).hardcodedStrings.items.map(item => item.text);
+  } finally {
+    fs.rmSync(rootDir, { recursive: true, force: true });
+  }
+}
+
+it("finds Vue field help and static option labels without treating values as labels", () => {
+  const text = scan({ "src/Form.vue": `<template>
+    <FormField help="Use your work address" :options="{ post: 'By mail', other: current }" />
+    <Select :options="[{ label: 'Home delivery', value: 'Internal code' }]" />
+    <Widget :settings="{ other: 'Configuration only' }" />
+  </template>` });
+  expect(text.sort()).toEqual(["By mail", "Home delivery", "Use your work address"]);
+});
