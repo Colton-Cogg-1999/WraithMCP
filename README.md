@@ -2,7 +2,7 @@
 
 **Localize your website with your coding agent, from the command line.**
 
-![One minute with Claude Code and Wraith, from English to German](https://raw.githubusercontent.com/Colton-Cogg-1999/WraithMCP/v0.1.0-beta.4/assets/wraith-demo.gif)
+![One minute with Claude Code and Wraith, from English to German](https://raw.githubusercontent.com/Colton-Cogg-1999/WraithMCP/v0.1.0-beta.5/assets/wraith-demo.gif)
 
 *Edited for time. This English-only React sample already has a six-key English catalog. The demo tests a broken write before Claude Code translates the page.*
 
@@ -18,11 +18,9 @@ After [setup](#quickstart), try this prompt.
 
 [Vue RealWorld](https://github.com/gothinkster/vue-realworld-example-app/tree/d461064469586211b0d9c87457e47093e8e6116e) registration page from our audit. [MIT license](assets/vue-LICENSE.txt).
 
-> **[Wraith 0.1.0-beta.4](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.4)** is available on GitHub Releases. Tested on Linux. [Verify the downloads](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.4/SHA256SUMS). See [known gaps](docs/KNOWN_GAPS.md).
+> **[Wraith 0.1.0-beta.5](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.5)** is available on GitHub Releases. Tested on Linux. [Verify the downloads](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.5/SHA256SUMS). See [known gaps](docs/KNOWN_GAPS.md).
 
 ## What Wraith blocks vs. warns about
-
-This table describes the published beta.4 release. On the [development branch](eval/precision/RENDER_LOOP.md), `wraith leftovers` checks local pages for visible text outside the pseudo catalog. Omitted plural counts warn by default and block under `--strict-rules`.
 
 | Default result | Examples |
 |---|---|
@@ -40,12 +38,10 @@ Wraith **doesn't judge whether a translation is fluent or correct in meaning**. 
 
 ### Install
 
-Requires Node.js 20+. The planned npm command is `npm install -g wraith-mcp`. Use the GitHub download below until this repository confirms npm publication.
-
-To pin beta.4 directly from GitHub, run this command.
+Requires Node.js 20+. Install beta.5 from GitHub Releases.
 
 ```sh
-npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.4/wraith-mcp-0.1.0-beta.4.tgz
+npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.5/wraith-mcp-0.1.0-beta.5.tgz
 ```
 
 Run `wraith --version` to confirm the installed version.
@@ -73,7 +69,7 @@ Then ask your agent to try a small batch.
 ### See a failure first
 
 ```sh
-git clone --depth 1 --branch v0.1.0-beta.4 https://github.com/Colton-Cogg-1999/WraithMCP.git
+git clone --depth 1 --branch v0.1.0-beta.5 https://github.com/Colton-Cogg-1999/WraithMCP.git
 cd WraithMCP/examples/quickstart
 wraith init --targets de --no-agent-rule
 wraith check      # placeholder_mismatch, exit 1
@@ -83,13 +79,23 @@ Change `Hallo!` to `Hallo {name}!` in `messages/de.json` and run `wraith check` 
 
 From the built source checkout, run `npm run demo` for the checkout regression and simulated Crowdin review.
 
+### Find text left on the page
+
+Run `wraith pseudo --locale en-x-pseudo` in a test checkout and load that generated catalog in your app. With Playwright and Chromium installed, start your app and run the following command with your port, routes and language query parameter.
+
+```sh
+wraith leftovers --url http://localhost:3000 --routes /,/signup --locale-param lang
+```
+
+Review screenshots and source hints under `.wraith/leftovers/` and in the command output. Names and dates may be intentional. Include the test locale in the test checkout’s targets or remove test wiring before checking the deliverable. [Four-site results and limits](eval/precision/RENDER_LOOP.md).
+
 ## Connect your agent
 
 | Client | Setup |
 |---|---|
 | Claude Code | `wraith init --mcp-config`, then restart and approve the server |
 | Codex | `codex mcp add wraith -- wraith mcp` |
-| MCPB-capable clients | Install the [MCPB bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.4/wraith-mcp-0.1.0-beta.4.mcpb) and choose the app directory |
+| MCPB-capable clients | Install the [MCPB bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.5/wraith-mcp-0.1.0-beta.5.mcpb) and choose the app directory |
 | Other clients using `mcpServers` | `{ "mcpServers": { "wraith": { "command": "wraith", "args": ["--cwd", "/path/to/app", "mcp"] } } }` |
 
 The server exposes 12 tools.
@@ -106,7 +112,7 @@ Agent playbooks in [`skills/`](skills/) include `i18n-prep`, `localize-pr`, `qe-
 - uses: actions/checkout@v4
 - uses: actions/setup-node@v4
   with: { node-version: 20 }
-- uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.4
+- uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.5
 ```
 
 Add these steps to a pull request job to run `extract` and `check`. Grant the job `pull-requests: write` to post the report as a sticky comment. The gate makes no model calls and needs no custom secrets. With the answer job enabled, reply to open questions by commenting `/wraith answer Q1 <answer>`. See [GitHub CI](docs/GITHUB_CI.md) for the answer job and an optional agent-driven `/localize` workflow.

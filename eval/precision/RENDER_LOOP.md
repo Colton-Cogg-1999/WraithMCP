@@ -1,6 +1,6 @@
 # Rendered localization review
 
-The experimental branch parks the three discovery changes from the [earlier replay](BETA5.md). It keeps the Polygo attribution and reports numeric omissions as warnings on normal checks. Strict rules enforce both the count rule and prior CLDR checks. Required categories and ordinary placeholder names still block. Write validation is independent and can refuse an unsafe count omission.
+Beta.5 sets aside the three discovery changes from the [earlier replay](BETA5.md). It keeps the Polygo attribution and reports numeric omissions as warnings on normal checks. Strict rules enforce both the count rule and prior CLDR checks. Required categories and ordinary placeholder names still block. Write validation is independent and can refuse an unsafe count omission.
 
 ## Reproduce a review
 
@@ -17,7 +17,7 @@ The browser scrolls each local page and captures a 1280-pixel-wide screenshot un
 
 ## Four-site experiment
 
-Claude Code used the installed beta.4 MCP server to wire and translate the requested pages into German, with an English source catalog and a test locale switch. A second pass used the new development CLI's report. No review edits were needed on the page with no candidates. The same app was rendered before and after review. This is a paired follow-up, not a randomized trial.
+Claude Code used the installed beta.4 MCP server to wire and translate the requested pages into German, with an English source catalog and a test locale switch. A second pass used the new development CLI's report. Pages with no candidates needed no review edits. The same app was rendered before and after review. This is a paired follow-up, not a randomized trial.
 
 | App | Routes | German text items | Exact English matches before / after | Unmarked occurrences |
 |---|---|---:|---:|---:|

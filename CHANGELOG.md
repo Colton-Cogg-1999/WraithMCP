@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-beta.5 (2026-12-20)
+
+- **Find text left on the page.** Run `wraith leftovers` against a local site using Wraith’s pseudo-locale. Playwright captures each page and reports unmarked text with likely source locations. The check found all 4 of 4 deliberately missed translations in separate controls. On seven real pages the second review made no further changes. Names, dates and other intentional text can be flagged.
+- **Quieter plural checks.** A missing plural number is a warning by default. Use `--strict-rules` to enforce the [Polygo count rule](https://github.com/Na5co/polygo/blob/f8726ab5184b49a01048a43a6337c56c442913b2/src/check/plurals.rs) alongside the existing locale checks. Adapted under MIT, copyright 2026 Atanas Angelov. Ordinary missing placeholders and required plural forms still block.
+
 ## 0.1.0-beta.4 (2026-12-20)
 
 - **Fixed a false PASS.** Beta.3 could report PASS after scanning source code even when the configured catalog directory was missing or empty and zero translation keys loaded. Wraith now reports INCONCLUSIVE (exit 2) and names the path to check.

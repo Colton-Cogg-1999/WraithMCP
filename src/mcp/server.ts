@@ -91,7 +91,7 @@ export function createWraithMcpServer(options: McpServerOptions = {}): McpServer
   const server = new McpServer(
     {
       name: "wraith",
-      version: "0.1.0-beta.4",
+      version: "0.1.0-beta.5",
     },
     {
       instructions: MCP_SERVER_INSTRUCTIONS,

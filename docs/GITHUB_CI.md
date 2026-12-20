@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.4
+      - uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.5
   answer:
     if: >-
       github.event_name == 'issue_comment' &&
@@ -44,7 +44,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.4
+      - uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.5
         with: { command: answer }
 ```
 
@@ -64,7 +64,7 @@ Workflow template: [`examples/workflows/wraith.yml`](../examples/workflows/wrait
 
 ## Setup
 
-1. Add Wraith as a dev dependency (`npm i -D https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.4/wraith-mcp-0.1.0-beta.4.tgz`) so `npx wraith` resolves, and commit `.wraith/config.json` with `layout.routes` and `layout.localeUrlPattern`.
+1. Add Wraith as a dev dependency (`npm i -D https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.5/wraith-mcp-0.1.0-beta.5.tgz`) so `npx wraith` resolves, and commit `.wraith/config.json` with `layout.routes` and `layout.localeUrlPattern`.
 2. Add `playwright` as a dev dependency (visual-qa uses the optional peer).
 3. Copy [`examples/workflows/wraith.yml`](../examples/workflows/wraith.yml) into `.github/workflows/wraith.yml` in your app repo (or into a shared workflows repo to call via `workflow_call`), and adjust `PREVIEW_BUILD` / `PREVIEW_START` / `PREVIEW_URL` (defaults: `npm run build`, `npm run start`, `http://localhost:3000`):
 
