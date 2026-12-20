@@ -327,6 +327,7 @@ export type CheckIssueCode =
   | "assumption_overridden"
   | "hardcoded_formatting"
   | "directional_asset"
+  | "git_stale"
   | "stale_source"
   | "context_changed"
   | "missing_baseline"

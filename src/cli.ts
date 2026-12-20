@@ -211,6 +211,7 @@ export function createCli(): Command {
     .option("-l, --locale <locale>", "Filter by target locale")
     .option("--severity <level>", "Filter by severity (error|warning|info)")
     .option("--code <code>", "Filter by check issue code")
+    .option("--experimental-stale", "Review translations older than meaningful source changes in Git", false)
     .option("--new-only", "Only report problems introduced after init", false)
     .option("--strict-rules", "Fail on advisory structural rules", false)
     .option("--strict", "Fail on advisory structural rules and unfinished translations", false)
@@ -221,6 +222,7 @@ export function createCli(): Command {
     .action((opts) => {
       const rootDir = program.opts().cwd;
       const res = runCheck({
+        experimentalStale: opts.experimentalStale,
         newOnly: opts.newOnly,
         strictRules: opts.strictRules,
         gate: opts.strict ? "strict" : undefined,

@@ -1,4 +1,4 @@
-import { explainErrors } from "./git-history.js";
+import { catalogHistory } from "./git-history.js";
 // Plural count comparisons adapted from Polygo src/check/plurals.rs.
 // Copyright (c) 2026 Atanas Angelov. MIT license, see THIRD_PARTY_NOTICES.md.
 import { contentWarnings } from "./content-warnings.js";
@@ -30,12 +30,13 @@ import {
 
 const unfinished = new Set<CheckIssueCode>(["missing_key", "untranslated", "fuzzy_translation", "stale_source", "missing_document_translation"]);
 const strictRuleCodes = new Set<CheckIssueCode>([
-  "hardcoded_string", "mojibake", "double_escaped",
+  "git_stale", "hardcoded_string", "mojibake", "double_escaped",
   "placeholder_mismatch", "icu_syntax_error", "missing_plural_category", "plural_structure_mismatch",
   "inline_tag_mismatch", "locale_parse_error", "source_parse_error", "extra_plural_category",
 ]);
 
 export interface CheckOptions {
+  experimentalStale?: boolean;
   newOnly?: boolean;
   strictRules?: boolean;
   /** Defaults to the same broken-text gate used by the CLI and MCP. */
@@ -256,6 +257,7 @@ function checkProject(options: CheckOptions, steps: HistoryStep[], parent?: Wrai
     const result = checkProject({
       rootDir: path.join(store.rootDir, app), scope: options.scope, skipScan: options.skipScan,
       strictRules: options.strictRules || options.gate === "strict",
+      experimentalStale: options.experimentalStale,
     }, steps, config, loaded);
     const prefix = (file: string) => path.posix.join(app, file);
     for (const issue of result.issues.items) {
@@ -959,8 +961,11 @@ function checkProject(options: CheckOptions, steps: HistoryStep[], parent?: Wrai
         }
       }
     }
-    const candidates = issues.slice(start);
-    steps.push(page => explainErrors(store.rootDir, adapter.format, config.sourceLocale, catalogs,
+    if (options.experimentalStale) {
+      catalogHistory(store.rootDir, adapter.format, config.sourceLocale, catalogs, issues, { reasons: inconclusiveReasons });
+    }
+    const candidates = issues.slice(start).filter(i => i.code !== "git_stale");
+    steps.push(page => catalogHistory(store.rootDir, adapter.format, config.sourceLocale, catalogs,
       candidates.filter(issue => page.has(issue))));
   }
 

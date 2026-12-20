@@ -20,8 +20,16 @@ type Tracked = {
 type Delta = { before: string; after: string; from: string; to: string };
 type Revision = { stamp: Stamp; files: Delta[] };
 
-function fingerprint(entry: LocaleEntry) {
-  return JSON.stringify([entry.value, Object.entries(entry.plurals ?? {}).sort()]);
+function fingerprint(entry: LocaleEntry, cosmetic = false) {
+  // Normalize decoded values only. Retain variant names and ignore file layout,
+  // even in a bulk rewrite that also contains a genuine wording change.
+  const text = (v: string) => (cosmetic ? v.toLowerCase().replace(/[\p{P}\s]/gu, "") : v);
+  return JSON.stringify([
+    text(entry.value),
+    Object.entries(entry.plurals ?? {})
+      .sort()
+      .map(([k, v]) => [k, text(v)]),
+  ]);
 }
 
 // Raw records are NUL-separated, including both paths of a rename. First-parent
@@ -45,26 +53,31 @@ function revisions(raw: string): Revision[] {
   return log;
 }
 
-export function explainErrors(
+export function catalogHistory(
   root: string,
   format: FormatAdapter,
   source: string,
   catalogs: Map<string, LoadedLocaleCatalog>,
   issues: CheckIssue[],
-  reasons: string[] = [],
+  experiment?: { reasons: string[] },
 ) {
-  const byKey = new Map<string, Map<string,CheckIssue[]>>();
-  for (const issue of issues) {
-    if (issue.severity!=="error" || !issue.key || !issue.locale) continue;
-    if (!byKey.has(issue.key)) byKey.set(issue.key,new Map());
-    const locales=byKey.get(issue.key)!;
-    if (!locales.has(issue.locale)) locales.set(issue.locale,[]);
-    locales.get(issue.locale)!.push(issue);
-  }
-  if (!byKey.size) return;
+  const reasons = experiment?.reasons ?? [];
+  const byKey = new Map<string, Map<string, CheckIssue[]>>();
+  if (!experiment)
+    for (const issue of issues) {
+      if (issue.severity !== "error" || !issue.key || !issue.locale) continue;
+      if (!byKey.has(issue.key)) byKey.set(issue.key, new Map());
+      const locales = byKey.get(issue.key)!;
+      if (!locales.has(issue.locale)) locales.set(issue.locale, []);
+      locales.get(issue.locale)!.push(issue);
+    }
+  if (!experiment && !byKey.size) return;
   let cwd = root;
   while (!fs.existsSync(path.join(cwd, ".git"))) {
-    if (path.dirname(cwd) === cwd) return;
+    if (path.dirname(cwd) === cwd) {
+      reasons.push("Experimental stale detection requires a Git checkout.");
+      return;
+    }
     cwd = path.dirname(cwd);
   }
   const git = (args: string[], input?: string) =>
@@ -83,13 +96,16 @@ export function explainErrors(
       );
       return;
     }
-    if (!git(["rev-list", "-1", "--all"]).length) return;
+    if (!git(["rev-list", "-1", "--all"]).length) {
+      reasons.push("Experimental stale detection needs committed catalog history.");
+      return;
+    }
     const active = new Map<string, Tracked[]>();
     const sources = new Map<string, Tracked>();
     const targets: Tracked[] = [];
     for (const [locale, catalog] of catalogs) {
       for (const [key, entry] of catalog.entries) {
-        if (!byKey.has(key) || (locale!==source && !byKey.get(key)?.has(locale))) continue;
+        if (!experiment && (!byKey.has(key) || (locale !== source && !byKey.get(key)?.has(locale)))) continue;
         if (!entry.file || catalog.ambiguous?.has(key)) continue;
         if (locale !== source && (!sources.has(key) || (!entry.value.trim() && !entry.plurals))) continue;
         const file = path.relative(cwd, entry.file).split(path.sep).join("/");
@@ -98,7 +114,7 @@ export function explainErrors(
           local: catalog.localKeys?.get(key) ?? key,
           locale,
           file,
-          value: fingerprint(entry),
+          value: fingerprint(entry, !!experiment && locale === source),
         };
         if (locale === source) sources.set(key, item);
         else targets.push(item);
@@ -182,7 +198,7 @@ export function explainErrors(
             if (!item.seen) {
               const head = entries(f.after, f.to, locale)?.get(local);
               // An uncommitted edit is not attributable to an earlier commit.
-              if (!head || fingerprint(head) !== value) continue;
+              if (!head || fingerprint(head, !!experiment && locale === source) !== value) continue;
               item.seen = true;
             }
             let prev = entries(f.before, f.from, locale)?.get(local);
@@ -205,7 +221,7 @@ export function explainErrors(
                 prev = entries(moves[0].before, from, locale)?.get(local);
               }
             }
-            if (!prev || fingerprint(prev) !== value) item.stamp = stamp;
+            if (!prev || fingerprint(prev, !!experiment && locale === source) !== value) item.stamp = stamp;
             else {
               if (!pending.has(from)) pending.set(from, []);
               pending.get(from)!.push(item);
@@ -221,12 +237,23 @@ export function explainErrors(
         tgt = item.stamp;
       if (!src || !tgt) continue;
       const history = {
-        source: {commit:src.commit,date:src.date},
-        translation: {commit:tgt.commit,date:tgt.date}
+        source: { commit: src.commit, date: src.date },
+        translation: { commit: tgt.commit, date: tgt.date },
       };
-      const cause = `source changed in ${src.commit.slice(0,12)} on ${src.date.slice(0,10)}; translation last updated ${tgt.date.slice(0,10)} in ${tgt.commit.slice(0,12)}`;
+      const cause = `source changed in ${src.commit.slice(0, 12)} on ${src.date.slice(0, 10)}; translation last updated ${tgt.date.slice(0, 10)} in ${tgt.commit.slice(0, 12)}`;
+      if (experiment && src.order < tgt.order) {
+        issues.push({
+          code: "git_stale",
+          severity: "warning",
+          key: item.key,
+          locale: item.locale,
+          file: path.relative(root, path.join(cwd, item.file)),
+          message: `[${item.locale}] ${item.key}: ${cause}. Review the translation.`,
+          details: history,
+        });
+      }
       for (const issue of byKey.get(item.key)?.get(item.locale) ?? []) {
-        issue.details = {...issue.details, history};
+        issue.details = { ...issue.details, history };
         issue.message += " " + cause + ".";
       }
     }
