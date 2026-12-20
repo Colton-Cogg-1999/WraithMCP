@@ -243,7 +243,6 @@ export function scanJsTsFile(
     onCall?: (call: NodePath<t.CallExpression>) => void;
     lineOffset?: number;
     cssRulesByClass?: Map<string, CssLayoutRuleInfo[]>;
-    svelteConfig?: boolean;
     templateModels?: ReadonlyMap<string, "message" | "label">;
   }
 ): {
@@ -343,15 +342,6 @@ export function scanJsTsFile(
       const init = p.node.init;
       if (!init) return;
 
-      if (options?.svelteConfig && p.parentPath.parentPath?.isExportNamedDeclaration() &&
-          t.isIdentifier(p.node.id) && ["siteTitle", "siteDescription", "siteAuthor"].includes(p.node.id.name) &&
-          t.isStringLiteral(init) && isLikelyUserFacingText(init.value)) {
-        hardcodedStrings.push({
-          file: relFile, line: (init.loc?.start.line ?? 1) + lineOffset,
-          column: init.loc?.start.column ?? 0, text: normalizeWhitespace(init.value),
-          kind: "attribute", attribute: p.node.id.name, snippet: getSnippet(init.loc?.start.line ?? 1),
-        });
-      }
       // const [err, setErr] = useState(...) or React.useState(...)
       if (t.isArrayPattern(p.node.id) && p.node.id.elements.length >= 2 && t.isCallExpression(init)) {
         const isUseState =
@@ -815,17 +805,9 @@ export function scanJsTsFile(
       const rendered = !p.node.computed && array?.isArrayExpression() && renderedFields.get(array.node)?.has(name);
       if (!rendered && !isUserFacingPropName(name) && name !== "message") return;
       // Navigation model labels and toast actions are also rendered outside JSX.
-      const menuItem = name === "label" && array?.isArrayExpression() && (
-        (array.parentPath.isObjectProperty() && t.isIdentifier(array.parentPath.node.key, { name: "menu" })) ||
-        (p.parentPath.isObjectExpression() && p.parentPath.node.properties.some(prop =>
-          t.isObjectProperty(prop) && !prop.computed && (
-            (t.isIdentifier(prop.key, { name: "menu" }) && t.isArrayExpression(prop.value)) ||
-            (t.isIdentifier(prop.key, { name: "isLogout" }) && t.isBooleanLiteral(prop.value, { value: true }))
-          )))
-      );
-      const link = (name === "label" || (options?.svelteConfig && name === "title")) && p.parentPath.isObjectExpression() &&
+      const link = name === "label" && p.parentPath.isObjectExpression() &&
         p.parentPath.node.properties.some(prop => t.isObjectProperty(prop) &&
-          t.isIdentifier(prop.key) && (["href", "to"].includes(prop.key.name) || (options?.svelteConfig && prop.key.name === "route")));
+          t.isIdentifier(prop.key) && ["href", "to"].includes(prop.key.name));
       let parent = p.parentPath.parentPath;
       while (parent?.isArrayExpression() || parent?.isObjectProperty() || parent?.isObjectExpression()) parent = parent.parentPath;
       const toast = parent?.isCallExpression() && t.isMemberExpression(parent.node.callee) &&
@@ -833,7 +815,7 @@ export function scanJsTsFile(
         t.isIdentifier(parent.node.callee.property, { name: "add" });
       const bound = parent?.isVariableDeclarator() && t.isIdentifier(parent.node.id) &&
         options?.templateModels?.get(parent.node.id.name) === name;
-      if (!rendered && !bound && !menuItem && !link && !toast && !(parent?.isJSXExpressionContainer() && parent.parentPath.isJSXAttribute())) return;
+      if (!rendered && !bound && !link && !toast && !(parent?.isJSXExpressionContainer() && parent.parentPath.isJSXAttribute())) return;
       hardcodedStrings.push({
         file: relFile, line: (value.loc?.start.line ?? 1) + lineOffset,
         column: value.loc?.start.column ?? 0, text: normalizeWhitespace(value.value),

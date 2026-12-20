@@ -1,5 +1,3 @@
-import { parseExpression } from "@babel/parser";
-import * as t from "@babel/types";
 import { countCall, type CountCall } from "./vue-count.js";
 import { renderedLiterals } from "./template-literals.js";
 import { scanHtml } from "./html.js";
@@ -40,26 +38,9 @@ interface VueAstNode {
   props?: VueAstNode[];
   name?: string;
   value?: { content?: string };
-  exp?: { content?: string; loc?: { start: { line: number; column: number } } };
+  exp?: { content?: string };
   arg?: { content?: string };
   loc?: { start: { line: number; column: number } };
-}
-
-function optionLabels(source: string): t.StringLiteral[] {
-  let expr: t.Expression;
-  try { expr = parseExpression(source); } catch { return []; }
-  const labels: t.StringLiteral[] = [];
-  const map = t.isObjectExpression(expr);
-  for (const item of t.isArrayExpression(expr) ? expr.elements : [expr]) {
-    if (!t.isObjectExpression(item)) continue;
-    for (const prop of item.properties) {
-      if (!t.isObjectProperty(prop) || prop.computed || !t.isStringLiteral(prop.value)) continue;
-      if (map || t.isIdentifier(prop.key, { name: "label" }) || t.isStringLiteral(prop.key, { value: "label" })) {
-        labels.push(prop.value);
-      }
-    }
-  }
-  return labels;
 }
 
 function walkVueTemplate(
@@ -167,7 +148,7 @@ function walkVueTemplate(
               snippet: (lines[pLine - 1] ?? "").trim().slice(0, 120),
             });
           }
-        } else if ((USER_FACING_ATTRIBUTES.has(prop.name) || prop.name === "help") && isLikelyUserFacingText(prop.value.content)) {
+        } else if (USER_FACING_ATTRIBUTES.has(prop.name) && isLikelyUserFacingText(prop.value.content)) {
           out.hardcoded.push({
             file: relFile,
             line: pLine,
@@ -183,19 +164,6 @@ function walkVueTemplate(
       // Directive === 7 (e.g. :placeholder="$t('search')", v-t="'save'")
       if (prop.type === 7 && prop.exp?.content) {
         const expText = prop.exp.content.trim();
-        if (prop.name === "bind" && prop.arg?.content === "options") {
-          for (const label of optionLabels(prop.exp.content)) {
-            if (!label.loc || !isLikelyUserFacingText(label.value)) continue;
-            const start = prop.exp.loc?.start ?? prop.loc?.start;
-            const row = (start?.line ?? line) + label.loc.start.line - 1;
-            out.hardcoded.push({
-              file: relFile, line: row,
-              column: label.loc.start.column + (label.loc.start.line === 1 ? start?.column ?? 1 : 1),
-              text: normalizeWhitespace(label.value), kind: "attribute", attribute: "options",
-              component: componentName, snippet: (lines[row - 1] ?? "").trim().slice(0, 120),
-            });
-          }
-        }
         if (prop.name === "bind" && /^[a-zA-Z_$][\w$]*$/.test(expText)) {
           const binding = prop.arg?.content;
           if (binding === "rules") out.templateModels.set(expText, "message");
