@@ -89,7 +89,7 @@ export const ConfigSchema = z.object({
   review: ReviewModeSchema.default("auto"),
   framework: FrameworkNameSchema.default("auto"),
   i18nLibrary: z.string().optional(),
-  paths: ConfigPathsSchema.default({}),
+  paths: ConfigPathsSchema.prefault({}),
   layout: LayoutConfigSchema.optional(),
   /** Declared Character Limits: key or glob pattern ("checkout.*") → max characters. Binding: exceeding fails check. */
   charLimits: z.record(z.string(), z.number().int().positive()).optional(),
