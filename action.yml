@@ -1,5 +1,5 @@
-name: Wraith localization
-description: Localization gate for pull requests (extract + check, no model calls) with the Wraith report as a sticky PR comment, and `/wraith answer Q1 …` replies from PR comments.
+name: Wraith Localization Check
+description: Check placeholders, tags and plurals on pull requests and update one report comment.
 author: Colton Coggins
 branding:
   icon: globe
@@ -17,7 +17,16 @@ inputs:
     default: "source"
   fail-on-unextracted:
     description: Fail the gate while hardcoded strings or concatenations remain in source
-    default: "true"
+    default: "false"
+  new-only:
+    description: Only report issues absent from the initial Wraith check baseline
+    default: "false"
+  strict-rules:
+    description: Fail on advisory rules including hardcoded text
+    default: "false"
+  strict:
+    description: Fail on advisory rules and unfinished translations
+    default: "false"
   comment:
     description: Post or update a sticky PR comment with the report
     default: "true"
@@ -64,6 +73,9 @@ runs:
       working-directory: ${{ inputs.working-directory }}
       env:
         FAIL_ON_UNEXTRACTED: ${{ inputs.fail-on-unextracted }}
+        NEW_ONLY: ${{ inputs.new-only }}
+        STRICT_RULES: ${{ inputs.strict-rules }}
+        STRICT: ${{ inputs.strict }}
       run: |
         set +e
         w() { node "$WRAITH_BIN" "$@"; }
@@ -71,7 +83,11 @@ runs:
         out="$RUNNER_TEMP/wraith"
         if [ "$FAIL_ON_UNEXTRACTED" = "true" ]; then w extract --fail-on-unextracted > "$out/extract.txt" 2>&1; else w extract > "$out/extract.txt" 2>&1; fi
         echo "extract=$?" >> "$GITHUB_OUTPUT"
-        w check > "$out/check.txt" 2>&1
+        args=()
+        if [ "$NEW_ONLY" = "true" ]; then args+=(--new-only); fi
+        if [ "$STRICT_RULES" = "true" ]; then args+=(--strict-rules); fi
+        if [ "$STRICT" = "true" ]; then args+=(--strict); fi
+        w check "${args[@]}" > "$out/check.txt" 2>&1
         code=$?
         echo "check_code=$code" >> "$GITHUB_OUTPUT"
         case $code in 0) echo "check=PASS";; 2) echo "check=INCONCLUSIVE";; *) echo "check=FAIL";; esac >> "$GITHUB_OUTPUT"
