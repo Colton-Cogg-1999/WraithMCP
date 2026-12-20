@@ -1,3 +1,4 @@
+import { explainErrors } from "./git-history.js";
 // Plural count comparisons adapted from Polygo src/check/plurals.rs.
 // Copyright (c) 2026 Atanas Angelov. MIT license, see THIRD_PARTY_NOTICES.md.
 import { contentWarnings } from "./content-warnings.js";
@@ -180,14 +181,21 @@ export function captureBaseline(rootDir: string) {
 }
 
 export function runCheck(options: CheckOptions): CheckSummary {
-  return checkProject(options);
+  // Decorate only returned errors, after baseline matching, workspace policy
+  // and pagination. History is never part of diagnostic identity.
+  const steps: HistoryStep[] = [];
+  const result = checkProject(options,steps);
+  const page = new Set(result.issues.items);
+  for (const step of steps) step(page);
+  return result;
 }
 
 function addCounts(into: Record<string, number>, from: Record<string, number>) {
   for (const [key, n] of Object.entries(from)) into[key] = (into[key] ?? 0) + n;
 }
 
-function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new Set<string>()): CheckSummary {
+type HistoryStep = (page:Set<CheckIssue>)=>void;
+function checkProject(options: CheckOptions, steps: HistoryStep[], parent?: WraithConfig, loaded = new Set<string>()): CheckSummary {
   const store = new WraithStore(options.rootDir);
   const config = store.readConfig();
   const initialized = store.exists();
@@ -248,10 +256,12 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
     const result = checkProject({
       rootDir: path.join(store.rootDir, app), scope: options.scope, skipScan: options.skipScan,
       strictRules: options.strictRules || options.gate === "strict",
-    }, config, loaded);
+    }, steps, config, loaded);
     const prefix = (file: string) => path.posix.join(app, file);
     for (const issue of result.issues.items) {
-      issues.push({ ...issue, file: issue.file ? prefix(issue.file) : app, message: `[${app}] ${issue.message}` });
+      issue.file = issue.file ? prefix(issue.file) : app;
+      issue.message = `[${app}] ${issue.message}`;
+      issues.push(issue);
     }
     inconclusiveReasons.push(...result.inconclusiveReasons.map(reason => `[${app}] ${reason}`));
     if (!result.targetLocales.length) inconclusiveReasons.push(`[${app}] No target locales configured or detected.`);
@@ -523,6 +533,8 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
       }
     }
 
+    const catalogs = new Map([[config.sourceLocale, srcCatalog]]);
+    const start = issues.length;
     // 4. Per-locale deterministic checks
     for (const locale of targetLocales) {
       missingByLocale[locale] = 0;
@@ -534,6 +546,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
       const tgtFiles = detection.localeFiles[locale] ?? [];
       for (const file of tgtFiles) loaded.add(file);
       const tgtCatalog = loadLocaleCatalog(adapter, tgtFiles, locale);
+      catalogs.set(locale, tgtCatalog);
       verifyAggregate(locale, tgtCatalog);
       for (const err of tgtCatalog.errors) {
         const rel = path.relative(store.rootDir, err.file).replace(/\\/g, "/");
@@ -946,6 +959,9 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
         }
       }
     }
+    const candidates = issues.slice(start);
+    steps.push(page => explainErrors(store.rootDir, adapter.format, config.sourceLocale, catalogs,
+      candidates.filter(issue => page.has(issue))));
   }
 
   // 5. Configured documents verification
