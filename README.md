@@ -1,5 +1,7 @@
 # Wraith
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-colton-cogg-1999-wraithmcp-64611eb2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-colton-cogg-1999-wraithmcp-64611eb2)
+
 **Localize your website with your coding agent, from the command line.**
 
 Ask Claude Code or Codex to translate your site. Wraith finds text, remembers terminology and checks proposed translations before writing them into your project. Wraith runs locally as an MCP server and CLI. It needs no translation platform or API key. Your agent does the translating and may use an external model.
