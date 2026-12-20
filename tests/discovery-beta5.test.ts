@@ -34,3 +34,13 @@ it("recognizes grouped navigation and explicit logout actions without scanning u
   ]`, "src/misc.js": 'export default [{label:"Backend field", icon:icon}]' });
   expect(text.sort()).toEqual(["Leave account", "Team invites", "Team space"]);
 });
+
+it("finds SvelteKit site copy and routed titles but excludes URLs and private config", () => {
+  const text = scan({ "src/lib/config.ts": `
+    export const siteTitle = "Green acres", siteDescription = "Visit the farm";
+    const siteAuthor = "Do not show";
+    export const siteURL = "example.test";
+    export const navItems = [{ title: "The farm shop", route: "/shop" }];
+  ` }, "@sveltejs/kit");
+  expect(text.sort()).toEqual(["Green acres", "The farm shop", "Visit the farm"]);
+});

@@ -348,7 +348,7 @@ export class SvelteKitAdapter implements ScannerAdapter {
           parseFailures.push({ file: relFile, error: String(error) });
         }
       } else {
-        const res = scanJsTsFile(absFile, relFile, source);
+        const res = scanJsTsFile(absFile, relFile, source, { svelteConfig: true });
         parseFailures.push(...res.parseFailures);
         hardcodedStrings.push(...res.hardcodedStrings);
         concatenations.push(...res.concatenations);
