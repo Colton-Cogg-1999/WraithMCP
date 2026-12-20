@@ -37,3 +37,10 @@ it("recognizes one traced sentence split by inline links and preserves trailing 
   expect(report.pages[0].traced).toBe(1);
   expect(report.pages[0].findings).toEqual([{text:"Learn more",count:1}]);
 });
+
+it("prefers the visible literal to imports, README text and substrings", () => {
+  const root = project({"README.md":"Click here", "src/App.tsx":"import { Click } from './Click'",
+    "src/Header.tsx":"export default () => <header className='ClickLabel'>Click</header>"});
+  const [page] = analyzeVisible(root,[{route:"/",texts:["Click","here"]}]).pages;
+  expect(page.findings).toEqual([{text:"Click",count:1,file:"src/Header.tsx",line:1},{text:"here",count:1}]);
+});

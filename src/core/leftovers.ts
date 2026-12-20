@@ -36,24 +36,31 @@ export function analyzeVisible(rootDir: string, captures: Capture[]) {
       ["node_modules",".git",".wraith",".nuxt",".next","dist","build","coverage",".svelte-kit",".output"],
       new Set([".js",".jsx",".ts",".tsx",".vue",".svelte",".astro",".html",".md",".mdx",".json"]));
     // Prefer a complete literal in source to incidental substrings and catalogs.
-    const best = new Map<string, number>();
+    const best = new Map<string, { score: number; file: string; line: number }>();
+    const unique = new Set(candidates.map(c => c.text));
     for (const filename of files) {
       const file = path.relative(rootDir, filename).replaceAll("\\","/");
-      if (/(?:^|\/)(?:locales|messages|translations|tests?)\/|(?:lock|package)\.json$/.test(file)) continue;
+      if (/(?:^|\/)(?:locales|messages|translations|tests?)\/|(?:lock|package)\.json$|(?:^|\/)README\.md$/i.test(file)) continue;
       if (fs.statSync(filename).size > 2_000_000) continue;
       const source = readSourceFile(filename);
-      for (const item of candidates) {
-        if ((best.get(item.text) ?? 0) >= 3 || !source.includes(item.text)) continue;
-        const index = source.indexOf(item.text);
-        const exact = /['"`>]/.test(source[index-1] ?? "") && /['"`<]/.test(source[index+item.text.length] ?? "");
-        const score = (exact ? 2 : 0) + (file.endsWith(".json") ? 0 : 1);
-        if (score <= (best.get(item.text) ?? -1)) continue;
-        best.set(item.text, score);
-        for (const match of candidates) if (match.text === item.text) {
-          match.file = file;
-          match.line = source.slice(0,index).split("\n").length;
+      for (const text of unique) {
+        if (best.get(text)?.score === 4) continue;
+        for (let i = source.indexOf(text); i !== -1; i = source.indexOf(text, i + text.length)) {
+          const before = source[i-1] ?? "";
+          const after = source[i+text.length] ?? "";
+          const dom = before === ">" && after === "<";
+          const quoted = /['"`]/.test(before) && before === after;
+          if (!dom && !quoted && (text.length < 4 || !text.includes(" ") && !/\.mdx?$/.test(file))) continue;
+          const score = dom ? 4 : quoted ? 3 : 1;
+          if (score <= (best.get(text)?.score ?? 0)) continue;
+          best.set(text, {score, file, line:source.slice(0,i).split("\n").length});
+          if (dom) break;
         }
       }
+    }
+    for (const item of candidates) {
+      const match = best.get(item.text);
+      if (match) { item.file = match.file; item.line = match.line; }
     }
   }
   const incomplete = !pages.length || pages.some(p => p.error || !p.traced);
