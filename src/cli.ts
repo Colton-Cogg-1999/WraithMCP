@@ -1,3 +1,4 @@
+import { findLeftovers } from "./core/leftovers.js";
 import fs from "node:fs";
 import path from "node:path";
 import { createInterface } from "node:readline/promises";
@@ -300,6 +301,29 @@ export function createCli(): Command {
           console.log(`  ${h.file}:${h.line} [${h.constraint}] ${h.suggestion}`);
         }
       }
+    });
+
+  program
+    .command("leftovers")
+    .description("Screenshot a running local app in Wraith's pseudo-locale and report visible unmarked text")
+    .requiredOption("--url <origin>", "Local app URL")
+    .option("--routes <paths>", "Comma-separated paths", "/")
+    .option("--locale-param <key>", "Language query parameter", "locale")
+    .option("--locale <tag>", "Generated pseudo-locale", "en-x-pseudo")
+    .option("--json", "Output JSON", false)
+    .action(async opts => {
+      const result = await findLeftovers({rootDir:program.opts().cwd, url:opts.url,
+        routes:parseCsvList(opts.routes) ?? [], localeParam:opts.localeParam, locale:opts.locale});
+      if (opts.json) console.log(JSON.stringify(result, null, 2));
+      else {
+        for (const page of result.pages) {
+          console.log(page.route, page.screenshot ?? "", page.error ?? "", page.traced + " marked");
+          for (const item of page.findings) console.log(" ", JSON.stringify(item.text), "×" + item.count,
+            item.file ? item.file + ":" + item.line : "source unknown");
+        }
+        console.log(result.outcome);
+      }
+      process.exitCode = result.outcome === "PASS" ? 0 : result.outcome === "FAIL" ? 1 : 2;
     });
 
   program
