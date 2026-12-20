@@ -805,6 +805,14 @@ export function scanJsTsFile(
       const rendered = !p.node.computed && array?.isArrayExpression() && renderedFields.get(array.node)?.has(name);
       if (!rendered && !isUserFacingPropName(name) && name !== "message") return;
       // Navigation model labels and toast actions are also rendered outside JSX.
+      const menuItem = name === "label" && array?.isArrayExpression() && (
+        (array.parentPath.isObjectProperty() && t.isIdentifier(array.parentPath.node.key, { name: "menu" })) ||
+        (p.parentPath.isObjectExpression() && p.parentPath.node.properties.some(prop =>
+          t.isObjectProperty(prop) && !prop.computed && (
+            (t.isIdentifier(prop.key, { name: "menu" }) && t.isArrayExpression(prop.value)) ||
+            (t.isIdentifier(prop.key, { name: "isLogout" }) && t.isBooleanLiteral(prop.value, { value: true }))
+          )))
+      );
       const link = name === "label" && p.parentPath.isObjectExpression() &&
         p.parentPath.node.properties.some(prop => t.isObjectProperty(prop) &&
           t.isIdentifier(prop.key) && ["href", "to"].includes(prop.key.name));
@@ -815,7 +823,7 @@ export function scanJsTsFile(
         t.isIdentifier(parent.node.callee.property, { name: "add" });
       const bound = parent?.isVariableDeclarator() && t.isIdentifier(parent.node.id) &&
         options?.templateModels?.get(parent.node.id.name) === name;
-      if (!rendered && !bound && !link && !toast && !(parent?.isJSXExpressionContainer() && parent.parentPath.isJSXAttribute())) return;
+      if (!rendered && !bound && !menuItem && !link && !toast && !(parent?.isJSXExpressionContainer() && parent.parentPath.isJSXAttribute())) return;
       hardcodedStrings.push({
         file: relFile, line: (value.loc?.start.line ?? 1) + lineOffset,
         column: value.loc?.start.column ?? 0, text: normalizeWhitespace(value.value),

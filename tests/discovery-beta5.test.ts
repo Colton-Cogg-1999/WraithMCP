@@ -26,3 +26,11 @@ it("finds Vue field help and static option labels without treating values as lab
   </template>` });
   expect(text.sort()).toEqual(["By mail", "Home delivery", "Use your work address"]);
 });
+
+it("recognizes grouped navigation and explicit logout actions without scanning unrelated labels", () => {
+  const text = scan({ "src/menuSide.js": `export default [
+    {label:"Team space", menu:[{label:"Team invites",icon:mail}]},
+    {label:"Leave account", isLogout:true}
+  ]`, "src/misc.js": 'export default [{label:"Backend field", icon:icon}]' });
+  expect(text.sort()).toEqual(["Leave account", "Team invites", "Team space"]);
+});
