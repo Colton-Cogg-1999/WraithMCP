@@ -1,5 +1,7 @@
+// Plural count comparisons adapted from Polygo src/check/plurals.rs.
+// Copyright (c) 2026 Atanas Angelov. MIT license, see THIRD_PARTY_NOTICES.md.
 import type { BlockingRule } from "./types.js";
-import { singleton } from "./singletons.js";
+import { optionalCount, isCount } from "./plural-count.js";
 import { ANDROID_FORMAT, APPLE_FORMAT, countNativeArguments } from "./native-printf.js";
 import {
   parse as parseIcu,
@@ -370,6 +372,8 @@ export function suffixContext(key: string, entries: ReadonlyMap<string, {value: 
 }
 
 export interface PluralValidationContext {
+  /** Enabled by default check and apply. Strict checks keep the original semantics. */
+  polygoCounts?: boolean;
   suffixCategory?: string;
   familyCount?: boolean;
   sourcePlurals?: Record<string, string>;
@@ -449,14 +453,17 @@ export function validateTranslationString(
     return problems;
   }
 
+  const optional = (category: string) => optionalCount(targetLocale, category, options?.polygoCounts);
   // 2. Placeholder names
   const srcSet = new Set(src.names);
   const tgtSet = new Set(tgt.names);
   const missing = src.names.filter((n) => !tgtSet.has(n) &&
-    !(n === "count" && options?.suffixCategory && singleton(targetLocale, options.suffixCategory)));
-  if (options?.familyCount && options.suffixCategory && !singleton(targetLocale, options.suffixCategory) &&
+    !(n === "count" && options?.suffixCategory && optional(options.suffixCategory)));
+  if (options?.familyCount && options.suffixCategory && !optional(options.suffixCategory) &&
       !srcSet.has("count") && !tgtSet.has("count")) missing.push("count");
-  const extra = tgt.names.filter((n) => !srcSet.has(n));
+  const extra = tgt.names.filter((n) => !srcSet.has(n) &&
+    !(options?.polygoCounts && options.familyCount && n === "count" &&
+      ["zero", "one", "two"].includes(options.suffixCategory ?? "")));
 
   if (missing.length > 0 || extra.length > 0) {
     const parts: string[] = [];
@@ -466,8 +473,9 @@ export function validateTranslationString(
       // Only ordinary name mismatches block. A lost non-count name still
       // blocks when the same translation also omitted a plural count.
       ...(options?.pluralModel === "vue" && (src.vuePipeBranches > 1 || tgt.vuePipeBranches > 1)
-        || options?.suffixCategory && !extra.length && missing.every(name => name === "count")
-        ? { advisory: true } : { blockingRule: "placeholderNames" as const }),
+        ? { advisory: true }
+        : options?.suffixCategory && !extra.length && missing.every(name => name === "count")
+          ? { blockingRule: "pluralCount" as const } : { blockingRule: "placeholderNames" as const }),
       code: "placeholder_mismatch",
       message: `Placeholder mismatch: ${parts.join("; ")}.`,
       details: { missing, extra },
@@ -582,10 +590,10 @@ export function validateTranslationString(
 
     if (srcPlural.pluralType === "cardinal" && srcPlural.otherUsesCount) {
       for (const variant of tgtPlural.options) {
-        if (variant === "other" || singleton(targetLocale, variant) || tgtPlural.counted.includes(variant)) continue;
+        if (variant === "other" || optional(variant) || tgtPlural.counted.includes(variant)) continue;
         problems.push({
           code: "placeholder_mismatch",
-          message: `Plural "${pluralVar}" branch "${variant}" covers multiple values and needs the count.`,
+          blockingRule: "pluralCount", message: `Plural "${pluralVar}" branch "${variant}" covers multiple values and needs the count.`,
           details: { variable: pluralVar, branch: variant },
         });
       }
@@ -594,7 +602,7 @@ export function validateTranslationString(
     if (srcPlural.otherUsesCount && !tgtPlural.otherUsesCount) {
       problems.push({
         code: "placeholder_mismatch",
-        message: `Plural "${pluralVar}" 'other' branch dropped count placeholder (# or {${pluralVar}}).`,
+        blockingRule: "pluralCount", message: `Plural "${pluralVar}" 'other' branch dropped count placeholder (# or {${pluralVar}}).`,
         details: { variable: pluralVar, branch: "other" },
       });
     }
@@ -708,9 +716,9 @@ export function validateTranslationString(
         const category = tgt.vuePipeBranches === 6 ? ["zero","one","two","few","many","other"][i]
           : tgt.vuePipeBranches === 3 ? ["=0","one","other"][i]
           : tgt.vuePipeBranches === 2 ? ["one","other"][i] : undefined;
-        if (category && singleton(targetLocale, category)) {
+        if (category && optional(category)) {
           for (const name of ["n", "count", "0"]) {
-            if (missingInBranch.delete(name)) problems.push({
+            if (missingInBranch.delete(name) && !options?.polygoCounts) problems.push({
               code: "implicit_plural_count",
               message: `Vue branch #${i + 1} omits ${name}. Confirm the fixed quantity.`,
               details: { branch: i, missing: [name] },
@@ -720,7 +728,8 @@ export function validateTranslationString(
         if (missingInBranch.size > 0) {
           const list = [...missingInBranch].sort();
           problems.push({
-            advisory: true,
+            ...(options?.polygoCounts && category && list.some(n => n === "count" || n === "n" || n === "0")
+              ? { blockingRule: "pluralCount" as const } : { advisory: true }),
             code: "placeholder_mismatch",
             message: `vue-i18n pipe branch #${i + 1} is missing placeholder(s) {${list.join("}, {")}}.`,
             details: { branch: i, missing: list },
@@ -796,15 +805,15 @@ export function validateTranslationString(
           details: { variant, unexpected },
         });
       }
-      const numeric = (name: string) => /^(?:count|num|number|n|%\d+\$(?:ll|l)?[diu])$/.test(name);
+      const numeric = isCount;
       const expected = new Set(byVariant.get(variant) ?? srcOtherPh.names);
       // An English "one" with no number may correspond to 1, 21, 31... in Ukrainian.
-      if (!singleton(targetLocale, variant) && getPluralCategories(targetLocale).includes(variant as Intl.LDMLPluralRule)) {
+      if (!optional(variant) && getPluralCategories(targetLocale).includes(variant as Intl.LDMLPluralRule)) {
         for (const name of srcOtherPh.names) if (numeric(name)) expected.add(name);
       }
       const missing = [...expected].filter(n => !vPh.names.includes(n));
-      const implicit = singleton(targetLocale, variant) ? missing.filter(numeric) : [];
-      if (implicit.length) {
+      const implicit = optional(variant) ? missing.filter(numeric) : [];
+      if (implicit.length && !options.polygoCounts) {
         problems.push({
           code: "implicit_plural_count",
           message: `Plural variant "${variant}" omits ${implicit.join(", ")}. Confirm the wording conveys the quantity.`,
@@ -814,7 +823,9 @@ export function validateTranslationString(
       const missingInVariant = missing.filter(n => !implicit.includes(n));
       if (missingInVariant.length > 0) {
         problems.push({
-          advisory: !missingInVariant.some(numeric) || !getPluralCategories(targetLocale).includes(variant as Intl.LDMLPluralRule),
+          ...(options.polygoCounts && missingInVariant.some(numeric) && /^(zero|one|two|few|many|other)$/.test(variant)
+            ? { blockingRule: "pluralCount" as const }
+            : { advisory: !missingInVariant.some(numeric) || !getPluralCategories(targetLocale).includes(variant as Intl.LDMLPluralRule) }),
           code: "placeholder_mismatch",
           message: `Plural variant "${variant}" is missing placeholder(s) {${missingInVariant.join("}, {")}}.`,
           details: { variant, missing: missingInVariant },

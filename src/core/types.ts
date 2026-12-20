@@ -338,7 +338,7 @@ export type CheckIssueCode =
   | "inconclusive_coverage";
 
 /** Opt-in list for the default CLI and MCP gate. New diagnostics have no blocking rule. */
-export type BlockingRule = "placeholderNames" | "i18nextSuffixes" | "mapCategories" |
+export type BlockingRule = "pluralCount" | "placeholderNames" | "i18nextSuffixes" | "mapCategories" |
   "icuCategories" | "placeholderCounts" | "inlineTags" | "mapToScalar" | "braces";
 
 export interface CheckIssue {

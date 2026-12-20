@@ -1,5 +1,7 @@
+// Plural count comparisons adapted from Polygo src/check/plurals.rs.
+// Copyright (c) 2026 Atanas Angelov. MIT license, see THIRD_PARTY_NOTICES.md.
 import { contentWarnings } from "./content-warnings.js";
-import { singleton } from "./singletons.js";
+import { optionalCount } from "./plural-count.js";
 import { suffixContext } from "./placeholders.js";
 import { resolveCount, type CountCall } from "../adapters/vue-count.js";
 import { resolveReferences } from "./placeholders.js";
@@ -388,6 +390,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
       }
     };
     verifyAggregate(config.sourceLocale, srcCatalog);
+    const polygoCounts = !(options.strictRules || options.gate === "strict");
     const pluralModel: PluralValidationContext["pluralModel"] =
       adapter.id === "django"
         ? "gettext"
@@ -611,7 +614,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
             ...suffixContext(key, srcCatalog.entries, detection.placeholderSyntaxes),
             sourcePlurals: srcEntry.plurals,
             targetPlurals: tgtEntry.plurals,
-            pluralModel,
+            pluralModel, polygoCounts,
             gettextNplurals: tgtEntry.pluralForms?.nplurals,
           }
         );
@@ -924,8 +927,8 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
             const text = tgtCatalog.entries.get(key)!.value;
             const suffix = suffixContext(key, srcCatalog.entries, detection.placeholderSyntaxes);
             if (text.trim() && suffix.familyCount && suffix.suffixCategory &&
-                !singleton(locale, suffix.suffixCategory) && !/\{\{\s*count\s*\}\}/.test(text)) {
-              issues.push({ code: "placeholder_mismatch", advisory: true, severity: "error", key, locale,
+                !optionalCount(locale, suffix.suffixCategory, polygoCounts) && !/\{\{\s*count\s*\}\}/.test(text)) {
+              issues.push({ code: "placeholder_mismatch", blockingRule: "pluralCount", severity: "error", key, locale,
                 message: `[${locale}] ${key}: plural branch covers multiple quantities and needs {{count}}.`,
                 details: {missing: ["count"], variant: suffix.suffixCategory} });
             }

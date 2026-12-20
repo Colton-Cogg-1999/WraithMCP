@@ -4,6 +4,8 @@
 
 The content checks in `src/core/content-warnings.ts` are adapted from [Polygo](https://github.com/Na5co/polygo/blob/f8726ab5184b49a01048a43a6337c56c442913b2/src/check/content.rs).
 
+The count comparison in `src/core/plural-count.ts`, `src/core/placeholders.ts` and `src/core/check.ts` adapts [Polygo’s count_optional and compare_forms](https://github.com/Na5co/polygo/blob/f8726ab5184b49a01048a43a6337c56c442913b2/src/check/plurals.rs).
+
 MIT License
 
 Copyright (c) 2026 Atanas Angelov

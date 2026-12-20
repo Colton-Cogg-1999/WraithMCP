@@ -136,11 +136,11 @@ it("uses proven formatted count aliases only within the matching Vue call patter
  write("src/Time.ts",'const {t,n:fmt}=useI18n(); function label(n:number,key:string){return t(`duration.${key}`,n,{named:{v:fmt(42)}})}');
  expect(errors()).toEqual(["cost","duration.day"]);
 });
-it("warns by default and fails strict rules for Ukrainian one without a number for 21, 31 and beyond",()=>{
+it("fails default and strict rules for Ukrainian one without a number for 21, 31 and beyond",()=>{
  const {rootDir,write}=app();
  write("messages/en.json",{days:"{n, plural, one {one day} other {# days}}"});
  write("messages/uk.json",{days:"{n, plural, one {день} few {# дні} many {# днів} other {# дня}}"});
- expect(runCheck({rootDir,gate:"broken",locale:"uk"})).toMatchObject({outcome:"PASS",errorCount:0,countsByCode:{placeholder_mismatch:1}});
+ expect(runCheck({rootDir,gate:"broken",locale:"uk"})).toMatchObject({outcome:"FAIL",errorCount:1,countsByCode:{placeholder_mismatch:1}});
  expect(runCheck({rootDir,gate:"broken",strictRules:true,locale:"uk"}).outcome).toBe("FAIL");
 });
 it("advises on noisy ICU type conversions and supports strict rules without requiring completion",()=>{
@@ -156,23 +156,23 @@ it("uses the i18next family count for repeating one and target-only few forms",(
  write("package.json",{dependencies:{react:"18","react-i18next":"15"}});
  write("messages/en.json",{files_one:"One file",files_other:"{{count}} files"});
  write("messages/uk.json",{files_one:"файл",files_few:"файли",files_many:"{{count}} файлів",files_other:"{{count}} файлу"});
- expect(runCheck({rootDir,gate:"broken",locale:"uk"})).toMatchObject({outcome:"PASS",errorCount:0,countsByCode:{placeholder_mismatch:2}});
+ expect(runCheck({rootDir,gate:"broken",locale:"uk"})).toMatchObject({outcome:"FAIL",errorCount:2,countsByCode:{placeholder_mismatch:2}});
  const report=runCheck({rootDir,gate:"broken",strictRules:true,locale:"uk",severity:"error"});
  expect(report.outcome).toBe("FAIL");
  expect(report.issues.items.map(i=>i.key).sort()).toEqual(["files_few","files_one"]);
 });
-it("keeps numeric omissions and nested references advisory without hiding lost names or braces",()=>{
+it("blocks omitted other counts, lost names and braces while keeping nested references advisory",()=>{
  const {rootDir,write}=app();
  write("package.json",{dependencies:{react:"18","react-i18next":"15"}});
  write("messages/en.json",{files_one:"{{count}} file",files_other:"{{count}} files",nested:"$t(label)",person:"Hello {{name}}",hint:"{{limit}}"});
  write("messages/de.json",{files_one:"Datei",files_other:"Dateien",nested:"$t(other)",person:"Hallo",hint:"{{limit}}}"});
  const errors=(strictRules:boolean)=>runCheck({rootDir,gate:"broken",strictRules,severity:"error"}).issues.items.map(i=>i.key).sort();
- expect(errors(false)).toEqual(["hint","person"]);
+ expect(errors(false)).toEqual(["files_other","hint","person"]);
  expect(errors(true)).toEqual(["files_other","hint","nested","person",undefined]);
  expect(runCheck({ rootDir, strictRules:true }).issues.items).toContainEqual(
    expect.objectContaining({code:"hardcoded_string",severity:"error"}));
 });
-it("treats the Forem count omission as a warning without hiding missing map categories",()=>{
+it("accepts implicit Forem one without hiding missing map categories",()=>{
  const {rootDir,write}=app();
  fs.rmSync(path.join(rootDir,"messages"),{recursive:true});
  fs.unlinkSync(path.join(rootDir,"package.json"));
@@ -181,8 +181,26 @@ it("treats the Forem count omission as a warning without hiding missing map cate
  write("Gemfile",'gem "rails"');
  write("config/locales/en.yml","en:\n  tags:\n    one: 1 tag\n    other: '%{count} tags'\n");
  write("config/locales/fr.yml","fr:\n  tags:\n    one: 1 étiquette\n    other: '%{count} étiquettes'\n");
- expect(runCheck({rootDir,gate:"broken"})).toMatchObject({outcome:"PASS",countsByCode:{placeholder_mismatch:1}});
+ expect(runCheck({rootDir,gate:"broken"})).toMatchObject({outcome:"PASS",errorCount:0});
+ expect(runCheck({rootDir,gate:"broken"}).countsByCode.placeholder_mismatch).toBeUndefined();
  expect(runCheck({rootDir,gate:"broken",strictRules:true}).outcome).toBe("FAIL");
  write("config/locales/fr.yml","fr:\n  tags:\n    other: '%{count} étiquettes'\n");
  expect(runCheck({rootDir,gate:"broken"})).toMatchObject({outcome:"FAIL",countsByCode:{missing_plural_category:1}});
+});
+
+it("permits implicit French one but blocks repeated one and missing names under the default policy", () => {
+ const {rootDir,write}=app();
+ write("package.json",{dependencies:{react:"18","react-i18next":"15"}});
+ write("messages/en.json",{files_one:"{{count}} file by {{name}}",files_other:"{{count}} files by {{name}}"});
+ const target={files_one:"Fichier de {{name}}",files_other:"{{count}} fichiers de {{name}}"};
+ write("messages/fr.json",target);
+ const check=(locale:string,strictRules=false)=>runCheck({rootDir,gate:"broken",locale,strictRules});
+ expect(check("fr").countsByCode.placeholder_mismatch).toBeUndefined();
+ expect(check("fr",true).outcome).toBe("FAIL");
+ write("messages/fr.json",{...target,files_one:"Fichier"});
+ expect(check("fr").outcome).toBe("FAIL");
+ for(const locale of ["ru","uk","be","hr","sr","bs","sh","lt","lv","prg","uk-UA"]){
+   write("messages/"+locale+".json",target);
+   expect(check(Intl.getCanonicalLocales(locale)[0]).issues.items,locale).toContainEqual(expect.objectContaining({key:"files_one",code:"placeholder_mismatch",severity:"error"}));
+ }
 });
