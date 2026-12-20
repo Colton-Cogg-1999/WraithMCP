@@ -14,7 +14,7 @@ parser.add_argument('--cache', type=Path, action='append')
 parser.add_argument('--extra', type=Path, action='append', default=[])
 args = parser.parse_args()
 roots = args.cache or [Path('eval/cache'), Path('eval/corpora')]
-files = subprocess.check_output(['git', 'ls-files', '-z', 'eval/', 'audit*/**', 'tests/', 'docs/']).decode().split('\0')
+files = subprocess.check_output(['git', 'ls-files', '-z', 'eval/', 'audit*/**', 'dev/**', 'tests/', 'docs/']).decode().split('\0')
 # Index overlapping 64-byte blocks at 32-byte intervals. A copied run of 96
 # normalized bytes contains at least one complete block regardless of alignment.
 def texts(p, mode):

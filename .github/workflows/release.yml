@@ -39,7 +39,7 @@ jobs:
       # The hook integration test launches dist/bin.js in a temporary Git repo.
       - run: npm run build
       - run: npm test
-      - run: npx vitest run --config audit/vitest.config.ts
+      - run: npx vitest run --config dev/audit/vitest.config.ts
       - run: npm run check:licenses
       - run: npm run test:package
       - run: npm run build:sea

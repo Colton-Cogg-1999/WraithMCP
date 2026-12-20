@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, it } from "vitest";
-import { init, nextIntlPkg, project } from "../audit/helpers.js";
+import { init, nextIntlPkg, project } from "../dev/audit/helpers.js";
 import { applyTranslations, importExistingLocales, runCheck, scanProject } from "../src/index.js";
 
 it.each(["@ngx-translate/core", "@jsverse/transloco"])("Angular JSON workflow with %s", lib => {

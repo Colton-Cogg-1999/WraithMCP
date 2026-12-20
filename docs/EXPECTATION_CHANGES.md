@@ -2,14 +2,14 @@
 
 | Test | Previous result | Required behavior | Policy reason | Commit |
 |---|---|---|---|---|
-| audit2/tests/verdicts.test.ts V2 | Hardcoded text failed | Warn with the actual text. Both strict modes and extraction fail. | Page copy is advisory until extraction is required. | 9a89f2f |
-| audit2/tests/verdicts.test.ts V4 | An untranslated workspace app failed | Two missing keys warn. Strict check fails. | Unfinished target translations are advisory. | 9a89f2f |
-| audit2/tests/verdicts.test.ts V7 | A missing target file failed | Two missing keys warn. Strict check fails. | A missing target is unfinished work. | 9a89f2f |
-| audit/tests/frameworks-server.test.ts L55 | Error or failed check | missing_key warns and strict mode fails. | Unfinished or stale target work is advisory. | 040d382 |
-| audit/tests/frameworks-server.test.ts L69 | Error or failed check | fuzzy_translation warns and strict mode fails. | Unfinished or stale target work is advisory. | 040d382 |
-| audit/tests/memory-staleness.test.ts L202 | Error or failed check | glossary_inconsistency warns and strict mode fails. | Terminology review is advisory. | 040d382 |
-| audit/tests/scanner-react.test.ts L215 | Error or failed check | hardcoded_string warns and strict mode fails. | Page copy is advisory. | 040d382 |
-| audit3/tests/round3.test.ts L205 | Error or failed check | stale_source warns and strict mode fails. | Unfinished or stale target work is advisory. | 040d382 |
+| dev/audit2/tests/verdicts.test.ts V2 | Hardcoded text failed | Warn with the actual text. Both strict modes and extraction fail. | Page copy is advisory until extraction is required. | 9a89f2f |
+| dev/audit2/tests/verdicts.test.ts V4 | An untranslated workspace app failed | Two missing keys warn. Strict check fails. | Unfinished target translations are advisory. | 9a89f2f |
+| dev/audit2/tests/verdicts.test.ts V7 | A missing target file failed | Two missing keys warn. Strict check fails. | A missing target is unfinished work. | 9a89f2f |
+| dev/audit/tests/frameworks-server.test.ts L55 | Error or failed check | missing_key warns and strict mode fails. | Unfinished or stale target work is advisory. | 040d382 |
+| dev/audit/tests/frameworks-server.test.ts L69 | Error or failed check | fuzzy_translation warns and strict mode fails. | Unfinished or stale target work is advisory. | 040d382 |
+| dev/audit/tests/memory-staleness.test.ts L202 | Error or failed check | glossary_inconsistency warns and strict mode fails. | Terminology review is advisory. | 040d382 |
+| dev/audit/tests/scanner-react.test.ts L215 | Error or failed check | hardcoded_string warns and strict mode fails. | Page copy is advisory. | 040d382 |
+| dev/audit3/tests/round3.test.ts L205 | Error or failed check | stale_source warns and strict mode fails. | Unfinished or stale target work is advisory. | 040d382 |
 | tests/blockers-round3.test.ts L145 | Error or failed check | stale_source warns and strict mode fails. | Unfinished or stale target work is advisory. | 040d382 |
 | tests/context.test.ts L92 | Error or failed check | char_limit_exceeded warns and strict mode fails. | Length constraints are advisory. | 040d382 |
 | tests/doc-batch-install.test.ts L44 | Error or failed check | missing_document_translation warns and strict mode fails. | Unfinished or stale target work is advisory. | 040d382 |

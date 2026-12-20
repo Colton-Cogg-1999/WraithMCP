@@ -2,7 +2,7 @@ import { it, expect } from "vitest";
 import { encodeZeroWidthKeyId } from "../src/core/pseudo.js";
 import { analyzeVisible, findLeftovers } from "../src/core/leftovers.js";
 import { initProject } from "../src/core/init.js";
-import { nextIntlPkg, project } from "../audit/helpers.js";
+import { nextIntlPkg, project } from "../dev/audit/helpers.js";
 import fs from "node:fs";
 import path from "node:path";
 

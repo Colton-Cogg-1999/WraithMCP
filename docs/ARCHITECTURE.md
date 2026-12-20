@@ -168,3 +168,29 @@ Whole-document context, segment-level memory. Inline markup is protected as `<x/
 - **First run:** `scan` → agent extracts (gated by `extract`) → `prepare` → agent translates → `apply` (validates placeholders/ICU/plurals/tags) → `check` until `PASS` → `pseudo` + `layout` + `visual-qa` → `qe` review (fresh context) → `report`.
 - **Context change:** `sourceHash` changed → `stale_source`; same hash, new fingerprint → `context_changed`; key gone → `orphaned`. Glossary updates list every affected key/locale.
 - **Human loop:** `qe` flagged → `export --only-flagged` → TMS → `import` → `human-reviewed` TM + `human-verified` verdict → `check`.
+
+## Contributor layout
+
+- [tests](../tests/) contains product regressions. [fixtures](../fixtures/) contains shared inputs.
+- [dev](../dev/) houses the three historical audits, their helpers and the remediation record. Run each from the repository root with the commands in [CONTRIBUTING](../CONTRIBUTING.md).
+- [eval/bench](../eval/bench/) contains pinned compatibility checks. External projects stay in ignored caches. The [overlap check](../scripts/check-overlap.py) covers the relocated audit files too.
+
+## Adding a warning end to end
+
+Use an invented draft marker such as `TODO ` for a local exercise. Leave production rules unchanged when practicing.
+
+1. Start with a failing Vitest case in tests. Import `runCheck` from `../src/index.js` with the .js extension for NodeNext. Use the fixture pattern in [beta2.test.ts](../tests/beta2.test.ts). Create messages/en.json and messages/de.json in a temporary next-intl project. Put the marker in one target and leave another target clean. Expect one warning with that key and locale, PASS by default and FAIL with `strictRules: true`.
+2. Add the issue code to `CheckIssueCode` in [types.ts](../src/core/types.ts). The TypeScript build checks src, so run Vitest separately. A green typecheck alone does not test your fixture.
+3. In [check.ts](../src/core/check.ts), find the per-locale loop near `contentWarnings(value)`. At this point missing targets have been handled. For a warning that examines all variants, use `[...values].some(...)` and push one issue per locale/key into `issues` with code, severity "warning", locale, key and a message. Do not emit duplicate warnings for identical plural forms. Include a relative file if known.
+4. Add the code to `strictRuleCodes` for opt-in enforcement. Keep it out of the measured default blocking rules. The shared verdict logic runs on the parent result after combining workspace apps. A check warning must not bypass or modify the separate write validator.
+5. Run the test again. Rebuild dist after source edits before exercising subprocesses. A stale bundle can make the library pass while the CLI and MCP still fail.
+
+From the repository root, substitute the actual absolute fixture path and your issue code.
+
+```sh
+npm run build
+node dist/bin.js --cwd /path/to/fixture check --scope translations --code draft_marker --json
+node dist/bin.js --cwd /path/to/fixture check --scope translations --code draft_marker --strict-rules --json
+```
+
+Expect exits 0 then 1. For MCP, follow [the stdio client example](../dev/audit/tests/mcp.test.ts). Launch Node with the absolute dist/bin.js path, `--cwd`, the fixture path and `mcp`. Call `check` with `{ "code": "draft_marker", "scope": "translations" }` and repeat with `strictRules: true`. Inspect `structuredContent.outcome` and `structuredContent.issues.items`. Filters affect the returned page, while the verdict covers the entire scope. Close the client before deleting the fixture. Compare all three interfaces.

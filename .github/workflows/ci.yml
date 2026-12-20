@@ -54,9 +54,9 @@ jobs:
       - name: Audit suites
         shell: bash
         run: |
-          npx vitest run --config audit/vitest.config.ts
-          npx vitest run --config audit2/vitest.config.ts
-          npx vitest run --config audit3/vitest.config.ts
+          npx vitest run --config dev/audit/vitest.config.ts
+          npx vitest run --config dev/audit2/vitest.config.ts
+          npx vitest run --config dev/audit3/vitest.config.ts
 
       - name: Test checkout demo and offline Crowdin handoff
         run: npm run demo
