@@ -247,6 +247,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
   for (const app of apps ?? []) {
     const result = checkProject({
       rootDir: path.join(store.rootDir, app), scope: options.scope, skipScan: options.skipScan,
+      strictRules: options.strictRules || options.gate === "strict",
     }, config, loaded);
     const prefix = (file: string) => path.posix.join(app, file);
     for (const issue of result.issues.items) {

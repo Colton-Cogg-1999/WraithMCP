@@ -75,3 +75,18 @@ it("preserves custom MCP launch settings and rejects malformed project configura
     expect(fs.readFileSync(path.join(dir, ".mcp.json"), "utf8")).toBe(data);
   }
 });
+
+it("uses strict plural selection inside each workspace app", () => {
+  const files: Record<string,string> = {};
+  for (const app of ["docs", "admin"]) {
+    const base = "apps/" + app;
+    files[base + "/package.json"] = nextIntlPkg;
+    files[base + "/src/Home.tsx"] = "export default function Home(){return <h1>{t('days')}</h1>}";
+    files[base + "/messages/en.json"] = '{"days":"{n, plural, one {one day} other {# days}}"}';
+    files[base + "/messages/fr.json"] = '{"days":"{n, plural, one {un jour} other {# jours}}"}';
+  }
+  const rootDir = project(files);
+  init(rootDir, ["fr"]);
+  expect(runCheck({rootDir}).outcome).toBe("PASS");
+  expect(runCheck({rootDir,strictRules:true})).toMatchObject({outcome:"FAIL",countsByCode:{placeholder_mismatch:2}});
+});
