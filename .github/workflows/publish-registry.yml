@@ -24,10 +24,10 @@ jobs:
           version=$(jq -r .version server.json)
           test "$version" = "$(jq -r .version package.json)"
           test "$version" = "$(jq -r .version mcpb/manifest.json)"
-          url=$(jq -r '.packages[0].identifier' server.json)
+          url=$(jq -r '.packages[] | select(.registryType == "mcpb") | .identifier' server.json)
           test "$url" = "https://github.com/$GITHUB_REPOSITORY/releases/download/v$version/wraith-mcp-$version.mcpb"
           curl -fsSL "$url" -o release.mcpb
-          echo "$(jq -r '.packages[0].fileSha256' server.json)  release.mcpb" | sha256sum -c -
+          echo "$(jq -r '.packages[] | select(.registryType == "mcpb") | .fileSha256' server.json)  release.mcpb" | sha256sum -c -
           diff <(jq -S . mcpb/manifest.json) <(unzip -p release.mcpb manifest.json | jq -S .)
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
       - name: Verify the official publisher

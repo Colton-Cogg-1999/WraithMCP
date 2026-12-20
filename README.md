@@ -1,8 +1,10 @@
 # Wraith
 
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-colton-cogg-1999-wraithmcp-64611eb2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-colton-cogg-1999-wraithmcp-64611eb2)
-
 **Localize your website with your coding agent, from the command line.**
+
+![One minute with Claude Code and Wraith, from English to German](https://raw.githubusercontent.com/Colton-Cogg-1999/WraithMCP/v0.1.0-beta.4/assets/wraith-demo.gif)
+
+*Edited for time. This English-only React sample already has a six-key English catalog. The demo tests a broken write before Claude Code translates the page.*
 
 Ask Claude Code or Codex to translate your site. Wraith finds text, remembers terminology and checks proposed translations before writing them into your project. Wraith runs locally as an MCP server and CLI. It needs no translation platform or API key. Your agent does the translating and may use an external model.
 
@@ -16,29 +18,37 @@ After [setup](#quickstart), try this prompt.
 
 [Vue RealWorld](https://github.com/gothinkster/vue-realworld-example-app/tree/d461064469586211b0d9c87457e47093e8e6116e) registration page from our audit. [MIT license](assets/vue-LICENSE.txt).
 
-> **[Wraith 0.1.0-beta.3](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.3)** is available on GitHub Releases. Tested on Linux. [Verify the downloads](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.3/SHA256SUMS). See [known gaps](docs/KNOWN_GAPS.md).
+> **[Wraith 0.1.0-beta.4](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.4)** is available on GitHub Releases. Tested on Linux. [Verify the downloads](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.4/SHA256SUMS). See [known gaps](docs/KNOWN_GAPS.md).
 
 ## What Wraith blocks vs. warns about
 
 | Default result | Examples |
 |---|---|
 | **FAIL** | Missing, extra or renamed placeholders, incorrect counts, malformed braces, broken inline tags and missing required i18next, plural map or ICU forms |
-| **Warning** | Unfinished or stale translations, hardcoded text, glossary drift, omitted plural numbers and less certain syntax findings |
+| **Warning** | Unfinished or stale translations, hardcoded text, glossary drift, omitted plural numbers, likely encoding damage, double-escaped HTML and less certain syntax findings |
 | **INCONCLUSIVE** | Wraith cannot read or account for all catalogs and has no blocking error |
 
 Text written directly in your pages is a warning by default; use `--strict-rules` or `extract --fail-on-unextracted` to make it fail.
 
-If Wraith cannot read or cover the catalog, it reports **INCONCLUSIVE** unless another error already fails the check. A parse warning alone cannot produce PASS.
+If Wraith cannot read or cover the catalog, it reports **INCONCLUSIVE** unless another error already fails the check. A missing or empty explicitly configured catalog directory now gives exit 2. Beta.3 could return PASS with zero keys loaded in that case. Check the source key count before assuming a site is covered.
 
 Wraith **doesn't judge whether a translation is fluent or correct in meaning**. A passing check means no blocking structural defects were found in the files it covers. Pair it with human review or the agent-driven [QE review](docs/QE_REVIEW.md).
 
 ## Quickstart
 
-Requires Node.js 20+.
+### Install
+
+Requires Node.js 20+. The planned npm command is `npm install -g wraith-mcp`. Use the GitHub download below until this repository confirms npm publication.
+
+To pin beta.4 directly from GitHub, run this command.
 
 ```sh
-npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.3/wraith-mcp-0.1.0-beta.3.tgz
+npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.4/wraith-mcp-0.1.0-beta.4.tgz
 ```
+
+Run `wraith --version` to confirm the installed version.
+
+Listed on [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-colton-cogg-1999-wraithmcp-64611eb2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-colton-cogg-1999-wraithmcp-64611eb2)
 
 Run these commands in your app directory.
 
@@ -61,7 +71,7 @@ Then ask your agent to try a small batch.
 ### See a failure first
 
 ```sh
-git clone --depth 1 --branch v0.1.0-beta.3 https://github.com/Colton-Cogg-1999/WraithMCP.git
+git clone --depth 1 --branch v0.1.0-beta.4 https://github.com/Colton-Cogg-1999/WraithMCP.git
 cd WraithMCP/examples/quickstart
 wraith init --targets de --no-agent-rule
 wraith check      # placeholder_mismatch, exit 1
@@ -77,7 +87,7 @@ From the built source checkout, run `npm run demo` for the checkout regression a
 |---|---|
 | Claude Code | `wraith init --mcp-config`, then restart and approve the server |
 | Codex | `codex mcp add wraith -- wraith mcp` |
-| MCPB-capable clients | Install the [MCPB bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.3/wraith-mcp-0.1.0-beta.3.mcpb) and choose the app directory |
+| MCPB-capable clients | Install the [MCPB bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.4/wraith-mcp-0.1.0-beta.4.mcpb) and choose the app directory |
 | Other clients using `mcpServers` | `{ "mcpServers": { "wraith": { "command": "wraith", "args": ["--cwd", "/path/to/app", "mcp"] } } }` |
 
 The server exposes 12 tools.
@@ -94,7 +104,7 @@ Agent playbooks in [`skills/`](skills/) include `i18n-prep`, `localize-pr`, `qe-
 - uses: actions/checkout@v4
 - uses: actions/setup-node@v4
   with: { node-version: 20 }
-- uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.3
+- uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.4
 ```
 
 Add these steps to a pull request job to run `extract` and `check`. Grant the job `pull-requests: write` to post the report as a sticky comment. The gate makes no model calls and needs no custom secrets. With the answer job enabled, reply to open questions by commenting `/wraith answer Q1 <answer>`. See [GitHub CI](docs/GITHUB_CI.md) for the answer job and an optional agent-driven `/localize` workflow.
@@ -115,6 +125,10 @@ We used the published beta.2 server with German and Japanese on three pages per 
 All six built after setup and manual intervention. We counted visible labels, paragraphs and field hints by hand, including repeated navigation. Writes also include off-screen keys. The three RealWorld apps share a design. We simulated backend data and blocked external browser requests. No native-speaker review was performed.
 
 For sites without catalogs the agent added translation helpers first. We adjusted routing, restored a changed test and reversed an attempt to weaken build validation. Some English remained even on passing pages. The playground intentionally references a missing key and contains uncovered MDX. Check the rendered pages yourself. Beta.3 adds scanner coverage for the two missed examples and instructions to preserve the app's checks.
+
+### A tougher first-use test
+
+On three additional English-only sites, beta.3 found 165 of 233 visible items. Beta.4 found 188 of 233 (81%) when we rescanned the same pages after fixing misses. This is a regression check on nine pages, not an estimate for every website. The agent also read source files. Vue help text, menu options and Svelte configuration values still need manual review.
 
 ## Supported formats
 

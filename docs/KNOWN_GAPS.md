@@ -1,5 +1,7 @@
 # Beta coverage and limitations
 
+Install with `npm install -g wraith-mcp` or use the [GitHub fallback](../README.md#quickstart). Upgrade from beta.3 if you configure a catalog directory. An empty or missing configured directory could previously pass with zero loaded keys. Confirm the detected key count with `wraith doctor`.
+
 - **False alarms.** The [release policy review](../eval/precision/CORE.md) found 15 false alarms and 76 uncertain cases among 517 historical findings that meet the blocking criteria. Map plural coverage can overflag valid fallback wording. Numeric omissions warn by default. Nested Apple plural substitutions can escape detection.
 - **Manual changes.** A translation added alongside a new source key after initialization has no recorded source hash. Checks stay read-only and report `missing_baseline`. Review those translations and run `wraith import --format locales` before editing the source again. The audit keeps STALE-2 as an expected failure because an unrecorded earlier edit cannot be reconstructed from current files.
 - **Workspaces.** When no root framework takes precedence, the root check combines detected apps in conventional `apps/*`, `packages/*` and simple npm workspace directories. Each configured app uses its own settings and glossary. Uninitialized children inherit source and target locales only. Unsupported packages, nested workspaces and custom layouts require separate checks. Use one app directory per MCP editing session.

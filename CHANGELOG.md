@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-beta.4 (2026-12-20)
+
+- **Fixed a false PASS.** Beta.3 could report PASS after scanning source code even when the configured catalog directory was missing or empty and zero translation keys loaded. Wraith now reports INCONCLUSIVE (exit 2) and names the path to check.
+- Find visible text in React arrays rendered with map and in SvelteKit mdsvex pages and post summaries.
+- Warn about garbled text and HTML entities escaped twice. These checks are adapted from Polygo under its MIT license.
+- GitHub releases now include stable download names for the tarball and MCPB bundle. The command stays `wraith`.
+
 ## 0.1.0-beta.3 (2026-12-19)
 
 - Wraith now finds text written in static JSX template literals, including sentences split by links, and inline messages passed to next-intl's createTranslator.
