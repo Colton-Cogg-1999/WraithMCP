@@ -1,72 +1,111 @@
 # Wraith
 
-**Localize your website with your coding agent, from the command line.**
+**Localize your app with your coding agent, then keep its translations from breaking.**
 
-![One minute with Claude Code and Wraith, from English to German](https://raw.githubusercontent.com/Colton-Cogg-1999/WraithMCP/v0.1.0-beta.7/assets/wraith-demo.gif)
+![Claude Code localizes a React page into German through Wraith](assets/wraith-demo.gif)
 
-*Edited for time. This English-only React sample already has a six-key English catalog. The demo tests a broken write before Claude Code translates the page.*
+Wraith is an MCP server, CLI and GitHub Action for app localization. Your coding agent (Claude Code, Codex or another MCP-capable agent) does the translating. Wraith finds the text, gives the agent your terminology, blocks broken translations before they're written, and checks every pull request after you add the Action.
 
-Ask Claude Code or Codex to translate your site. Wraith finds text, remembers terminology and checks proposed translations before writing them into your project. Wraith runs locally as an MCP server and CLI. It needs no translation platform or API key. Your agent does the translating and may use an external model.
+It runs locally. Wraith needs no translation platform, vendor or API key.
 
-After [setup](#quickstart), try this prompt.
+## Why
 
-> Use Wraith to localize the sign-up page into German and Japanese. Include field placeholders and navigation. Show me hardcoded text first. Use prepare and apply for the catalogs, run check, then build and inspect both pages. Keep all existing tests and validation intact. Report anything still in English.
+- **Coding agents translate well but break structure.** A dropped `{name}`, a broken `<button>` tag or a missing Polish plural form ships as a broken screen.
+- **Translations go stale.** The English changes and the translations don't. That's the cause of most of the real bugs we've found in open-source apps (see [Found in the wild](#found-in-the-wild)).
+- **Small teams have nobody to catch either.** Wraith is the localization QA step for projects without a localization team.
+
+## Two ways to use it
+
+[Install Wraith](#install), then run the commands from your app directory.
+
+### 1. Localize your app
+
+For apps with no translations yet.
+
+| Step | What happens |
+|---|---|
+| Prep | `scan` points your agent at hardcoded text, and the agent moves it into catalogs. |
+| Translate | The agent writes translations through Wraith's `prepare` and `apply` tools. Broken writes are rejected and the file is left untouched. Approved terms and earlier translations carry over between sessions. |
+| Verify | `check` validates the configured catalogs. With the [pseudo-locale loaded](eval/precision/RENDER_LOOP.md#reproduce-a-review), `leftovers` renders your pages and flags visible text outside it for review, with a pointer to the likely source file when available. |
+| Keep it working | The [GitHub Action](#add-it-to-ci) checks every pull request. |
+
+In our [four-site test](eval/precision/RENDER_LOOP.md#four-site-experiment), reviewers found no untranslated sentences on the rendered pages. Unchanged text included names, addresses, shared labels and technical terms.
+
+```sh
+wraith doctor                              # read-only: what Wraith detects
+wraith init --targets de,ja --mcp-config   # set up .wraith/ and register the MCP server
+```
+
+Then ask your [agent](#connect-your-agent):
+
+> Use Wraith to localize the sign-up page into German and Japanese, including placeholders and navigation. Use prepare and apply for the catalogs, run check, then build the app and run leftovers. Keep all existing tests and validation intact.
 
 | Before · English | After · Japanese |
 |---|---|
 | ![English registration page](assets/signup-en.png) | ![Japanese registration page](assets/signup-ja.png) |
 
-[Vue RealWorld](https://github.com/gothinkster/vue-realworld-example-app/tree/d461064469586211b0d9c87457e47093e8e6116e) registration page from our audit. [MIT license](assets/vue-LICENSE.txt).
+[Vue RealWorld](https://github.com/gothinkster/vue-realworld-example-app/tree/d461064469586211b0d9c87457e47093e8e6116e) · [MIT license](assets/vue-LICENSE.txt)
 
-> **[Wraith 0.1.0-beta.7](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.7)** is available on GitHub Releases. Tested on Linux. [Verify the downloads](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.7/SHA256SUMS). See [known gaps](docs/KNOWN_GAPS.md).
+### 2. Monitor an app that's already localized
 
-## What Wraith blocks vs. warns about
+For any project with translations, including teams that use a TMS or a platform like Crowdin or Weblate. Wraith doesn't replace that workflow. It catches what slips through it.
 
-| Default result | Examples |
+```sh
+wraith doctor                    # existing problems can produce a nonzero exit
+wraith init --targets de,fr,es   # use your existing target languages
+wraith check --new-only          # compare against the first init baseline
+```
+
+The first `init` records existing findings. Repeating it preserves that baseline. Commit `.wraith/config.json`, `.wraith/records.json` and `.wraith/check-baseline.json`. Then add the [GitHub Action](#add-it-to-ci) with `new-only: true`, so existing issues don't fail your first PR.
+
+When Git can trace both strings, the report includes their history. For example, “source changed in a1b2c3d4e5f6 on 2026-03-14; translation last updated 2025-11-02 in 123456789abc.”
+
+#### Found in the wild
+
+Wraith has found real, user-visible bugs in popular open-source apps.
+
+| Project | What users saw | Report | Status |
+|---|---|---|---|
+| LibreChat | The prompt deletion dialog shows a version number where the prompt's name belongs (6 languages) | [#20827](https://github.com/LibreChat-AI/LibreChat/issues/20827) | Reported |
+| Excalidraw | The crash screen is missing its “reload” and “clear canvas” buttons (Hindi, Arabic, Hebrew) | [#13129](https://github.com/excalidraw/excalidraw/issues/13129) | Reported |
+| Elk | Mute, block and delete confirmations are missing the account, domain or list name (Persian, Kurdish, Ukrainian) | [PR #3770](https://github.com/elk-zone/elk/pull/3770) | PR open |
+| Cal.diy | A Bengali booking setting shows raw markup instead of a number input | [PR #30781](https://github.com/calcom/cal.diy/pull/30781) | PR open |
+| Nextcloud Android | The Persian translation screen asks whether to delete a user | [#18310](https://github.com/nextcloud/android/issues/18310) | Reported |
+| Piped | Slovenian subscribe and unsubscribe buttons show an extra dash before the count | [#4286](https://github.com/TeamPiped/Piped/issues/4286) | Reported |
+| Linkwarden | The Spanish and Ukrainian monthly checkout doesn't show the price | [#1844](https://github.com/linkwarden/linkwarden/pull/1844) | Fix open (independent report) |
+
+Most of these were translations left stale after the English changed.
+
+## Tested
+
+- **Catches broken placeholders:** [1,052 of 1,052 mutations](eval/precision/ROUND4.md#external-checks) in [polygo's published test corpus](https://github.com/Na5co/polygo/tree/f8726ab5184b49a01048a43a6337c56c442913b2/tests/corpus) (removed, duplicated, wrong-type and malformed placeholders across JSON, Android and Apple catalogs).
+- **Safe writes:** in controlled MCP tests, 12 of 12 broken writes were blocked with the file left byte-identical, and 12 of 12 valid writes were accepted.
+- **Real projects:** a [pinned benchmark of 30 open-source repos](eval/bench/catalogs.json) across web, mobile and backend stacks ([framework audit](eval/FRAMEWORK_AUDIT.md), [held-out set](eval/FRAMEWORK_HOLDOUT.md)).
+- **End to end:** selected pages on 9 real sites translated into German and Japanese with Claude Code through Wraith. All nine built and rendered with hands-on setup and review ([six-site audit and three-site follow-up](https://github.com/Colton-Cogg-1999/WraithMCP/blob/v0.1.0-beta.7/README.md#six-websites-with-claude-code)).
+- **With and without:** Codex alone failed the check in 11 of 20 runs on synthetic apps. With Wraith, 0 of 20 ([report](eval/REPORT.md)).
+
+## What fails and what warns
+
+| Result | Examples |
 |---|---|
-| **FAIL** | Missing, extra or renamed placeholders, incorrect counts, malformed braces, broken inline tags and missing required i18next, plural map or ICU forms |
-| **Warning** | Unfinished or stale translations, hardcoded text, glossary drift, omitted plural numbers, likely encoding damage, double-escaped HTML and less certain syntax findings |
-| **INCONCLUSIVE** | Wraith cannot read or account for all catalogs and has no blocking error |
+| **FAIL** | Missing, extra or renamed placeholders, malformed braces, broken inline tags, missing required plural forms |
+| **Warning** | Unfinished translations, hardcoded text, glossary drift, likely encoding damage, double-escaped HTML, less certain findings |
+| **INCONCLUSIVE** | Wraith couldn't read or account for every detected catalog. It doesn't report PASS on known coverage gaps. |
 
-Text written directly in your pages is a warning by default; use `--strict-rules` or `extract --fail-on-unextracted` to make it fail.
+`--strict-rules` turns structural warnings into failures. `--strict` also fails on unfinished translations. See `wraith check --help`.
 
-If Wraith cannot read or cover the catalog, it reports **INCONCLUSIVE** unless another error already fails the check. A missing or empty explicitly configured catalog directory now gives exit 2. Beta.3 could return PASS with zero keys loaded in that case. Check the source key count before assuming a site is covered.
+## Install
 
-Wraith **doesn't judge whether a translation is fluent or correct in meaning**. A passing check means no blocking structural defects were found in the files it covers. Pair it with human review or the agent-driven [QE review](docs/QE_REVIEW.md).
-
-## Quickstart
-
-### Install
-
-Requires Node.js 20+. Install beta.7 from GitHub Releases.
+Requires Node.js 20+.
 
 ```sh
 npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.7/wraith-mcp-0.1.0-beta.7.tgz
+wraith --version
 ```
 
-Run `wraith --version` to confirm the installed version.
+[Release notes](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.7) and [checksums](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.7/SHA256SUMS)
 
-Listed on [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-colton-cogg-1999-wraithmcp-64611eb2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-colton-cogg-1999-wraithmcp-64611eb2)
-
-Run these commands in your app directory.
-
-```sh
-wraith doctor                              # read-only: what Wraith detects
-wraith init --targets de,fr --mcp-config   # create .wraith/ and register the MCP server
-wraith check                               # exit 0 PASS · 1 FAIL · 2 INCONCLUSIVE
-```
-
-`init` records existing translations as the baseline and adds a check rule to your agent instructions (skip with `--no-agent-rule`). `--mcp-config` adds Wraith to `.mcp.json` without touching other servers.
-
-Review warnings even on PASS. The [beta.2 audit](eval/precision/CORE.md) explains the limits of these checks.
-
-Use `wraith check --strict-rules` to fail on advisory structural rules, or `wraith check --strict` to also fail on unfinished work. The write path still checks all structural problems. Use `wraith check --new-only` to compare diagnostics against `.wraith/check-baseline.json` from the first init. Repeating init preserves that snapshot. The MCP arguments are `strictRules`, `strict` and `newOnly`. Library callers can pass `gate: "broken"` or `gate: "strict"` to runCheck. Omitting `gate` uses the same default as the CLI and MCP.
-
-Then ask your agent to try a small batch.
-
-> Use Wraith to find missing German translations. Translate the first five with prepare and apply, then run check and explain anything left.
-
-### See a failure first
+### See it catch a bug
 
 ```sh
 git clone --depth 1 --branch v0.1.0-beta.7 https://github.com/Colton-Cogg-1999/WraithMCP.git
@@ -77,18 +116,6 @@ wraith check      # placeholder_mismatch, exit 1
 
 Change `Hallo!` to `Hallo {name}!` in `messages/de.json` and run `wraith check` again.
 
-From the built source checkout, run `npm run demo` for the checkout regression and simulated Crowdin review.
-
-### Find text left on the page
-
-Run `wraith pseudo --locale en-x-pseudo` in a test checkout and load that generated catalog in your app. With Playwright and Chromium installed, start your app and run the following command with your port, routes and language query parameter.
-
-```sh
-wraith leftovers --url http://localhost:3000 --routes /,/signup --locale-param lang
-```
-
-Review screenshots and source hints under `.wraith/leftovers/` and in the command output. Names and dates may be intentional. Include the test locale in the test checkout’s targets or remove test wiring before checking the deliverable. [Four-site results and limits](eval/precision/RENDER_LOOP.md).
-
 ## Connect your agent
 
 | Client | Setup |
@@ -98,49 +125,32 @@ Review screenshots and source hints under `.wraith/leftovers/` and in the comman
 | MCPB-capable clients | Install the [MCPB bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.7/wraith-mcp-0.1.0-beta.7.mcpb) and choose the app directory |
 | Other clients using `mcpServers` | `{ "mcpServers": { "wraith": { "command": "wraith", "args": ["--cwd", "/path/to/app", "mcp"] } } }` |
 
-The server exposes 12 tools.
-
-| Read-only | Writes |
-|---|---|
-| `status`, `scan`, `prepare`, `check`, `report` | `apply`, `pseudo`, `import`, `memory`, `qe_audit`, `layout`, `export` |
-
-Agent playbooks in [`skills/`](skills/) include `i18n-prep`, `localize-pr`, `qe-review`, `layout-remediation`, `tms-roundtrip` and [`crowdin-sync`](skills/crowdin-sync/SKILL.md).
+The server has 12 tools. Read-only: `status`, `scan`, `prepare`, `check`, `report`. Writes: `apply`, `pseudo`, `import`, `memory`, `qe_audit`, `layout`, `export`. Agent playbooks live in [`skills/`](skills/).
 
 ## Add it to CI
 
-Run `wraith init` once, commit the baseline and configuration in `.wraith/`, and add these steps to a pull request job with `contents: read` and `pull-requests: write`.
-
 ```yaml
-- uses: actions/checkout@v4
-- uses: actions/setup-node@v4
-  with: { node-version: 20 }
-- uses: Colton-Cogg-1999/WraithMCP@v0
-  with:
-    new-only: true  # omit to check existing issues too
+name: Localization
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  wraith:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }  # include Git history for error details
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: Colton-Cogg-1999/WraithMCP@v0
+        with:
+          new-only: true   # already localized? fail only on new problems
 ```
 
-[The Action](docs/GITHUB_CI.md) updates one PR comment when permitted, warns on hardcoded and unfinished text by default, and supports opt-in `new-only`, `strict-rules`, `strict` and `fail-on-unextracted`.
-
-## Six websites with Claude Code
-
-We used the published beta.2 server with German and Japanese on three pages per app. The first three started with English catalogs only. The others had no translation setup.
-
-| App | Visible items found | Distinct writes across both languages | Check |
-|---|---:|---:|---|
-| Next.js Boilerplate | 62/63 | 150 | PASS |
-| ord-frontend | 46/46 | 906 | PASS |
-| next-intl playground | 39/40 | 60 | INCONCLUSIVE |
-| React RealWorld | 24/24 | 42 | PASS |
-| Vue RealWorld | 27/27 | 48 | PASS |
-| SvelteKit RealWorld | 25/25 | 40 | PASS |
-
-All six built after setup and manual intervention. We counted visible labels, paragraphs and field hints by hand, including repeated navigation. Writes also include off-screen keys. The three RealWorld apps share a design. We simulated backend data and blocked external browser requests. No native-speaker review was performed.
-
-For sites without catalogs the agent added translation helpers first. We adjusted routing, restored a changed test and reversed an attempt to weaken build validation. Some English remained even on passing pages. The playground intentionally references a missing key and contains uncovered MDX. Check the rendered pages yourself. Beta.3 adds scanner coverage for the two missed examples and instructions to preserve the app's checks.
-
-### A tougher first-use test
-
-On three additional English-only sites, beta.3 found 165 of 233 visible items. Beta.4 found 188 of 233 (81%) when we rescanned the same pages after fixing misses. This is a regression check on nine pages, not an estimate for every website. The agent also read source files. Vue help text, menu options and Svelte configuration values still need manual review.
+With write permission, the Action posts one report comment per PR and updates it on each push. It makes no model calls and needs only the default GitHub token. Inputs, outputs and the `/wraith answer` workflow are in [GitHub CI](docs/GITHUB_CI.md).
 
 ## Supported formats
 
@@ -157,45 +167,44 @@ On three additional English-only sites, beta.3 found 165 of 233 visible items. B
 | Rails | YAML |
 | Django | gettext `.po` |
 | Documents | `.docx`, `.pptx`, `.xlsx`, `.md`/`.mdx`, `.vtt`, `.srt` |
-| Review exchange | XLIFF 1.2/2.0, TMX, TBX, CSV |
+| Translator exchange | XLIFF 1.2/2.0, TMX, TBX, CSV |
 
-Wraith edits catalogs in place, preserving key order, comments, escapes and metadata where supported. Unchanged round-trips are byte-identical for lossless formats. Hardcoded-string scanning covers common patterns but can miss dynamically built text. See [architecture](docs/ARCHITECTURE.md) and [known gaps](docs/KNOWN_GAPS.md).
+Wraith edits catalogs in place and preserves key order, comments, escapes and metadata where supported. Unchanged round-trips are byte-identical for lossless formats.
 
-## Does it help?
+## Limits
 
-We ran Codex with and without Wraith on four synthetic apps in five languages ([full report](eval/REPORT.md)).
-
-| Metric | Codex + Wraith | Codex alone |
-|---|---|---|
-| Runs failing `wraith check` | **0 of 20** | 11 of 20 |
-| Structural errors | **0** | 28 |
-| Sense accuracy on ambiguous strings | 99.5% | 99.8% |
-| Major/critical issues per 100 challenge strings (judge panel) | 4.8 | 1.8 |
-
-Codex alone failed with dropped placeholders, missing plural categories, translated do-not-translate terms and missing keys. With Wraith, none of these appeared in the final checks.
-
-Wraith did **not** improve translation quality in this evaluation. Judges preferred the agent alone slightly more often, and both systems had similar linguistic scores on real open-source repos. Wraith's value is preventing breakage.
+- Wraith checks structure, not meaning. It won't tell you a translation is awkward or wrong. Pair it with human review or the agent-driven [QE review](docs/QE_REVIEW.md).
+- Some project layouts need a line of config. If a repo has several localization setups, `wraith doctor` lists them and you pick one. Until coverage is established, the result is INCONCLUSIVE.
+- Beta. CI runs on Linux, macOS and Windows. Details in [known gaps](docs/KNOWN_GAPS.md).
 
 ## CLI reference
 
 | Command | Purpose |
 |---|---|
 | `doctor`, `status` | Inspect setup and coverage (read-only) |
-| `init` | Create `.wraith/`, agent rule, optional MCP config and pre-commit hook |
+| `init` | Create `.wraith/`, the agent rule, optional MCP config and pre-commit hook |
 | `scan`, `extract` | Find hardcoded strings and concatenations |
 | `check` | The gate |
-| `pseudo`, `layout`, `visual-qa` | Pseudo-locales and rendered layout checks (Playwright) |
-| `qe`, `questions`, `answer`, `report` | Agent review verdicts, open questions, run summary |
+| `leftovers`, `pseudo` | Generate a pseudo-locale and find unmarked text on rendered pages |
+| `layout`, `visual-qa` | Rendered layout checks (Playwright) |
+| `qe`, `questions`, `answer`, `report` | Review verdicts, open questions, run summary |
 | `export`, `import` | XLIFF/TMX/TBX exchange with translators and TMS tools |
-| `review`, `escalate` | Package strings for human review |
-| `doc-verify` | Compare rendered documents with LibreOffice |
 | `mcp` | Start the MCP server (stdio) |
 
 Run `wraith <command> --help` for options.
 
-See the [framework regression audit](eval/FRAMEWORK_AUDIT.md) for pinned public projects, browser checks and known limits of the development build.
+## Contributing
 
-## Build from source
+Help is welcome, especially with:
+
+- **Framework support:** project layouts Wraith doesn't discover yet
+- **Language rules:** plural edge cases and do-not-translate conventions. Localization people, this one's for you.
+- **CI integrations:** GitLab, pre-commit and others
+- **Reports:** a false alarm or a missed bug, with your `wraith check` output
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [architecture overview](docs/ARCHITECTURE.md). AI-assisted contributions are welcome if you understand and stand behind every change.
+
+### Build from source
 
 ```sh
 git clone https://github.com/Colton-Cogg-1999/WraithMCP.git
@@ -204,14 +213,10 @@ npm ci && npm run build && npm test
 npm link   # puts `wraith` on PATH
 ```
 
-### Run the pinned catalog benchmark
+`npm run test:catalogs` runs the 30-repo compatibility benchmark.
 
-Run `npm run test:catalogs` after `npm ci` to build Wraith and test the [30 pinned public repositories](eval/bench/catalogs.json). Git downloads the checkouts into `eval/cache/frameworks/` on first use. Allow disk space for the upstream code and a disposable working copy. The largest applications can take several minutes. To run only the Ord and Heroic regressions, use `npm run test:catalogs -- 9 16`.
+## Credits and license
 
-The benchmark runs a translation check at each root and tests catalog edits in disposable copies. It installs no application dependencies. A passing benchmark means the coverage and edit assertions held. Check the `root` field for each project's own catalog result. Open WebUI and cobalt are unsupported-library controls.
+[MIT](LICENSE). Some checks are ported from [polygo](https://github.com/Na5co/polygo) (MIT). See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-When Wraith finds multiple localization systems, `wraith doctor` lists the choices. Select the intended framework and catalog directory at initialization. Check the list of uncovered files before relying on a result for an entire repository.
-
-## License
-
-MIT. All runtime dependencies use permissive licenses (`npm run check:licenses`).
+Listed on [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-colton-cogg-1999-wraithmcp-64611eb2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-colton-cogg-1999-wraithmcp-64611eb2)
