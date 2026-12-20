@@ -391,7 +391,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
       }
     };
     verifyAggregate(config.sourceLocale, srcCatalog);
-    const polygoCounts = !(options.strictRules || options.gate === "strict");
+    const polygoCounts = options.strictRules || options.gate === "strict" ? "strict" : true;
     const pluralModel: PluralValidationContext["pluralModel"] =
       adapter.id === "django"
         ? "gettext"
@@ -930,7 +930,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
             if (text.trim() && suffix.familyCount && suffix.suffixCategory &&
                 !optionalCount(locale, suffix.suffixCategory, polygoCounts) && !/\{\{\s*count\s*\}\}/.test(text)) {
               issues.push({ code: "placeholder_mismatch", blockingRule: "pluralCount", severity: "error", key, locale,
-                message: `[${locale}] ${key}: plural branch covers multiple quantities and needs {{count}}.`,
+                message: `[${locale}] ${key}: plural branch is missing {{count}}.`,
                 details: {missing: ["count"], variant: suffix.suffixCategory} });
             }
             continue;

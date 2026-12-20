@@ -373,7 +373,7 @@ export function suffixContext(key: string, entries: ReadonlyMap<string, {value: 
 
 export interface PluralValidationContext {
   /** Enabled by default check and apply. Strict checks keep the original semantics. */
-  polygoCounts?: boolean;
+  polygoCounts?: boolean | "strict";
   suffixCategory?: string;
   familyCount?: boolean;
   sourcePlurals?: Record<string, string>;
@@ -462,7 +462,7 @@ export function validateTranslationString(
   if (options?.familyCount && options.suffixCategory && !optional(options.suffixCategory) &&
       !srcSet.has("count") && !tgtSet.has("count")) missing.push("count");
   const extra = tgt.names.filter((n) => !srcSet.has(n) &&
-    !(options?.polygoCounts && options.familyCount && n === "count" &&
+    !(options?.polygoCounts === true && options.familyCount && n === "count" &&
       ["zero", "one", "two"].includes(options.suffixCategory ?? "")));
 
   if (missing.length > 0 || extra.length > 0) {
@@ -593,7 +593,7 @@ export function validateTranslationString(
         if (variant === "other" || optional(variant) || tgtPlural.counted.includes(variant)) continue;
         problems.push({
           code: "placeholder_mismatch",
-          blockingRule: "pluralCount", message: `Plural "${pluralVar}" branch "${variant}" covers multiple values and needs the count.`,
+          blockingRule: "pluralCount", message: `Plural "${pluralVar}" branch "${variant}" is missing the count.`,
           details: { variable: pluralVar, branch: variant },
         });
       }
@@ -718,7 +718,7 @@ export function validateTranslationString(
           : tgt.vuePipeBranches === 2 ? ["one","other"][i] : undefined;
         if (category && optional(category)) {
           for (const name of ["n", "count", "0"]) {
-            if (missingInBranch.delete(name) && !options?.polygoCounts) problems.push({
+            if (missingInBranch.delete(name) && options?.polygoCounts !== true) problems.push({
               code: "implicit_plural_count",
               message: `Vue branch #${i + 1} omits ${name}. Confirm the fixed quantity.`,
               details: { branch: i, missing: [name] },
@@ -813,7 +813,7 @@ export function validateTranslationString(
       }
       const missing = [...expected].filter(n => !vPh.names.includes(n));
       const implicit = optional(variant) ? missing.filter(numeric) : [];
-      if (implicit.length && !options.polygoCounts) {
+      if (implicit.length && options.polygoCounts !== true) {
         problems.push({
           code: "implicit_plural_count",
           message: `Plural variant "${variant}" omits ${implicit.join(", ")}. Confirm the wording conveys the quantity.`,

@@ -222,3 +222,14 @@ it("accepts an implicit French one on apply but still refuses lost names and Ukr
  expect(apply("fr","Fichier").ok).toBe(false);
  expect(apply("fr","Fichier de {{name}}").ok).toBe(true);
 });
+
+it("keeps the Polygo warning in strict mode even for a CLDR singleton few", () => {
+ const {rootDir,write}=app();
+ write("package.json",{dependencies:{react:"18","react-i18next":"15"}});
+ write("messages/en.json",{days_other:"{{count}} days",days_one:"One day"});
+ write("messages/cy.json",{days_zero:"Dim",days_one:"Un",days_two:"Dau",days_few:"Tri",days_many:"{{count}} diwrnod",days_other:"{{count}} diwrnod"});
+ for (const strictRules of [false,true]) {
+   const r = runCheck({rootDir,locale:"cy",strictRules});
+   expect(r.issues.items).toContainEqual(expect.objectContaining({key:"days_few",code:"placeholder_mismatch",severity:strictRules?"error":"warning"}));
+ }
+});
