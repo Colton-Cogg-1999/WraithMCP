@@ -22,6 +22,8 @@ After [setup](#quickstart), try this prompt.
 
 ## What Wraith blocks vs. warns about
 
+This table describes the published beta.4 release. The development branch has a [different plural count policy and a replay of 800 reviewed findings](eval/precision/BETA5.md). It accepts an implied count in zero, one and two except in languages with repeating forms. Other missing counts can block a translation. Use `--strict-rules` to check the original locale and format rules.
+
 | Default result | Examples |
 |---|---|
 | **FAIL** | Missing, extra or renamed placeholders, incorrect counts, malformed braces, broken inline tags and missing required i18next, plural map or ICU forms |
