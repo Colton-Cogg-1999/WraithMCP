@@ -89,6 +89,21 @@ export const visibleScript = `(() => {
   return texts;
 })()`;
 
+// Trigger lazy sections in a bounded sweep. Infinite feeds must not be certified.
+export const revealScript = `(async () => {
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const height = () => document.scrollingElement.scrollHeight;
+  const step = Math.max(1, Math.floor(innerHeight * 0.8));
+  for (let i = 1; i <= 40 && scrollY + innerHeight < height() - 1; i++) {
+    scrollTo({top:i*step, behavior:'instant'});
+    await delay(100);
+  }
+  const complete = scrollY + innerHeight >= height() - 1;
+  scrollTo({top:0,behavior:'instant'});
+  await delay(850);
+  return complete;
+})()`;
+
 export async function findLeftovers(opts: {rootDir:string;url:string;routes:string[];localeParam?:string;locale?:string}) {
   const base = new URL(opts.url);
   if (!["http:","https:"].includes(base.protocol) || !["localhost","127.0.0.1","[::1]"].includes(base.hostname) ||
@@ -122,7 +137,7 @@ export async function findLeftovers(opts: {rootDir:string;url:string;routes:stri
         });
         const response = await page.goto(url.href,{waitUntil:"load",timeout:20000});
         await page.waitForFunction("document.body && document.body.innerHTML.includes('\\u2064')", null, {timeout:3000}).catch(()=>{});
-        await page.waitForTimeout(350);
+        if (!await page.evaluate(revealScript)) capture.error = "Page exceeded the scroll limit.";
         capture.texts = await page.evaluate(visibleScript);
         const shot = path.join(run, (i+1)+".png");
         await page.screenshot({path:shot,fullPage:true,animations:"disabled",timeout:10000});
