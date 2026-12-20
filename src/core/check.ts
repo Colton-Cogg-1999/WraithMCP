@@ -1175,7 +1175,7 @@ function checkProject(options: CheckOptions, parent?: WraithConfig, loaded = new
         (adapter?.id === "vue-nuxt" || adapter?.id === "rails") && totalSourceKeys > 0;
       const strictError = strictRules && (strictRuleCodes.has(issue.code) ||
         (issue.severity === "error" && !unfinished.has(issue.code)));
-      if (issue.blockingRule || missingReference || strictError ||
+      if ((issue.blockingRule && issue.blockingRule !== "pluralCount") || missingReference || strictError ||
           (options.gate === "strict" && unfinished.has(issue.code))) {
         issue.severity = "error";
       } else if (issue.severity === "error" || unfinished.has(issue.code)) {
