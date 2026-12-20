@@ -166,6 +166,7 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
         sourcePlurals: srcEntry.plurals,
         targetPlurals: item.plurals,
         pluralModel,
+        polygoCounts: true,
         gettextNplurals: existingTgtEntry?.pluralForms?.nplurals,
       }
     );

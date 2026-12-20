@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from "vitest";
-import { initProject, runCheck } from "../src/index.js";
+import { applyTranslations, initProject, runCheck } from "../src/index.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -203,4 +203,18 @@ it("permits implicit French one but blocks repeated one and missing names under 
    write("messages/"+locale+".json",target);
    expect(check(Intl.getCanonicalLocales(locale)[0]).issues.items,locale).toContainEqual(expect.objectContaining({key:"files_one",code:"placeholder_mismatch",severity:"error"}));
  }
+});
+
+it("accepts an implicit French one on apply but still refuses lost names and Ukrainian one", () => {
+ const {rootDir,write}=app();
+ write("package.json",{dependencies:{react:"18","react-i18next":"15"}});
+ write("messages/en.json",{files_one:"{{count}} file by {{name}}",files_other:"{{count}} files by {{name}}"});
+ write("messages/fr.json",{files_one:"{{count}} fichier de {{name}}"});
+ write("messages/uk.json",{files_one:"{{count}} файл {{name}}"});
+ const apply=(targetLocale:string,value:string)=>applyTranslations({rootDir,targetLocale,translations:[{key:"files_one",value}]});
+ const uk=fs.readFileSync(path.join(rootDir,"messages/uk.json"));
+ expect(apply("uk","Файл {{name}}").ok).toBe(false);
+ expect(fs.readFileSync(path.join(rootDir,"messages/uk.json"))).toEqual(uk);
+ expect(apply("fr","Fichier").ok).toBe(false);
+ expect(apply("fr","Fichier de {{name}}").ok).toBe(true);
 });
