@@ -103,7 +103,7 @@ runs:
 
     - name: Sticky PR comment
       if: inputs.command == 'gate' && github.event.pull_request
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       env:
         EXTRACT: ${{ steps.gate.outputs.extract }}
         CHECK: ${{ steps.gate.outputs.check }}
@@ -150,7 +150,7 @@ runs:
 
     - name: Record answers from the PR comment
       if: inputs.command == 'answer'
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       env:
         WORKDIR: ${{ inputs.working-directory }}
       with:
