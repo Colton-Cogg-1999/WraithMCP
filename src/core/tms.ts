@@ -352,7 +352,7 @@ export function buildTmx14b(srcLang: string, entries: Array<Pick<TmEntry, "sourc
   lines.push(`<!DOCTYPE tmx SYSTEM "tmx14.dtd">`);
   lines.push(`<tmx version="1.4">`);
   lines.push(
-    `  <header creationtool="wraith" creationtoolversion="0.1.0-beta.5" segtype="sentence" o-tmf="wraith-tm-json" adminlang="en" srclang="${escapeXml(srcLang)}" datatype="plaintext"/>`
+    `  <header creationtool="wraith" creationtoolversion="0.1.0-beta.6" segtype="sentence" o-tmf="wraith-tm-json" adminlang="en" srclang="${escapeXml(srcLang)}" datatype="plaintext"/>`
   );
   lines.push(`  <body>`);
   entries.forEach((e, i) => {

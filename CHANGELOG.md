@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-beta.6 (2026-12-20)
+
+- The GitHub Action warns on hardcoded text by default, matching the CLI. Enable `fail-on-unextracted` to keep the former extraction gate.
+- Set `new-only` to compare against the initial baseline. Use `strict-rules` to enforce advisory rules or `strict` to include unfinished translations. All four switches default to false.
+- Use `Colton-Cogg-1999/WraithMCP@v0` to follow the v0 Action. See [GitHub CI](docs/GITHUB_CI.md).
+
 ## 0.1.0-beta.5 (2026-12-20)
 
 - **Find text left on the page.** Run `wraith leftovers` against a local site using Wraith’s pseudo-locale. Playwright captures each page and reports unmarked text with likely source locations. The check found all 4 of 4 deliberately missed translations in separate controls. On seven real pages the second review made no further changes. Names, dates and other intentional text can be flagged.

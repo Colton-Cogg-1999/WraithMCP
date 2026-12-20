@@ -44,7 +44,7 @@ export function createCli(): Command {
     .description(
       "Model-free, deterministic localization CLI and MCP server for coding agents."
     )
-    .version("0.1.0-beta.5")
+    .version("0.1.0-beta.6")
     .option("-C, --cwd <dir>", "Project root directory", process.cwd());
 
   program

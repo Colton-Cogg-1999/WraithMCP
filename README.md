@@ -2,7 +2,7 @@
 
 **Localize your website with your coding agent, from the command line.**
 
-![One minute with Claude Code and Wraith, from English to German](https://raw.githubusercontent.com/Colton-Cogg-1999/WraithMCP/v0.1.0-beta.5/assets/wraith-demo.gif)
+![One minute with Claude Code and Wraith, from English to German](https://raw.githubusercontent.com/Colton-Cogg-1999/WraithMCP/v0.1.0-beta.6/assets/wraith-demo.gif)
 
 *Edited for time. This English-only React sample already has a six-key English catalog. The demo tests a broken write before Claude Code translates the page.*
 
@@ -18,7 +18,7 @@ After [setup](#quickstart), try this prompt.
 
 [Vue RealWorld](https://github.com/gothinkster/vue-realworld-example-app/tree/d461064469586211b0d9c87457e47093e8e6116e) registration page from our audit. [MIT license](assets/vue-LICENSE.txt).
 
-> **[Wraith 0.1.0-beta.5](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.5)** is available on GitHub Releases. Tested on Linux. [Verify the downloads](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.5/SHA256SUMS). See [known gaps](docs/KNOWN_GAPS.md).
+> **[Wraith 0.1.0-beta.6](https://github.com/Colton-Cogg-1999/WraithMCP/releases/tag/v0.1.0-beta.6)** is available on GitHub Releases. Tested on Linux. [Verify the downloads](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.6/SHA256SUMS). See [known gaps](docs/KNOWN_GAPS.md).
 
 ## What Wraith blocks vs. warns about
 
@@ -38,10 +38,10 @@ Wraith **doesn't judge whether a translation is fluent or correct in meaning**. 
 
 ### Install
 
-Requires Node.js 20+. Install beta.5 from GitHub Releases.
+Requires Node.js 20+. Install beta.6 from GitHub Releases.
 
 ```sh
-npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.5/wraith-mcp-0.1.0-beta.5.tgz
+npm install -g https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.6/wraith-mcp-0.1.0-beta.6.tgz
 ```
 
 Run `wraith --version` to confirm the installed version.
@@ -69,7 +69,7 @@ Then ask your agent to try a small batch.
 ### See a failure first
 
 ```sh
-git clone --depth 1 --branch v0.1.0-beta.5 https://github.com/Colton-Cogg-1999/WraithMCP.git
+git clone --depth 1 --branch v0.1.0-beta.6 https://github.com/Colton-Cogg-1999/WraithMCP.git
 cd WraithMCP/examples/quickstart
 wraith init --targets de --no-agent-rule
 wraith check      # placeholder_mismatch, exit 1
@@ -95,7 +95,7 @@ Review screenshots and source hints under `.wraith/leftovers/` and in the comman
 |---|---|
 | Claude Code | `wraith init --mcp-config`, then restart and approve the server |
 | Codex | `codex mcp add wraith -- wraith mcp` |
-| MCPB-capable clients | Install the [MCPB bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.5/wraith-mcp-0.1.0-beta.5.mcpb) and choose the app directory |
+| MCPB-capable clients | Install the [MCPB bundle](https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.6/wraith-mcp-0.1.0-beta.6.mcpb) and choose the app directory |
 | Other clients using `mcpServers` | `{ "mcpServers": { "wraith": { "command": "wraith", "args": ["--cwd", "/path/to/app", "mcp"] } } }` |
 
 The server exposes 12 tools.
@@ -108,14 +108,18 @@ Agent playbooks in [`skills/`](skills/) include `i18n-prep`, `localize-pr`, `qe-
 
 ## Add it to CI
 
+Run `wraith init` once, commit the baseline and configuration in `.wraith/`, and add these steps to a pull request job with `contents: read` and `pull-requests: write`.
+
 ```yaml
 - uses: actions/checkout@v4
 - uses: actions/setup-node@v4
   with: { node-version: 20 }
-- uses: Colton-Cogg-1999/WraithMCP@v0.1.0-beta.5
+- uses: Colton-Cogg-1999/WraithMCP@v0
+  with:
+    new-only: true  # omit to check existing issues too
 ```
 
-Add these steps to a pull request job to run `extract` and `check`. Grant the job `pull-requests: write` to post the report as a sticky comment. The gate makes no model calls and needs no custom secrets. With the answer job enabled, reply to open questions by commenting `/wraith answer Q1 <answer>`. See [GitHub CI](docs/GITHUB_CI.md) for the answer job and an optional agent-driven `/localize` workflow.
+[The Action](docs/GITHUB_CI.md) updates one PR comment when permitted, warns on hardcoded and unfinished text by default, and supports opt-in `new-only`, `strict-rules`, `strict` and `fail-on-unextracted`.
 
 ## Six websites with Claude Code
 
