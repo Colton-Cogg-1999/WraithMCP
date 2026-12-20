@@ -709,7 +709,8 @@
       "commit": "a129ef53946f24eb69cd19bd1819bac869cc27de",
       "license": "MIT",
       "benchmarks": [
-        "discovery"
+        "discovery",
+        "render-loop"
       ]
     },
     {
@@ -717,7 +718,24 @@
       "commit": "d71a0b4891179f881773239bfbabee5a606a76d3",
       "license": "MIT",
       "benchmarks": [
-        "discovery"
+        "discovery",
+        "render-loop"
+      ]
+    },
+    {
+      "repo": "MekuHQ/convertly",
+      "commit": "747dbf84f4ae4d47bf76141a179fff1af31b72ed",
+      "license": "MIT",
+      "benchmarks": [
+        "render-loop"
+      ]
+    },
+    {
+      "repo": "Adrijan-Petek/crypto-landing-page",
+      "commit": "89de987cc51e956831ca2e3f56eac946af21b5de",
+      "license": "MIT",
+      "benchmarks": [
+        "render-loop"
       ]
     }
   ],

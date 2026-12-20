@@ -96,8 +96,10 @@ Replay pins for the historical documents and Toodle were selected from the bench
 | [withastro/starlight](https://github.com/withastro/starlight) | MIT | [`38ba094af1d8ce0568a3c4ebe75d30bb953e251b`](https://github.com/withastro/starlight/tree/38ba094af1d8ce0568a3c4ebe75d30bb953e251b) | catalogs |
 | [withastro/starlight](https://github.com/withastro/starlight) | MIT | [`a1a9a184440b3c1efcc482e407c7c63b6763e6cf`](https://github.com/withastro/starlight/tree/a1a9a184440b3c1efcc482e407c7c63b6763e6cf) | OSS |
 | [zulip/zulip](https://github.com/zulip/zulip) | Apache-2.0 | [`195f97894e70bf57735ae278d47d9c2eff813591`](https://github.com/zulip/zulip/tree/195f97894e70bf57735ae278d47d9c2eff813591) | catalogs |
-| [TailAdmin/vue-tailwind-admin-dashboard](https://github.com/TailAdmin/vue-tailwind-admin-dashboard) | MIT | [`a129ef53946f24eb69cd19bd1819bac869cc27de`](https://github.com/TailAdmin/vue-tailwind-admin-dashboard/tree/a129ef53946f24eb69cd19bd1819bac869cc27de) | discovery |
-| [mvasigh/sveltekit-mdsvex-blog](https://github.com/mvasigh/sveltekit-mdsvex-blog) | MIT | [`d71a0b4891179f881773239bfbabee5a606a76d3`](https://github.com/mvasigh/sveltekit-mdsvex-blog/tree/d71a0b4891179f881773239bfbabee5a606a76d3) | discovery |
+| [TailAdmin/vue-tailwind-admin-dashboard](https://github.com/TailAdmin/vue-tailwind-admin-dashboard) | MIT | [`a129ef53946f24eb69cd19bd1819bac869cc27de`](https://github.com/TailAdmin/vue-tailwind-admin-dashboard/tree/a129ef53946f24eb69cd19bd1819bac869cc27de) | discovery, render-loop |
+| [mvasigh/sveltekit-mdsvex-blog](https://github.com/mvasigh/sveltekit-mdsvex-blog) | MIT | [`d71a0b4891179f881773239bfbabee5a606a76d3`](https://github.com/mvasigh/sveltekit-mdsvex-blog/tree/d71a0b4891179f881773239bfbabee5a606a76d3) | discovery, render-loop |
+| [MekuHQ/convertly](https://github.com/MekuHQ/convertly) | MIT | [`747dbf84f4ae4d47bf76141a179fff1af31b72ed`](https://github.com/MekuHQ/convertly/tree/747dbf84f4ae4d47bf76141a179fff1af31b72ed) | render-loop |
+| [Adrijan-Petek/crypto-landing-page](https://github.com/Adrijan-Petek/crypto-landing-page) | MIT | [`89de987cc51e956831ca2e3f56eac946af21b5de`](https://github.com/Adrijan-Petek/crypto-landing-page/tree/89de987cc51e956831ca2e3f56eac946af21b5de) | render-loop |
 
 ## Document samples
 

@@ -22,7 +22,7 @@ After [setup](#quickstart), try this prompt.
 
 ## What Wraith blocks vs. warns about
 
-This table describes the published beta.4 release. The development branch has a [different plural count policy and a replay of 800 reviewed findings](eval/precision/BETA5.md). It accepts an implied count in zero, one and two except in languages with repeating forms. Other omitted plural counts warn by default. Use `--strict-rules` to block them. Missing ordinary placeholders and missing required plural categories still fail.
+This table describes the published beta.4 release. On the [development branch](eval/precision/RENDER_LOOP.md), `wraith leftovers` checks local pages for visible text outside the pseudo catalog. Omitted plural counts warn by default and block under `--strict-rules`.
 
 | Default result | Examples |
 |---|---|

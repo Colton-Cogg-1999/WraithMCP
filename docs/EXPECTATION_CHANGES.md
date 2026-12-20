@@ -38,3 +38,7 @@ The requested Polygo default changed these checks in `tests/beta2.test.ts` in 8d
 | Ukrainian i18next family | Two warnings | Two errors | FAIL | Both one and few need the count. |
 | German other with lost names and braces | Two errors | Three errors | FAIL | Other needs the count. |
 | French Forem one | Warning | No count finding | FAIL | Default permits implicit one in French. |
+
+## Render loop development branch
+
+The user requested advisory plural numbers and strict blocking in 2b9de80. In `tests/beta2.test.ts`, the Ukrainian ICU and i18next cases, German other case and ten-language repeating group now require warnings for count omissions in default checks and errors under strict rules. They previously required default errors. Ordinary missing names, required categories and rejected write assertions are unchanged. f792a62 adds the Welsh strict-mode regression. No catalog or framework benchmark expectations changed. Discovery tests remain on the parked branch with their implementation.
