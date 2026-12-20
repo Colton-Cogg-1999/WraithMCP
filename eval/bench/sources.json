@@ -703,6 +703,22 @@
       "benchmarks": [
         "catalogs"
       ]
+    },
+    {
+      "repo": "TailAdmin/vue-tailwind-admin-dashboard",
+      "commit": "a129ef53946f24eb69cd19bd1819bac869cc27de",
+      "license": "MIT",
+      "benchmarks": [
+        "discovery"
+      ]
+    },
+    {
+      "repo": "mvasigh/sveltekit-mdsvex-blog",
+      "commit": "d71a0b4891179f881773239bfbabee5a606a76d3",
+      "license": "MIT",
+      "benchmarks": [
+        "discovery"
+      ]
     }
   ],
   "documents": [

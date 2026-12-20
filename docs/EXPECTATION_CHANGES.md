@@ -27,3 +27,14 @@
 | tests/nextjs-e2e.test.ts L231 | Error or failed check | hardcoded_string warns and strict mode fails. | Page copy is advisory. | 040d382 |
 | tests/verification-semantics.test.ts L55 | Error or failed check | locale_parse_error warns and strict mode fails. | Unreadable input stays INCONCLUSIVE by default. | 040d382 |
 | tests/beta2.test.ts numeric omissions | Four strict catalog errors | Same four plus one hardcoded text error | Strict rules reject page copy. | 040d382 |
+
+## Beta.5 plural policy
+
+The requested Polygo default changed these checks in `tests/beta2.test.ts` in 8d3261b. No benchmark expectations changed.
+
+| Case | Old default | New default | Strict | Reason |
+|---|---|---|---|---|
+| Ukrainian ICU one | Warning | FAIL | FAIL | One also covers 21. |
+| Ukrainian i18next family | Two warnings | Two errors | FAIL | Both one and few need the count. |
+| German other with lost names and braces | Two errors | Three errors | FAIL | Other needs the count. |
+| French Forem one | Warning | No count finding | FAIL | Default permits implicit one in French. |
