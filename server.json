@@ -7,12 +7,12 @@
     "url": "https://github.com/Colton-Cogg-1999/WraithMCP",
     "source": "github"
   },
-  "version": "0.1.0-beta.6",
+  "version": "0.1.0-beta.7",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.6/wraith-mcp-0.1.0-beta.6.mcpb",
-      "fileSha256": "b03757b5062e91f13d29f2cacdd4da4f959a387df419f6d264d2c698a19bf7f4",
+      "identifier": "https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.7/wraith-mcp-0.1.0-beta.7.mcpb",
+      "fileSha256": "4a40b4690629b3cb8ca78bfdc909b1390c206f69eaf8a6b2c1b819dc9a9a96cd",
       "transport": {
         "type": "stdio"
       }

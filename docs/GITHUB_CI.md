@@ -81,7 +81,7 @@ Workflow template: [`examples/workflows/wraith.yml`](../examples/workflows/wrait
 
 ## Setup
 
-1. Add Wraith as a dev dependency (`npm i -D https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.6/wraith-mcp-0.1.0-beta.6.tgz`) so `npx wraith` resolves, and commit `.wraith/config.json` with `layout.routes` and `layout.localeUrlPattern`.
+1. Add Wraith as a dev dependency (`npm i -D https://github.com/Colton-Cogg-1999/WraithMCP/releases/download/v0.1.0-beta.7/wraith-mcp-0.1.0-beta.7.tgz`) so `npx wraith` resolves, and commit `.wraith/config.json` with `layout.routes` and `layout.localeUrlPattern`.
 2. Add `playwright` as a dev dependency (visual-qa uses the optional peer).
 3. Copy [`examples/workflows/wraith.yml`](../examples/workflows/wraith.yml) into `.github/workflows/wraith.yml` in your app repo (or into a shared workflows repo to call via `workflow_call`), and adjust `PREVIEW_BUILD` / `PREVIEW_START` / `PREVIEW_URL` (defaults: `npm run build`, `npm run start`, `http://localhost:3000`):
 
@@ -152,3 +152,9 @@ Review the diff like code: a baseline that absorbs a regression disables the gat
 5. If any strings are flagged, the job runs `wraith export --only-flagged --include-tm --include-glossary --bundle-screenshots --out .wraith/artifacts/tms-review`, uploads it as `wraith-tms-review-<PR>`, and comments a table of flagged keys with their reasons. Linguists return the XLIFF; import it with `wraith import <dir>` (see [TMS.md](TMS.md)).
 
 `issue_comment` workflows always run the workflow file from the default branch, so changes to `wraith.yml` take effect for `/localize` only after merge.
+
+## Git history
+
+Set `fetch-depth: 0` on `actions/checkout` to include Git dates on errors when both values can be traced. A shallow checkout omits this context without changing the default verdict.
+
+The separate CLI command `wraith check --experimental-stale` warns when a substantive source edit follows the last translation edit. Combining it with `--strict-rules` promotes these warnings to errors. Missing history makes this experimental check inconclusive unless another error already fails the run.

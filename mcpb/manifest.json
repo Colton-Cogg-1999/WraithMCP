@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "wraith-mcp",
   "display_name": "Wraith MCP",
-  "version": "0.1.0-beta.6",
+  "version": "0.1.0-beta.7",
   "description": "Localize apps and documents with translation memory, glossary rules and deterministic checks.",
   "author": { "name": "Colton Coggins", "url": "https://github.com/Colton-Cogg-1999" },
   "repository": { "type": "git", "url": "https://github.com/Colton-Cogg-1999/WraithMCP" },

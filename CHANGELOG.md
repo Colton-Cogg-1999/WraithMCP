@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-beta.7 (2026-12-20)
+
+- Updated Zod to 4.6.7 and locked cross-spawn to 7.1.2 to address GHSA-mrhx-c7xc-m3w5 and GHSA-ghv9-86vm-4v8m. CI audits runtime dependencies and Dependabot checks npm and GitHub Actions weekly.
+- Existing errors include source and translation commit dates when Git history is available. These details leave the verdict unchanged.
+- Opt in with `check --experimental-stale` to review translations older than their source. It ignores changes to case, spacing, punctuation and file formatting. Full history is required.
+
 ## 0.1.0-beta.6 (2026-12-20)
 
 - The GitHub Action warns on hardcoded text by default, matching the CLI. Enable `fail-on-unextracted` to keep the former extraction gate.

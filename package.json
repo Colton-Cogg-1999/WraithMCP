@@ -1,7 +1,7 @@
 {
   "name": "wraith-mcp",
   "mcpName": "io.github.Colton-Cogg-1999/wraith-mcp",
-  "version": "0.1.0-beta.6",
+  "version": "0.1.0-beta.7",
   "description": "MCP server and CLI that turns your coding agent into a context-aware localization engineer: deterministic checks, in-context QE review, Context Notes, Character Limits, Open Questions, visual QA, and XLIFF/Crowdin round-trips. Never calls a model.",
   "keywords": [
     "i18n",
