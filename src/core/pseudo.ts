@@ -131,7 +131,7 @@ export function ibmExpansionFactor(plainLength: number): number {
 
 // Protected token patterns that must NEVER be pseudo-localized
 const BASE_TOKEN_RE =
-  /(<x\b[^>]*\/>|<\/?g\b[^>]*>|<\/?[a-zA-Z][a-zA-Z0-9_-]*(?:\s+[^>]*)?\/?>|\{\{[^}]+\}\}|%\{[^}]+\}|%<[^>]+>[.0-9]*[a-zA-Z]|%\([^)]+\)[#0\- +]*\d*(?:\.\d+)?[diouxXeEfFgGcrsa%]|@(?:\.[a-zA-Z]+)?:[a-zA-Z0-9_.-]+|\{[a-zA-Z0-9_.-]+\})/g;
+  /(<x\b[^>]*\/>|<\/?g\b[^>]*>|<\/?[a-zA-Z][a-zA-Z0-9_-]*(?:\s+[^>]*)?\/?>|\{\{[^}]+\}\}|%\{[^}]+\}|%<[^>]+>[.0-9]*[a-zA-Z]|%\([^)]+\)[#0\- +]*\d*(?:\.\d+)?[diouxXeEfFgGcrsa%]|@(?:\.[a-zA-Z]+)?:[a-zA-Z0-9_.-]+|\{[a-zA-Z0-9_.-]+\}|\{\d*(?::[^{}]*)?\})/g;
 const PROTECTED_TOKEN_RE = new RegExp(
   [BASE_TOKEN_RE, APPLE_FORMAT, ANDROID_FORMAT].map(pattern => pattern.source).join("|"), "g"
 );

@@ -101,7 +101,8 @@ export function prepareBatch(options: PrepareOptions): PrepareResult {
   const { adapter, detection } = detectProjectAdapter(
     store.rootDir,
     config.framework,
-    config.paths.locales
+    config.paths.locales,
+    config.placeholders
   );
 
   const resolvedStyle = resolveStyleGuide(store.rootDir, config, [options.targetLocale]);

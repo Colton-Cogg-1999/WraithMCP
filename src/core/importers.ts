@@ -395,7 +395,8 @@ export function importExistingLocales(rootDir: string): ImportResult {
   const { adapter, detection } = detectProjectAdapter(
     store.rootDir,
     config.framework,
-    config.paths.locales
+    config.paths.locales,
+    config.placeholders
   );
   if (!adapter) {
     return {

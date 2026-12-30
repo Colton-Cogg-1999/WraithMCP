@@ -602,7 +602,7 @@ export async function runVisualQa(options: VisualQaOptions): Promise<VisualQaRes
   // Key -> file:line mapping (tolerate no adapter)
   let usageByKey: Record<string, UsageSite[]> = {};
   try {
-    const { adapter, detection } = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales);
+    const { adapter, detection } = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales, config.placeholders);
     if (adapter) {
       usageByKey = adapter.scanSource(store.rootDir, {
         sourcePaths: config.paths.source,

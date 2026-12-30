@@ -5,7 +5,13 @@ export type PlaceholderSyntax =
   | "percent-brace"
   | "android-printf"
   | "apple-printf"
-  | "python-printf";
+  | "python-printf"
+  /** {fmt}/std::format, Python str.format and .NET style: {}, {0}, {:spec}, {name}; {{ and }} are literal braces. */
+  | "brace-format"
+  /** A project-defined token pattern (JavaScript regular expression source), e.g. `pattern:\\$[nN]`. */
+  | `pattern:${string}`
+  /** A project-defined malformed-text pattern: a match in a translation that the source lacks is an error. */
+  | `forbid:${string}`;
 
 export interface LocaleEntry {
   key: string;

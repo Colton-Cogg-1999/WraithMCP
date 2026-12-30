@@ -15,8 +15,8 @@ export function ensureBootstrapped(): void {
   );
 
   registerStatusHooks({
-    detectProject: (rootDir, configFramework, localesPath) =>
-      detectProjectAdapter(rootDir, configFramework, localesPath),
+    detectProject: (rootDir, configFramework, localesPath, placeholders) =>
+      detectProjectAdapter(rootDir, configFramework, localesPath, placeholders),
     runQuickCheck: (rootDir) => {
       const res = runCheck({ rootDir, limit: 1 });
       return {

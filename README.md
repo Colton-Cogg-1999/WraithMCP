@@ -171,6 +171,24 @@ With write permission, the Action posts one report comment per PR and updates it
 
 Wraith edits catalogs in place and preserves key order, comments, escapes and metadata where supported. Unchanged round-trips are byte-identical for lossless formats.
 
+### Other placeholder styles
+
+Wraith picks the placeholder syntax from your i18n library. For anything else, such as C++ `{fmt}` strings, Python `str.format` or a game's own tokens, set it in `.wraith/config.json`:
+
+```json
+"placeholders": {
+  "syntaxes": ["brace-format"],
+  "patterns": { "player-name": "\\$[nN]\\b" },
+  "forbidden": { "unterminated-gender": "\\$[gG](?![^$:;]*:[^$;]*;)" }
+}
+```
+
+- `syntaxes` replaces detection. `brace-format` checks `{}`, `{0}` and `{:spec}` fields by position and flags printf leftovers such as `%s`. Use `[]` to check only your own patterns.
+- `patterns` must appear as often in a translation as in the source.
+- `forbidden` must not appear in a translation unless the source has it. Use it for malformed tokens and leftovers.
+
+Wraith reads files, so export database strings to JSON first. Run `wraith init` again at any time; it keeps these settings.
+
 ## Limits
 
 - Wraith checks structure, not meaning. It won't tell you a translation is awkward or wrong. Pair it with human review or the agent-driven [QE review](docs/QE_REVIEW.md).

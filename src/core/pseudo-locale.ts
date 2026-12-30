@@ -90,7 +90,8 @@ export function generatePseudoLocale(
   const { adapter, detection } = detectProjectAdapter(
     store.rootDir,
     config.framework,
-    config.paths.locales
+    config.paths.locales,
+    config.placeholders
   );
 
   if (!adapter) {

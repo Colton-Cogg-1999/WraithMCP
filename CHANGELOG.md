@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Other placeholder styles.** Set `placeholders.syntaxes` to `["brace-format"]` for C++ `{fmt}`, Python `str.format` and .NET strings. Wraith checks fields by position and reports printf leftovers. Before this, `{}` strings produced only ICU syntax warnings and a dropped or extra argument passed. On 1,349 AzerothCore server strings it found all 70 known argument bugs as errors with no false alarms.
+- Add project tokens with `placeholders.patterns` (must match the source count) and `placeholders.forbidden` (must not appear unless the source has it), for example a game's `$g male:female;` gender tokens.
+- Running `wraith init` again no longer removes `layout`, `charLimits` or `styleGuide` from `.wraith/config.json`.
+
 ## 0.1.0-beta.7 (2026-12-20)
 
 - Updated Zod to 4.6.7 and locked cross-spawn to 7.1.2 to address GHSA-mrhx-c7xc-m3w5 and GHSA-ghv9-86vm-4v8m. CI audits runtime dependencies and Dependabot checks npm and GitHub Actions weekly.

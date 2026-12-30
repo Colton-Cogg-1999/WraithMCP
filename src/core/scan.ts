@@ -77,7 +77,8 @@ export function scanProject(options: ScanOptions): ScanResult {
   const { adapter, detection } = detectProjectAdapter(
     store.rootDir,
     config.framework,
-    config.paths.locales
+    config.paths.locales,
+    config.placeholders
   );
 
   let filesScanned = 0;

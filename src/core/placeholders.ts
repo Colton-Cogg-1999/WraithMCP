@@ -237,6 +237,46 @@ function countVuePipeBranches(text: string): number {
   return splitVuePipeBranches(text).length;
 }
 
+/**
+ * Count {fmt}/std::format, Python str.format and .NET replacement fields.
+ * Automatic fields ({} and {:spec}) are numbered from #1 in order of appearance, so a
+ * translation that drops or adds one is reported. Explicit indexes ({1}) keep
+ * their own number, so a translation may reorder them.
+ */
+function countBraceFormatFields(text: string, counts: Record<string, number>): void {
+  const stripped = text.replace(/\{\{|\}\}/g, "");
+  let auto = 0;
+  for (const m of stripped.matchAll(/\{([^{}:!]*)(?:![rsa])?(?::[^{}]*)?\}/g)) {
+    const field = m[1].trim();
+    const name = field === "" ? `#${++auto}` : /^\d+$/.test(field) ? `#${Number(field) + 1}` : field;
+    counts[name] = (counts[name] ?? 0) + 1;
+  }
+  // printf conversions left over from an older format print literally here.
+  for (const m of stripped.matchAll(/(?<!%)(?:%(?:I64|ll|l|h)?[-+#0]*\d*(?:\.\d+)?[sdiuxXfc]|％[sdiuxX])/g)) {
+    counts[m[0]] = (counts[m[0]] ?? 0) + 1;
+  }
+}
+
+const customPatternCache = new Map<string, { name: string; re: RegExp } | null>();
+/** Parse `pattern:<name>=<regex>` (or `pattern:<regex>`, named by its source). Invalid regexes are ignored. */
+export function parseCustomPattern(
+  syntax: string,
+  prefix: "pattern:" | "forbid:" = "pattern:"
+): { name: string; re: RegExp } | null {
+  if (!syntax.startsWith(prefix)) return null;
+  if (!customPatternCache.has(syntax)) {
+    const body = syntax.slice(prefix.length);
+    const named = /^([A-Za-z][\w-]*)=(.+)$/s.exec(body);
+    const [name, source] = named ? [named[1], named[2]] : [body, body];
+    try {
+      customPatternCache.set(syntax, { name, re: new RegExp(source, "gu") });
+    } catch {
+      customPatternCache.set(syntax, null);
+    }
+  }
+  return customPatternCache.get(syntax) ?? null;
+}
+
 export function extractPlaceholders(
   text: string,
   syntaxes: readonly PlaceholderSyntax[]
@@ -320,6 +360,15 @@ export function extractPlaceholders(
       vuePipeBranches = countVuePipeBranches(text);
       vueRawAtError = hasVueRawAtError(text);
     }
+  }
+
+  if (syntaxes.includes("brace-format")) countBraceFormatFields(text, counts);
+
+  for (const syntax of syntaxes) {
+    const custom = parseCustomPattern(syntax);
+    if (!custom) continue;
+    const n = [...text.matchAll(custom.re)].length;
+    if (n > 0) counts[custom.name] = n;
   }
 
   const names = Object.keys(counts).sort();
@@ -454,6 +503,22 @@ export function validateTranslationString(
   }
 
   const optional = (category: string) => optionalCount(targetLocale, category, options?.polygoCounts);
+  // Project-defined malformed text, e.g. an unterminated game token or a printf leftover.
+  for (const syntax of syntaxes) {
+    const forbidden = parseCustomPattern(syntax, "forbid:");
+    if (!forbidden) continue;
+    const found = [...targetText.matchAll(forbidden.re)].map(m => m[0]);
+    const allowed = [...sourceText.matchAll(forbidden.re)].length;
+    if (found.length > allowed) {
+      problems.push({
+        blockingRule: "placeholderNames",
+        code: "placeholder_mismatch",
+        message: `Forbidden "${forbidden.name}" text in translation: ${found.slice(0, 3).map(f => JSON.stringify(f)).join(", ")}.`,
+        details: { pattern: forbidden.name, matches: found },
+      });
+    }
+  }
+
   // 2. Placeholder names
   const srcSet = new Set(src.names);
   const tgtSet = new Set(tgt.names);

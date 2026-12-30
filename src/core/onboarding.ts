@@ -8,7 +8,7 @@ import { WraithStore } from "./store.js";
 export function doctor(rootDir: string) {
   const store = new WraithStore(rootDir);
   const config = store.readConfig();
-  const { detection } = detectProjectAdapter(rootDir, config.framework, config.paths.locales);
+  const { detection } = detectProjectAdapter(rootDir, config.framework, config.paths.locales, config.placeholders);
   const check = runCheck({ rootDir, gate: "broken", limit: 3 });
   const advice: string[] = [];
   if (!store.exists()) advice.push("Run wraith init --interactive to choose languages.");

@@ -81,7 +81,7 @@ export function setContextNoteForKey(rootDir: string, key: string, note: string)
   return withWorkspaceLock(rootDir, () => {
     const store = new WraithStore(rootDir);
     const config = store.readConfig();
-    const { adapter, detection } = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales);
+    const { adapter, detection } = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales, config.placeholders);
     if (!adapter) throw new Error("no supported i18n setup detected");
     const source = loadSourceCatalog(adapter, detection, config.sourceLocale).entries.get(key)?.value;
     if (source === undefined) throw new Error(`no source string with key ${key}`);
