@@ -82,7 +82,8 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
   const { adapter, detection } = detectProjectAdapter(
     store.rootDir,
     config.framework,
-    config.paths.locales
+    config.paths.locales,
+    config.placeholders
   );
 
   if (!adapter || detection.systems) {
@@ -275,7 +276,7 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
       }
       filesWritten.push(path.relative(store.rootDir, entry.file).split(path.sep).join("/"));
     }
-    const fresh = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales).detection;
+    const fresh = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales, config.placeholders).detection;
     const current = loadLocaleCatalog(adapter, fresh.localeFiles[options.targetLocale] ?? [], options.targetLocale);
     for (const { input } of validItems) {
       if (current.ambiguous?.has(input.key) || !current.entries.has(input.key)) {
@@ -369,7 +370,7 @@ function applyTranslationsUnlocked(options: ApplyOptions): ApplyResult {
         .map((e) => ({ type: "caught" as const, by: "apply" as const, locale: options.targetLocale, key: e.key, code: e.code, message: e.message, at: now })),
       ...validItems.map((v) => ({ type: "applied" as const, locale: options.targetLocale, key: v.input.key, at: now })),
     ]);
-    const fresh = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales).detection;
+    const fresh = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales, config.placeholders).detection;
     const tgt = loadLocaleCatalog(adapter, fresh.localeFiles[options.targetLocale] ?? [], options.targetLocale);
     // Post-write integrity verification: ensure every applied key actually survived serialization on disk
     for (const v of validItems) {

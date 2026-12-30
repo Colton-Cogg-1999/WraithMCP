@@ -1,12 +1,13 @@
 import { WraithStore, sha256Short } from "./store.js";
-import { LocaleStatus, ProjectStatus } from "./types.js";
+import { LocaleStatus, PlaceholderConfig, ProjectStatus } from "./types.js";
 import type { FrameworkDetection, ScannerAdapter } from "../adapters/types.js";
 
 export interface ProjectContextHooks {
   detectProject?: (
     rootDir: string,
     configFramework?: string,
-    localesPath?: string
+    localesPath?: string,
+    placeholders?: PlaceholderConfig
   ) => { adapter: ScannerAdapter | null; detection: FrameworkDetection };
   runQuickCheck?: (rootDir: string) => {
     outcome: "PASS" | "FAIL" | "INCONCLUSIVE";
@@ -49,7 +50,8 @@ export function getProjectStatus(rootDir: string): ProjectStatus {
     const { detection } = registeredHooks.detectProject(
       store.rootDir,
       config.framework,
-      config.paths.locales
+      config.paths.locales,
+    config.placeholders
     );
     framework = detection.framework;
     i18nLibrary = detection.i18nLibrary;

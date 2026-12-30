@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { FrameworkName } from "../core/types.js";
-import { LocaleEntry } from "../formats/types.js";
+import { FrameworkName, PlaceholderConfig } from "../core/types.js";
+import { LocaleEntry, PlaceholderSyntax } from "../formats/types.js";
 import { AndroidAdapter } from "./android.js";
 import { AngularAdapter } from "./angular.js";
 import { canonicalizeLocaleTag, isRealPathWithinRoot } from "../core/security.js";
@@ -100,6 +100,27 @@ function findWorkspaceAppDirs(absRoot: string): string[] {
 }
 
 export function detectProjectAdapter(
+  rootDir: string,
+  frameworkOverride?: string,
+  localesPathOverride?: string,
+  placeholders?: PlaceholderConfig
+): { adapter: ScannerAdapter | null; detection: FrameworkDetection } {
+  const result = detectProjectAdapterByFiles(rootDir, frameworkOverride, localesPathOverride);
+  if (!placeholders || (!placeholders.syntaxes && !Object.keys(placeholders.patterns ?? {}).length &&
+      !Object.keys(placeholders.forbidden ?? {}).length)) return result;
+  // An explicit list, even an empty one, replaces detection; patterns are added either way.
+  const base = placeholders.syntaxes ?? result.detection.placeholderSyntaxes;
+  const custom = [
+    ...Object.entries(placeholders.patterns ?? {}).map(([name, source]) => `pattern:${name}=${source}` as PlaceholderSyntax),
+    ...Object.entries(placeholders.forbidden ?? {}).map(([name, source]) => `forbid:${name}=${source}` as PlaceholderSyntax),
+  ];
+  return {
+    adapter: result.adapter,
+    detection: { ...result.detection, placeholderSyntaxes: [...base, ...custom] },
+  };
+}
+
+function detectProjectAdapterByFiles(
   rootDir: string,
   frameworkOverride?: string,
   localesPathOverride?: string

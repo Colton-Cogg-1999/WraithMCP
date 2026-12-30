@@ -258,7 +258,8 @@ export async function runLayoutCheck(options: LayoutCheckOptions): Promise<Layou
   const { adapter, detection } = detectProjectAdapter(
     store.rootDir,
     config.framework,
-    config.paths.locales
+    config.paths.locales,
+    config.placeholders
   );
   let usageByKey: Record<string, UsageSite[]> = {};
   if (adapter) {

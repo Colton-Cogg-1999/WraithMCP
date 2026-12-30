@@ -82,6 +82,32 @@ export const StyleGuideConfigSchema = z.object({
 });
 export type StyleGuideConfig = z.infer<typeof StyleGuideConfigSchema>;
 
+export const PlaceholderConfigSchema = z.object({
+  /** Replace the detected placeholder syntaxes, e.g. ["brace-format"] for {fmt}/std::format catalogs; [] keeps only `patterns`. */
+  syntaxes: z
+    .array(z.enum(["icu", "double-mustache", "single-brace", "percent-brace", "android-printf", "apple-printf", "python-printf", "brace-format"]))
+    .optional(),
+  /** Project tokens that must appear as often in a translation as in the source: name → JavaScript regular expression. */
+  patterns: z
+    .record(
+      z.string().regex(/^[A-Za-z][\w-]*$/, "Pattern names start with a letter and use letters, digits, _ or -"),
+      z.string().min(1).refine((source) => {
+        try { new RegExp(source, "u"); return true; } catch { return false; }
+      }, "Not a valid JavaScript regular expression")
+    )
+    .optional(),
+  /** Malformed text a translation must not contain unless the source does: name → JavaScript regular expression. */
+  forbidden: z
+    .record(
+      z.string().regex(/^[A-Za-z][\w-]*$/, "Pattern names start with a letter and use letters, digits, _ or -"),
+      z.string().min(1).refine((source) => {
+        try { new RegExp(source, "u"); return true; } catch { return false; }
+      }, "Not a valid JavaScript regular expression")
+    )
+    .optional(),
+});
+export type PlaceholderConfig = z.infer<typeof PlaceholderConfigSchema>;
+
 export const ConfigSchema = z.object({
   version: z.literal(1).default(1),
   sourceLocale: z.string().default("en"),
@@ -95,6 +121,8 @@ export const ConfigSchema = z.object({
   charLimits: z.record(z.string(), z.number().int().positive()).optional(),
   /** Optional project style guide and additive translation/QE prompts. */
   styleGuide: StyleGuideConfigSchema.optional(),
+  /** Placeholder syntax override and project-specific tokens. */
+  placeholders: PlaceholderConfigSchema.optional(),
 });
 export type WraithConfig = z.infer<typeof ConfigSchema>;
 

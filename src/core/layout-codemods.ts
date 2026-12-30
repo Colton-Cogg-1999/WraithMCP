@@ -172,7 +172,8 @@ export function runLayoutFix(options: LayoutFixOptions): LayoutFixResult {
   const { detection } = detectProjectAdapter(
     store.rootDir,
     config.framework,
-    config.paths.locales
+    config.paths.locales,
+    config.placeholders
   );
   const framework: FrameworkName =
     config.framework !== "auto" ? config.framework : detection.framework;

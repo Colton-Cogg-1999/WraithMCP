@@ -55,6 +55,8 @@ export function initProject(options: InitOptions): InitResult {
   const current = store.readConfig();
 
   const next: WraithConfig = {
+    // Keep settings init does not manage (layout, charLimits, styleGuide, placeholders).
+    ...current,
     version: 1,
     sourceLocale: options.sourceLocale ?? current.sourceLocale ?? "en",
     targetLocales: options.targetLocales ?? current.targetLocales ?? [],

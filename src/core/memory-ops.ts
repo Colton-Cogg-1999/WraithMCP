@@ -40,7 +40,8 @@ export function reconcileMemoryWithLiveLocales(
     const { adapter, detection } = detectProjectAdapter(
       store.rootDir,
       config.framework,
-      config.paths.locales
+      config.paths.locales,
+    config.placeholders
     );
     if (!adapter) return [...memory];
     const tgtFiles = detection.localeFiles[targetLocale] ?? [];
@@ -238,7 +239,8 @@ function recordGlossaryTermUnlocked(
     const { adapter, detection } = detectProjectAdapter(
       store.rootDir,
       config.framework,
-      config.paths.locales
+      config.paths.locales,
+    config.placeholders
     );
     if (adapter) {
       const srcCatalog = loadSourceCatalog(adapter, detection, config.sourceLocale);

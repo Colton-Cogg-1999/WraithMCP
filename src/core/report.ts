@@ -101,7 +101,7 @@ export function generateReport(rootDir: string, options: { since?: string } = {}
   const runStartedMs = runStartedAt ? Date.parse(runStartedAt) : undefined;
   const mitigations = mitigationsSince(events, runStartedAt);
 
-  const { adapter, detection } = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales);
+  const { adapter, detection } = detectProjectAdapter(store.rootDir, config.framework, config.paths.locales, config.placeholders);
   const srcCatalog = adapter ? loadLocaleCatalog(adapter, detection.localeFiles[config.sourceLocale] ?? [], config.sourceLocale) : null;
   const tgtCatalogs = new Map<string, ReturnType<typeof loadLocaleCatalog> | null>();
   for (const locale of check.targetLocales) {

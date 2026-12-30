@@ -72,7 +72,8 @@ export function packageReviewJob(
   const { adapter, detection } = detectProjectAdapter(
     store.rootDir,
     config.framework,
-    config.paths.locales
+    config.paths.locales,
+    config.placeholders
   );
 
   const items: ReviewJobItem[] = [];
