@@ -55,7 +55,7 @@ jobs:
           cat check.txt
           test "$status" -eq 1
           grep -q placeholder_mismatch check.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wraith-${{ matrix.target }}
           path: release/wraith-*
