@@ -15,7 +15,7 @@ jobs:
     env:
       PUBLISHER_VERSION: v1.8.1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Verify the GitHub release bundle
